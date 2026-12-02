@@ -82,8 +82,8 @@ function clock(){
 }
 function promptCard(entry){
  const sentence=korean||/[.?]$/.test(entry);
- const lead=sentence?'':'<div class="lead">I think it looks</div>';
- return '<div class="mid">'+lead+'<strong class="word">'+entry+(sentence?'':'.')+'</strong></div>'
+ const prompt=sentence?entry:'I think it looks '+entry+'.';
+ return '<div class="mid"><strong class="word">'+prompt+'</strong></div>'
 }
 const practiceCards = [
   "What do you think?",
