@@ -147,20 +147,21 @@ const rect=(x,y,w,h,r,fill,stroke='none',sw=2)=>`<rect x="${x}" y="${y}" width="
 const txt=(x,y,str,size=24,fill=boardInk)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-family="cute,sans-serif" font-size="${size}" fill="${fill}">${str}</text>`;
 const line=(path,color=boardInk,width=3)=>`<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const arrow=(x,y,rot,color)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${line('M-16 0H12m-8-8 8 8-8 8',color,4)}</g>`;
-function seat(x,y,angle,night,marked,chosen){
+function seat(x,y,angle,night,marked,chosen,boss){
   const shirt=marked?coral:chosen?gold:'#a4cbee';
   return `<g transform="translate(${x} ${y}) rotate(${angle})">${rect(-15,-5,30,23,8,shirt,boardInk)}${rect(-19,13,38,19,4,'#efc79c',boardInk)}
   ${night&&!marked?'<ellipse cx="0" cy="19" rx="13" ry="9" fill="#614d55" stroke="#253252" stroke-width="2"/>':'<circle cy="-2" r="11" fill="#ffdcba" stroke="#253252" stroke-width="2"/><path d="M-10 -3q0-16 18-7l2 6-6-3-3 3z" fill="#594552"/>'}
+  ${boss?'<path d="M-12 -19l5 4 7-9 6 9 6-4-2 11h-20z" fill="#ffcf47" stroke="#553a29" stroke-width="2"/>':''}
   </g>`;}
 function seating(mode){
   let desks='';
   for(let side=0;side<4;side++)for(let i=0;i<3;i++){
     const pos=68+i*52;
     const [x,y,a]=[[pos,36,0],[211,pos+12,90],[pos,223,180],[29,pos+12,-90]][side];
-    desks+=seat(x,y,a,mode==='night',mode==='night'&&((side===0&&i===1)||(side===2&&i===2)),mode==='talk'&&((side===3&&i===1)||(side===1&&i===0)));
+    desks+=seat(x,y,a,mode==='night',mode==='night'&&((side===0&&i===1)||(side===1&&i===0)||(side===2&&i===2)),mode==='talk'&&((side===3&&i===1)||(side===1&&i===0)),mode==='night'&&side===0&&i===1);
   }
   let center=mode==='layout'?arrow(120,90,90,'#62728f')+arrow(120,159,-90,'#62728f'):
-    mode==='night'?line('M120 72 Q145 119 166 180','#aa4d4d',3)+arrow(161,166,63,'#aa4d4d')+rect(61,107,118,31,10,paper)+txt(120,123,'서로 확인',22):
+    mode==='night'?line('M120 71 L171 83 L169 181 Z','#aa4d4d',2)+rect(61,107,118,31,10,paper)+txt(120,123,'서로 확인',22):
     line('M61 127 Q113 112 172 86','#98651d',3)+arrow(157,92,-20,'#98651d')+rect(64,132,112,34,10,paper)+txt(120,149,'한 명 지목',22);
   return '<g transform="translate(8,55) scale(1.27)">'+desks+center+'</g>';
 }
