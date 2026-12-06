@@ -90,6 +90,13 @@ const slides=[
   "마피아가 아웃되면 다음 낮으로 넘어가요"
  ],
  [
+  "보스 아웃",
+  "보스가 아웃되면 시민팀 승리로 게임이 끝나요",
+  "",
+  "",
+  "boss-out"
+ ],
+ [
   "승리",
   "어느 팀이 이겼나요?",
   "보스가 아웃되거나 부하가 모두 아웃되면\n시민팀 승리!\n\n남은 마피아 수가 시민팀 수 이상이면\n마피아팀 승리!",
@@ -118,7 +125,7 @@ function presentationSlide(){
   case 3:return scenes.defend();
   case 4:return scenes.vote();
   case 5:return ['','결과를 확인해요','','',''];
-  default:return slides[12];
+  default:return slides[slides.length-1];
  }
 }
 function advancePresentation(){
@@ -195,7 +202,7 @@ function thumb(x,y,down){
   return `<g transform="translate(${x},${y}) rotate(${down?180:0})">${rect(-33,-3,15,36,4,'#5978ae',boardInk)}<path d="M-17 1q12-10 16-25 3-13 9-10 7 3 3 22l-2 8h17q10 0 8 10l-5 21q-1 7-10 7h-23l-13-4z" fill="#ffdbb5" stroke="#253252" stroke-width="3"/></g>`;
 }
 function lessonArt(kind){
- const heads={roles:'시민, 보안관, 마피아, 마피아보스',layout:'책상 배치',book:'역할 카드 숨기기',teams:'마피아팀 구성',sheriff:'보안관 역할 카드',night:'첫날 밤',talk:'지목과 해명',poll:'동시에 투표!',out:'카드를 열면?',finish:'승리 조건'};
+ const heads={'boss-out':'보스 아웃, 시민팀 승리',roles:'시민, 보안관, 마피아, 마피아보스',layout:'책상 배치',book:'역할 카드 숨기기',teams:'마피아팀 구성',sheriff:'보안관 역할 카드',night:'첫날 밤',talk:'지목과 해명',poll:'동시에 투표!',out:'카드를 열면?',finish:'승리 조건'};
  if(!heads[kind])return '';
  let art='',caption='';
  if(['layout','night','talk'].includes(kind)){art=seating(kind);caption={layout:'ㅁ자로 앉아요',night:'마피아만 고개를 들어요',talk:'이번 줄에서 한 명이 말해요'}[kind]}
@@ -233,11 +240,12 @@ function lessonArt(kind){
  }
  else if(kind==='poll'){art=rect(17,99,135,152,18,teal,boardInk,3)+rect(168,99,135,152,18,coral,boardInk,3)+thumb(84,153,false)+thumb(235,153,true)+txt(84,219,'통과',34)+txt(235,219,'아웃',34);caption='하나, 둘, 셋!'}
  else if(kind==='out'){for(const [i,a,b,col] of [[0,'시민팀','밤 · 2명 아웃',teal],[1,'부하','다음 낮',coral],[2,'보스','시민팀 승리',gold]]){const y=92+i*66;art+=rect(11,y,298,54,12,col)+txt(78,y+28,a,22)+arrow(151,y+27,0,boardInk)+txt(237,y+28,b,22)}caption='공개된 역할을 확인해요'}
+ else if(kind==='boss-out'){art=badge(85,73,'보스 아웃','♛',gold,150)+arrow(160,191,90,boardInk)+rect(35,225,250,66,16,teal,boardInk,3)+txt(160,259,'시민팀 승리!',37);caption='게임 종료'}
  else if(kind==='finish'){art=rect(22,83,276,93,14,teal)+txt(160,111,'보스 또는 부하 전원 아웃',22)+txt(160,148,'시민팀 승리!',32)+rect(22,192,276,93,14,coral)+txt(160,221,'마피아 수 ≥ 시민팀 수',23)+txt(160,258,'마피아팀 승리!',32);caption='남은 인원을 확인해요'}
  const map=['layout','night','talk'].includes(kind);
  return `<svg role="img" aria-label="${heads[kind]} 그림. ${caption}" viewBox="0 0 320 410" preserveAspectRatio="xMidYMid meet">${rect(5,8,310,394,22,'#fbf2e2')}<g transform="translate(0 ${map?0:13})">${art}</g></svg>`;
 }
-const guideNotes=[notes[0],notes[1],notes[2],notes[3],notes[8],notes[4], '“1분 동안 자유롭게 토의하세요.”',notes[5],'“지목된 친구는 해명하세요.”',notes[6],notes[6],notes[7],notes[8]];
+const guideNotes=[notes[0],notes[1],notes[2],notes[3],notes[8],notes[4], '“1분 동안 자유롭게 토의하세요.”',notes[5],'“지목된 친구는 해명하세요.”',notes[6],notes[6],notes[7],'보스 카드가 공개되면 즉시 시민팀 승리를 발표하세요.',notes[8]];
 function draw(){
 const guide=state==='guide',s=guide?slides[idx]:state==='show'?presentationSlide():scenes[state]();
 el('back').hidden=el('home').hidden=guide&&idx===0;
