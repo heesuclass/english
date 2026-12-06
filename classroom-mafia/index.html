@@ -27,7 +27,7 @@ const slides=[
  ],
  [
   "마피아팀",
-  "보스 1명과 부하 4명",
+  "마피아팀",
   "시민팀은 부하를 모두 잡거나 보스를 잡으면 이겨요.\n부하들은 보스를 지켜요!",
   "",
   "teams"
@@ -202,7 +202,7 @@ el('back').hidden=el('home').hidden=guide&&idx===0;
 clearInterval(timerId);
 el('title').toggleAttribute('data-cover',guide&&idx===0);
 el('label').textContent=guide?'':s[0];
-el('title').textContent=guide&&s[4]==='teams'?'보스 1명과 부하 '+(initialM-1)+'명':s[1];el('desc').textContent=s[2];el('english').textContent=s[3];el('art').innerHTML=lessonArt(s[4])||svgArt(s[4]);if(state==='day'){timerId=setInterval(updateClock,250);updateClock()}
+el('title').textContent=s[1];el('desc').textContent=guide&&s[4]==='teams'?`마피아팀은 보스 1명과 부하 ${initialM-1}명으로 구성되어 있어요.\n${s[2]}`:s[2];el('english').textContent=s[3];el('art').innerHTML=lessonArt(s[4])||svgArt(s[4]);if(state==='day'){timerId=setInterval(updateClock,250);updateClock()}
 el('meter').innerHTML=guide?'':'<span>마피아 '+m+'명</span><span>시민팀 '+c+'명</span>';el('meter').style.display=guide?'none':'flex';el('actions').replaceChildren();
 const move=(name,to,style)=>button(name,()=>state=to,style);
 if(guide){if(idx<slides.length-1)button(idx?'다음 →':'규칙 보기 →',()=>idx++);if(!idx||idx===slides.length-1)button('게임 시작',start,idx?'primary':'mint')}
