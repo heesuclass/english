@@ -12,13 +12,6 @@ const slides=[
   "detect"
  ],
  [
-  "자리 배치",
-  "책상을 ㅁ자 놓아요",
-  "",
-  "",
-  "layout"
- ],
- [
   "",
   "역할 카드를 받아요",
   "",
@@ -130,9 +123,9 @@ function updateClock(){
  if(!seconds)clearInterval(timerId);
 }
 const scenes={
-first:()=>slides[6],day:()=>['낮 · 토의','낮이 되었습니다','1분 동안 자유롭게 토의해요.','','talk'],
-nominate:()=>['낮 · 지목',((turn-1)%4+1)+'모둠 대표가 지목해요',slides[8][2],slides[8][3],'talk'],
-defend:()=>slides[9],vote:()=>slides[10],
+first:()=>slides[5],day:()=>['낮 · 토의','낮이 되었습니다','1분 동안 자유롭게 토의해요.','','talk'],
+nominate:()=>['낮 · 지목',((turn-1)%4+1)+'모둠 대표가 지목해요',slides[7][2],slides[7][3],'talk'],
+defend:()=>slides[8],vote:()=>slides[9],
 scan:()=>['보안관 조사','친구 한 명을 골라요','보안관 카드를 보여 주고 조사할 친구를 지목해요.','','sheriff'],
 scanned:()=>['조사 결과',detail+'입니다!','','','sheriff'],
 pass:()=>['투표 결과','통과!','역할 카드는 숨겨요. 다음 낮으로 넘어가요.','','poll'],
@@ -195,7 +188,7 @@ function lessonArt(kind){
  const map=['layout','night','talk'].includes(kind);
  return `<svg role="img" aria-label="${heads[kind]} 그림. ${caption}" viewBox="0 0 320 410" preserveAspectRatio="xMidYMid meet">${rect(5,8,310,394,22,'#fbf2e2')}<g transform="translate(0 ${map?0:13})">${art}</g></svg>`;
 }
-const guideNotes=[notes[0],'책상을 ㅁ자로 놓아요.',notes[1],notes[2],notes[3],notes[8],notes[4], '“1분 동안 자유롭게 토의하세요.”',notes[5],'“지목된 친구는 해명하세요.”',notes[6],notes[6],notes[7],notes[8]];
+const guideNotes=[notes[0],notes[1],notes[2],notes[3],notes[8],notes[4], '“1분 동안 자유롭게 토의하세요.”',notes[5],'“지목된 친구는 해명하세요.”',notes[6],notes[6],notes[7],notes[8]];
 function draw(){
 const guide=state==='guide',s=guide?slides[idx]:scenes[state]();
 el('back').hidden=el('home').hidden=guide&&idx===0;
