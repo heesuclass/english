@@ -162,7 +162,7 @@ function seating(mode){
   }
   let center=mode==='layout'?arrow(120,90,90,'#62728f')+arrow(120,159,-90,'#62728f'):
     mode==='night'?line('M120 71 L171 83 L169 181 Z','#aa4d4d',2)+rect(61,107,118,31,10,paper)+txt(120,123,'서로 확인',22):
-    line('M61 127 Q113 112 172 86','#98651d',3)+arrow(157,92,-20,'#98651d')+rect(64,132,112,34,10,paper)+txt(120,149,'한 명 지목',22);
+    '<path transform="translate(69 128) rotate(-23)" d="M0 -2.5 H94 V-8 L109 0 94 8 V2.5 H0 Z" fill="#98651d"/>'+rect(64,132,112,34,10,paper)+txt(120,149,'한 명 지목',22);
   return '<g transform="translate(8,55) scale(1.27)">'+desks+center+'</g>';
 }
 function badge(x,y,name,symbol,color,w=124){
