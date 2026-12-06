@@ -171,7 +171,7 @@ function thumb(x,y,down){
   return `<g transform="translate(${x},${y}) rotate(${down?180:0})">${rect(-33,-3,15,36,4,'#5978ae',boardInk)}<path d="M-17 1q12-10 16-25 3-13 9-10 7 3 3 22l-2 8h17q10 0 8 10l-5 21q-1 7-10 7h-23l-13-4z" fill="#ffdbb5" stroke="#253252" stroke-width="3"/></g>`;
 }
 function lessonArt(kind){
- const heads={roles:'시민, 보안관, 마피아, 마피아보스',layout:'책상 배치',book:'역할 카드 숨기기',teams:'우리 반의 두 팀',sheriff:'보안관의 조사',night:'첫날 밤',talk:'지목과 해명',poll:'동시에 투표!',out:'카드를 열면?',finish:'승리 조건'};
+ const heads={roles:'시민, 보안관, 마피아, 마피아보스',layout:'책상 배치',book:'역할 카드 숨기기',teams:'우리 반의 두 팀',sheriff:'보안관 역할 카드',night:'첫날 밤',talk:'지목과 해명',poll:'동시에 투표!',out:'카드를 열면?',finish:'승리 조건'};
  if(!heads[kind])return '';
  let art='',caption='';
  if(['layout','night','talk'].includes(kind)){art=seating(kind);caption={layout:'ㅁ자로 앉아요',night:'마피아만 고개를 들어요',talk:'이번 줄에서 한 명이 말해요'}[kind]}
@@ -181,7 +181,13 @@ function lessonArt(kind){
  }
  else if(kind==='book'){art=rect(52,170,212,112,12,'#7288c1',boardInk,3)+'<path d="M60 171q51-17 96 2 48-21 100-4v99q-50-12-100 5-49-16-96-6z" fill="#fff9e9" stroke="#253252" stroke-width="3"/>'+line('M156 177v86','#a59d96')+badge(102,76,'내 역할','?',gold,96)+arrow(211,146,90,'#a75545');caption='나만 보고 책 속으로'}
  else if(kind==='teams'){art=badge(23,83,'시민팀','●',teal)+badge(173,83,'마피아팀','◆',coral)+txt(85,211,'시민',26)+txt(85,247,'보안관',26)+txt(235,211,'보스',26)+txt(235,247,'부하',26);caption='보스는 마피아팀이에요'}
- else if(kind==='sheriff'){art=badge(98,76,'보안관','★',gold)+line('M160 166v24M80 205v-15h160v15','#657085',3)+rect(20,208,126,60,13,teal,boardInk)+rect(174,208,126,60,13,coral,boardInk)+txt(83,239,'시민팀?',27)+txt(237,239,'마피아팀?',26);caption='한 명의 팀을 확인해요'}
+ else if(kind==='sheriff'){
+  art=rect(54,65,212,243,19,'#95c9bd',boardInk,3)+rect(49,59,212,243,19,'#e2f4eb',boardInk,3)
+    +'<path d="M155 78l46 15v34q-3 27-46 44-43-17-46-44V93z" fill="#ffe09a" stroke="#253252" stroke-width="4"/>'
+    +txt(155,122,'★',48)+txt(155,202,'보안관',43)
+    +rect(88,239,134,44,22,teal,boardInk,2)+txt(155,262,'시민팀',29);
+  caption='시민팀 소속 보안관';
+ }
  else if(kind==='poll'){art=rect(17,99,135,152,18,teal,boardInk,3)+rect(168,99,135,152,18,coral,boardInk,3)+thumb(84,153,false)+thumb(235,153,true)+txt(84,219,'통과',34)+txt(235,219,'아웃',34);caption='하나, 둘, 셋!'}
  else if(kind==='out'){for(const [i,a,b,col] of [[0,'시민팀','밤 · 2명 아웃',teal],[1,'부하','다음 낮',coral],[2,'보스','시민팀 승리',gold]]){const y=92+i*66;art+=rect(11,y,298,54,12,col)+txt(78,y+28,a,22)+arrow(151,y+27,0,boardInk)+txt(237,y+28,b,22)}caption='공개된 역할을 확인해요'}
  else if(kind==='finish'){art=rect(22,83,276,93,14,teal)+txt(160,111,'보스 또는 부하 전원 아웃',22)+txt(160,148,'시민팀 승리!',32)+rect(22,192,276,93,14,coral)+txt(160,221,'마피아 수 ≥ 시민팀 수',23)+txt(160,258,'마피아팀 승리!',32);caption='남은 인원을 확인해요'}
