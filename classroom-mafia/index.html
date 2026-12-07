@@ -20,6 +20,7 @@ const cards={
   "",
   "roles"
  ],
+ "secondGroup": ["2모둠이 낮 토의를 이어가요","3모둠과 4모둠도 차례대로 진행해요.","","exchange"],
  "englishRule": ["영어 사용 규칙","1~4모둠 차례에는 영어로 진행합니다:)\n한국어 사용 금지! 하지만, 영어처럼 들리면 인정~","","exchange"],
  "police": [
   "경찰은 시민팀이에요",
@@ -101,7 +102,7 @@ const cards={
  ]
 };
 Object.assign(cards,{"regroup":["재정비 시간","4모둠의 낮 투표와 그날 밤이 끝나면\n아침에 결과를 발표해요.\n\n다음 라운드부터는 살아남은 친구들만\n책상을 붙이고 한국어로만 게임해요.","",""],"freeTalk":["한국어 자유 토의","1분 동안 서로의 생각을 듣고 의심되는 친구를 이야기해요.","",""],"oneName":["후보 한 명 정하기","토의를 마치고 후보 한 명의 이름을 말해요.","",""],"yesNo":["아웃에 찬성하나요?","찬성표가 더 많으면 후보가 아웃돼요.\n반대가 더 많거나 동점이면 생존해요.","",""]});
-const guide=['cover','roles','englishRule','police','first','scan','day','q1','q2','discuss','nominate','rulesResult','night','regroup','freeTalk','oneName','yesNo','win'];
+const guide=['cover','roles','englishRule','police','first','scan','day','q1','q2','discuss','nominate','rulesResult','night','secondGroup','regroup','freeTalk','oneName','yesNo','win'];
 const notes={
  "englishRule":"1~4모둠 차례에 사용할 언어를 안내하세요.",
  "cover": "카드를 한 장씩 나눠 주고 자기만 확인하게 하세요.",
@@ -406,7 +407,7 @@ function classroomArt(key){
  const captions={
   roles:'마피아 3명 · 경찰 1명 · 나머지는 시민', first:'세 마피아만 눈을 떠요',
   police:'경찰 한 명만 깨어나요',scan:'경찰이 가리키면 선생님이 답해요',
-  day:'이번 모둠이 두 친구에게 질문해요',q1:'한 명씩 묻고, 모두 함께 들어요',
+  secondGroup:'ㅁ자 대형에서 두 번째 모둠이 낮 토의를 이어가요',day:'이번 모둠이 두 친구에게 질문해요',q1:'한 명씩 묻고, 모두 함께 들어요',
   q2:'질문받은 친구가 대답해요',discuss:'모둠 안에서 두 후보를 정해요',
   nominate:'후보 둘은 앞으로, 나머지는 동시에 지목!',rulesResult:'더 많은 표를 받은 후보가 아웃!',
   night:'마피아가 두 명을 차례로 지목해요',dawn:'눈을 뜨고 밤의 결과를 들어요'
@@ -457,6 +458,7 @@ function classroomArt(key){
  let floor=box(7,44,486,439,23,dark?'#e6eafa':'#fff8e9')+box(21,85,458,385,18,dark?'#d5ddec':'#f4e8d2');
  floor+=box(177,56,146,22,5,'#34665e');
 
+ if(key==='secondGroup')floor+=box(81,99,329,61,15,'#ffdda0','#ce9443');
  if(showGroup)floor+=box(24,157,55,242,15,'#ffdda0','#ce9443');
  let desks='',people='',action='';
  seats.forEach(([x,y,a],i)=>{
@@ -467,6 +469,7 @@ function classroomArt(key){
   if((key==='roles'||key==='police'||key==='scan')&&i===officer){shirt=mint;awake=true}
   if(key==='scan'&&i===officer)target=pos(subject);
   if(key==='night'&&mafia.includes(i))target=pos(i===9?14:12);
+  if(key==='secondGroup'&&i<6)shirt=gold;
   if(showGroup&&group.includes(i))shirt=gold;
   if(['q1','q2','day'].includes(key)&&i===respondent)shirt=mint;
   if(key==='day'&&i===second)shirt=mint;
