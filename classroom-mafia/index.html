@@ -453,9 +453,9 @@ function classroomArt(key){
  }
  const candidates=[0,5],front=[[177,207],[323,207]],group=[18,19,20,21,22];
  const showGroup=['day','q1','q2','discuss'].includes(key);
- let floor=box(7,9,486,509,23,dark?'#e6eafa':'#fff8e9')+box(21,85,458,385,18,dark?'#d5ddec':'#f4e8d2');
- floor+=box(177,56,146,22,5,'#34665e')+label(250,68,'교실 앞',16,'white');
- floor+=label(250,34,'우리 반 교실 · 배치 예시',19,'#526079');
+ let floor=box(7,44,486,439,23,dark?'#e6eafa':'#fff8e9')+box(21,85,458,385,18,dark?'#d5ddec':'#f4e8d2');
+ floor+=box(177,56,146,22,5,'#34665e');
+
  if(showGroup)floor+=box(24,157,55,242,15,'#ffdda0','#ce9443');
  let desks='',people='',action='';
  seats.forEach(([x,y,a],i)=>{
@@ -476,28 +476,28 @@ function classroomArt(key){
  if(ballot){
   front.forEach(([x,y],j)=>{action+=student(candidates[j],x,y,0,j?pink:mint,false,null)+pill(x,y+45,95,'후보 '+(j+1),j?pink:mint)});
   if(key==='nominate'){
-   action+=pointingHand(179,313,-94,1.35,skin[0],mint)+pointingHand(319,313,-86,1.35,skin[2],pink)+pill(248,363,204,'하나, 둘, 셋… Point!',gold,21);
+   action+=pointingHand(179,313,-94,1.35,skin[0],mint)+pointingHand(319,313,-86,1.35,skin[2],pink);
   }else action+=pill(177,301,97,'10표',mint)+pill(323,301,97,'11표',pink)+pill(323,353,97,'아웃',gold);
  }else if(key==='roles'){
   action+=pill(250,209,210,'마피아 '+initialM+'명',pink)+pill(250,268,210,'경찰 1명',mint)+pill(250,327,210,'시민 '+(total-initialM-1)+'명',blue);
  }else if(key==='first'){
-  action+=path('M161 158 L400 304 L105 400 Z','#9c5766',2,'none','stroke-dasharray="6 7"')+pill(250,276,167,'서로 얼굴 확인','#ffe1db');
+  action+=path('M161 158 L400 304 L105 400 Z','#9c5766',2,'none','stroke-dasharray="6 7"');
  }else if(key==='police'||key==='scan'){
-  action+=arrow(271,402,410,315,'#277e6d')+pill(254,244,190,'경찰 → 한 명 조사',mint);
-  if(key==='scan')action+=pill(252,300,218,'선생님: 끄덕 / 절레절레','#fff9eb',19);
+  action+=arrow(271,402,410,315,'#277e6d');
+
  }else if(key==='day'){
-  action+=arrow(86,280,408,222,'#867137')+arrow(89,291,370,400,'#867137')+pill(251,286,142,'두 명에게 질문',gold);
+  action+=arrow(86,280,408,222,'#867137')+arrow(89,291,370,400,'#867137');
  }else if(key==='q1'||key==='q2'){
   action+=key==='q1'?arrow(88,275,410,223,'#966b21'):arrow(410,223,88,275,'#267c6c');
-  action+=pill(251,306,204,key==='q1'?'What’s your role?':'I’m a citizen!',key==='q1'?gold:mint);
+
  }else if(key==='discuss'){
-  action+=pill(213,225,183,'우리 모둠 의논',gold)+arrow(210,253,210,282,'#a7792b')+pill(166,312,95,'후보 1',mint)+pill(265,312,95,'후보 2',pink);
+  action+=arrow(210,253,210,282,'#a7792b')+pill(166,312,95,'후보 1',mint)+pill(265,312,95,'후보 2',pink);
  }else if(key==='night'){
-  action+=pill(250,258,200,'두 명을 차례로 지목',pink)+arrow(280,287,369,395,'#ad5663')+arrow(246,287,271,395,'#ad5663');
+  action+=arrow(280,287,369,395,'#ad5663')+arrow(246,287,271,395,'#ad5663');
  }else if(key==='dawn'){
-  action+=dot(250,218,32,gold)+pill(250,301,210,'선생님이 결과 발표',mint);
+  action+=dot(250,218,32,gold);
  }
- return '<svg role="img" aria-label="'+captions[key]+'" viewBox="0 0 500 540" preserveAspectRatio="xMidYMid meet">'+floor+desks+people+action+label(250,494,captions[key],21)+'</svg>';
+ return '<svg role="img" aria-label="'+captions[key]+'" viewBox="0 36 500 456" preserveAspectRatio="xMidYMid meet">'+floor+desks+people+action+'</svg>';
 }
 
 function pictureFor(key,fallback){
