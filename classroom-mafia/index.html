@@ -205,8 +205,9 @@ el('editForm').onsubmit=e=>{
 };
 function active(){return state==='guide'?guide[idx]:state==='firstScan'?'scan':state}
 let practiceIndex=-1;
+function isPracticePage(key){return key==='q1'||key==='q2'}
 function practiceLines(){
- return phrase('q1',2).replace(/Who do you think in the mafia\?/g,'Who do you think is in the mafia?').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ return phrase(guide[idx],2).replace(/Who do you think in the mafia\?/g,'Who do you think is in the mafia?').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 }
 function snapshot(){return {practiceIndex,state,idx,turn,m,c,policeAlive,winner,remaining:Math.max(0,until-Date.now())}}
 function act(fn){history.push(snapshot());fn();draw()}
@@ -224,7 +225,7 @@ function beginKoreanTalk(){state='freeTalk';until=Date.now()+60000}
 function nextMorning(){turn++;if(turn<5)state='q1';else if(turn===5)state='regroup';else beginKoreanTalk()}
 function forward(){
  if(state==='guide'){
-  if(guide[idx]==='q1'&&practiceIndex+1<practiceLines().length){practiceIndex++;return}
+  if(isPracticePage(guide[idx])&&practiceIndex+1<practiceLines().length){practiceIndex++;return}
   practiceIndex=-1;if(idx<guide.length-1)idx++;else start();return
  }
  switch(state){
@@ -507,7 +508,7 @@ function draw(){
  applyFormats(key);
  el('copy').classList.toggle('bilingual',key==='q1'||key==='q2');
  const main=document.querySelector('main');main.classList.toggle('live-flow',!isGuide);main.classList.toggle('night-flow',!isGuide&&['first','scan','night'].includes(key));
- const practicing=isGuide&&key==='q1'&&practiceLines().length>0;
+ const practicing=isGuide&&isPracticePage(key)&&practiceLines().length>0;
  main.classList.toggle('question-practice',practicing);
  const simple=!isGuide&&pointerMode&&key==='result';
  document.querySelector('main').classList.toggle('result-only',simple);
