@@ -16,10 +16,11 @@ const cards={
  ],
  "roles": [
   "게임 역할 구성",
-  "마피아 3명 : 밤마다 시민 2명을 탈락시켜요\n경찰 1명 : 밤마다 한 명씩 마피아 여부를 조사해요\n시민 : 낮 동안 마피아를 찾아 지목해요\n\n1~4모둠 차례에는 영어로 진행합니다:) \n한국어 사용 금지! 하지만, 영어처럼 들리면 인정~ ",
+  "마피아 3명 : 밤마다 시민 2명을 탈락시켜요\n경찰 1명 : 밤마다 한 명씩 마피아 여부를 조사해요\n시민 : 낮 동안 마피아를 찾아 지목해요",
   "",
   "roles"
  ],
+ "englishRule": ["영어 사용 규칙","1~4모둠 차례에는 영어로 진행합니다:)\n한국어 사용 금지! 하지만, 영어처럼 들리면 인정~","","exchange"],
  "police": [
   "경찰은 시민팀이에요",
   "밤마다 한 명씩 마피아 여부를 조사해요\n선생님이 경찰에게만 결과를 알려 줘요.",
@@ -100,8 +101,9 @@ const cards={
  ]
 };
 Object.assign(cards,{"regroup":["재정비 시간","4모둠의 낮 투표와 그날 밤이 끝나면\n아침에 결과를 발표해요.\n\n다음 라운드부터는 살아남은 친구들만\n책상을 붙이고 한국어로만 게임해요.","",""],"freeTalk":["한국어 자유 토의","1분 동안 서로의 생각을 듣고 의심되는 친구를 이야기해요.","",""],"oneName":["후보 한 명 정하기","토의를 마치고 후보 한 명의 이름을 말해요.","",""],"yesNo":["아웃에 찬성하나요?","찬성표가 더 많으면 후보가 아웃돼요.\n반대가 더 많거나 동점이면 생존해요.","",""]});
-const guide=['cover','roles','police','first','scan','day','q1','q2','discuss','nominate','rulesResult','night','regroup','freeTalk','oneName','yesNo','win'];
+const guide=['cover','roles','englishRule','police','first','scan','day','q1','q2','discuss','nominate','rulesResult','night','regroup','freeTalk','oneName','yesNo','win'];
 const notes={
+ "englishRule":"1~4모둠 차례에 사용할 언어를 안내하세요.",
  "cover": "카드를 한 장씩 나눠 주고 자기만 확인하게 하세요.",
  "roles": "경찰도 시민팀 인원에 포함됩니다. 역할 카드는 책에 숨깁니다.",
  "police": "경찰은 첫날 밤부터 매일 한 명을 조사합니다. 정체를 공개할 의무는 없습니다.",
@@ -135,6 +137,14 @@ el('copyEdition').onclick=async()=>{
  try{await navigator.clipboard.writeText(link);el('copyEdition').textContent='링크 복사됨'}
  catch{const field=el('editionFallback');field.hidden=false;field.value=link;field.select()}
 };
+// Move the language notice in previously saved or shared role descriptions, too.
+if(typeof wording.roles?.[1]==='string'){
+ const parts=wording.roles[1].match(/^([\s\S]+?)\n\s*\n([^\n]*영어[^\n]*\n[^\n]*한국어[^\n]*)\s*$/);
+ if(parts){
+  wording.roles[1]=parts[1].trimEnd();
+  wording.englishRule={1:parts[2].trim(),...wording.englishRule};
+ }
+}
 function originalText(key,i){
  if(i===3)return notes[key];
  if(key==='roles'&&i===1)return cards.roles[1].replace('마피아 3명','마피아 '+initialM+'명');
