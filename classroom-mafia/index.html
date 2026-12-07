@@ -82,13 +82,13 @@ const cards={
  ],
  "night": [
   "밤이 되었습니다",
-  "마피아만 고개를 들어요.\n함께 한 명을 지목하고 다시 엎드려요.",
+  "마피아만 고개를 들어요.\n서로 다른 시민팀 두 명을 지목하고 다시 엎드려요.",
   "",
   "moon"
  ],
  "dawn": [
   "아침이 되었습니다",
-  "밤의 결과를 들어요.\n아웃된 친구는 질문과 투표를 쉬어요.",
+  "밤에 지목된 두 명을 확인해요.\n아웃된 친구는 질문과 투표를 쉬어요.",
   "",
   "sun"
  ],
@@ -113,8 +113,8 @@ const notes={
  "nominate": "두 후보를 앞에 떨어져 세우세요. 후보를 제외한 생존자가 셋에 동시에 한 명을 가리킵니다.",
  "rulesResult": "두 후보가 받은 표를 비교합니다. 더 많은 표를 받은 후보만 아웃, 동점이면 둘 다 생존입니다.",
  "result": "결과를 발표하고 승리 조건을 확인하세요. 포인터 모드에서는 승리 시 End 키로 마무리합니다.",
- "night": "살아 있는 마피아들이 시민팀 한 명을 함께 지목합니다. 대상은 아침에 발표하세요.",
- "dawn": "밤에 지목된 한 명을 발표하고 승리 조건을 확인합니다. 다음 모둠 차례입니다.",
+ "night": "첫날 밤을 제외하고 매일 밤, 마피아가 서로 다른 시민팀 두 명을 차례로 지목합니다. 두 사람의 이름을 아침에 발표하세요.",
+ "dawn": "밤에 지목된 두 명을 함께 발표하고 승리 조건을 확인합니다. 다음 모둠 차례입니다.",
  "win": "경찰도 시민팀으로 셉니다. 투표 횟수 제한은 없습니다."
 };
 const editFields=['editTitle','editDesc','editEnglish','editNote'];
@@ -138,7 +138,7 @@ function originalText(key,i){
  if(key==='roles'&&i===1)return cards.roles[1].replace('마피아 3명','마피아 '+initialM+'명');
  return cards[key][i];
 }
-function phrase(key,i,source=wording){const value=source[key]?.[i];return typeof value==='string'?value:originalText(key,i)}
+function phrase(key,i,source=wording){const value=source[key]?.[i];if(typeof value!=='string')return originalText(key,i);if(key==='night'&&i===1)return value.replace('함께 한 명을 지목하고 다시 엎드려요.','서로 다른 시민팀 두 명을 지목하고 다시 엎드려요.');if((key==='dawn'||key==='night')&&i===3)return value.replace('밤에 지목된 한 명','밤에 지목된 두 명').replace('시민팀 한 명을 함께 지목','서로 다른 시민팀 두 명을 함께 지목');return value}
 const formatTargets=["title","desc","english","script"],fontBases=["clamp(42px,min(6vw,10.4vh),115px)","clamp(26px,min(3.65vw,6.55vh),75px)","clamp(24px,min(3.3vw,5.7vh),66px)","24px"];
 const defaultInk=['#202644','#202644','#202644','#222841'];
 function fieldFormat(key,i,source){
@@ -209,6 +209,11 @@ function home(){state='guide';idx=0;history=[];draw()}
 function back(){const last=history.pop();if(!last)return;({state,idx,turn,m,c,policeAlive,winner}=last);until=Date.now()+last.remaining;draw()}
 function checkWin(){winner=m===0?'시민팀':m>=c?'마피아팀':'';if(winner)state='win';return Boolean(winner)}
 function eliminate(role,next){if(role==='마피아')m--;else c--;if(role==='경찰')policeAlive=false;if(!checkWin())state=next}
+function finishNight(includesPolice){
+ c-=2;
+ if(includesPolice)policeAlive=false;
+ if(!checkWin()){turn++;state='day'}
+}
 function forward(){
  if(state==='guide'){if(idx<guide.length-1)idx++;else start();return}
  switch(state){
@@ -377,7 +382,7 @@ function classroomArt(key){
   day:'이번 모둠이 두 친구에게 질문해요',q1:'한 명씩 묻고, 모두 함께 들어요',
   q2:'질문받은 친구가 대답해요',discuss:'모둠 안에서 두 후보를 정해요',
   nominate:'후보 둘은 앞으로, 나머지는 동시에 지목!',rulesResult:'더 많은 표를 받은 후보가 아웃!',
-  night:'마피아들이 같은 친구를 가리켜요',dawn:'눈을 뜨고 밤의 결과를 들어요'
+  night:'마피아가 두 명을 차례로 지목해요',dawn:'눈을 뜨고 밤의 결과를 들어요'
  };
  if(!Object.hasOwn(captions,key))return '';
  const dark=['first','police','scan','night'].includes(key), ballot=['nominate','rulesResult'].includes(key);
@@ -434,7 +439,7 @@ function classroomArt(key){
   if((key==='roles'||key==='first'||key==='night')&&mafia.includes(i)){shirt=pink;awake=true}
   if((key==='roles'||key==='police'||key==='scan')&&i===officer){shirt=mint;awake=true}
   if(key==='scan'&&i===officer)target=pos(subject);
-  if(key==='night'&&mafia.includes(i))target=pos(12);
+  if(key==='night'&&mafia.includes(i))target=pos(i===9?14:12);
   if(showGroup&&group.includes(i))shirt=gold;
   if(['q1','q2','day'].includes(key)&&i===respondent)shirt=mint;
   if(key==='day'&&i===second)shirt=mint;
@@ -462,7 +467,7 @@ function classroomArt(key){
  }else if(key==='discuss'){
   action+=pill(213,225,183,'우리 모둠 의논',gold)+arrow(210,253,210,282,'#a7792b')+pill(166,312,95,'후보 1',mint)+pill(265,312,95,'후보 2',pink);
  }else if(key==='night'){
-  action+=pill(250,258,160,'마피아의 선택',pink)+arrow(282,289,371,397,'#ad5663');
+  action+=pill(250,258,200,'두 명을 차례로 지목',pink)+arrow(280,287,369,395,'#ad5663')+arrow(246,287,271,395,'#ad5663');
  }else if(key==='dawn'){
   action+=dot(250,218,32,gold)+pill(250,301,210,'선생님이 결과 발표',mint);
  }
@@ -504,7 +509,9 @@ function draw(){
   button('동점',()=>state='night','mint');
   for(const role of ['마피아','시민','경찰'])if(role!=='경찰'||policeAlive)button(role+' 아웃',()=>eliminate(role,'night'),'red')
  }else if(!pointerMode&&key==='dawn'){
-  for(const role of policeAlive?['시민','경찰']:['시민'])button(role+' 아웃',()=>{turn++;eliminate(role,'day')})
+  const civilians=c-(policeAlive?1:0);
+  if(civilians>=2)button('시민 2명 아웃',()=>finishNight(false));
+  if(policeAlive&&civilians>=1)button('시민 1명 + 경찰 아웃',()=>finishNight(true))
  }else button(key==='win'?'홈으로':'다음 →',forward);
  if(state==='discuss'){timerId=setInterval(clock,250);clock()}
 }
