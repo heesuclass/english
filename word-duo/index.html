@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#214bc7"><title>네 글자 이어 말하기 · 점심 십오야</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#182748;--blue:#214bc7;--cream:#fffcf1;--yellow:#ffdc57;--red:#ff745a}
+body{margin:0;background-color:#f9f5e8;background-image:radial-gradient(#d7cfb9 1px,transparent 1px);background-size:16px 16px;color:var(--ink);font:700 18px/1.45 'TDTD귀욤뭉이','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+button,select{font:inherit;color:inherit;cursor:pointer}button{border:2px solid var(--ink);border-radius:12px;background:var(--cream);padding:.65em 1.15em;box-shadow:0 3px var(--ink);transition:transform .12s}button:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}button:focus-visible,select:focus-visible{outline:4px solid #ff9a25;outline-offset:3px}
+header{max-width:1360px;margin:auto;padding:20px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:1000;letter-spacing:-.07em;font-size:1.25rem}.sun{display:grid;place-items:center;width:37px;height:37px;color:var(--ink);background:#ffbc46;clip-path:polygon(50% 0,60% 17%,77% 7%,80% 25%,99% 25%,90% 44%,100% 55%,83% 63%,88% 83%,67% 81%,56% 100%,45% 85%,28% 95%,25% 77%,6% 79%,13% 58%,0 50%,15% 37%,7% 21%,29% 20%,33% 3%);font-size:18px;letter-spacing:0}.tools,.actions,.settings{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.tools button{font-size:.85rem;padding:.52em .85em;border-radius:30px;box-shadow:none}
+main{max-width:1310px;width:93%;margin:0 auto 18px}.stage{background:var(--blue);background-image:radial-gradient(ellipse at 50% 80%,#356fee 0,transparent 66%),repeating-linear-gradient(118deg,transparent 0 34px,#ffffff05 34px 61px);border:3px solid var(--ink);border-radius:30px;box-shadow:0 7px #142548;position:relative;overflow:hidden;isolation:isolate;color:#fff9e9;text-align:center;padding:clamp(32px,5vh,64px) 20px;min-height:clamp(365px,54vh,630px);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.stage:before,.stage:after{content:"";position:absolute;left:26px;right:26px;height:7px;background:radial-gradient(circle,#fff6b2 2.5px,transparent 3.5px) 0 0/24px 7px;opacity:.8;pointer-events:none}.stage:before{top:12px}.stage:after{bottom:12px}
+.spark{position:absolute;z-index:-1;line-height:1;color:var(--yellow);font-size:clamp(44px,7vw,95px);text-shadow:3px 3px 0 var(--ink);pointer-events:none}.s1{top:18%;left:8%;transform:rotate(-15deg)}.s2{right:9%;bottom:20%;color:#ff976e;transform:rotate(12deg)}.s3{left:19%;bottom:25%;font-size:24px;color:#83e8dd}
+h1,h2,p{margin:0}h1{font-size:clamp(46px,6.4vw,100px);font-weight:1000;letter-spacing:-.09em;line-height:1.18;text-shadow:2px 4px 0 #102f83}h1 .hot{color:var(--yellow)}.stage p{margin-top:17px;font-size:clamp(17px,1.65vw,27px);font-weight:700}.tiles{display:flex;justify-content:center;gap:clamp(6px,1.1vw,20px);margin:26px auto 5px;align-items:center}.tile{width:clamp(55px,8vw,118px);aspect-ratio:1/1.02;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16%;display:grid;place-items:center;font-size:clamp(36px,5.6vw,80px);line-height:1;font-weight:1000;box-shadow:0 6px #11224c}.tile:nth-child(3){margin-left:clamp(7px,1.3vw,22px)}.blank{background:#153da8;border:2px dashed #92afff;color:#b6caff;box-shadow:0 5px #163385}.accent{background:var(--yellow)}.sample .tile:first-child{transform:rotate(-5deg)}.sample .tile:last-child{transform:rotate(5deg)}
+.controls{background:#fffdf6;border:2px solid var(--ink);border-radius:22px;box-shadow:0 4px var(--ink);margin-top:21px;padding:18px clamp(16px,3vw,45px);display:flex;align-items:center;justify-content:space-between;gap:20px}.settings label{display:flex;flex-direction:column;text-align:left;gap:4px;font-size:14px;color:#4d5365}.settings{gap:clamp(10px,2vw,35px)}select{border:1.5px solid #acafbc;border-radius:8px;padding:6px 9px;background:#fff;font-size:16px;font-weight:800}.primary{background:var(--yellow);font-size:clamp(18px,1.6vw,26px);font-weight:900;padding:.62em 1.35em}.alt{background:#ddf5eb}.foot{display:flex;justify-content:space-between;align-items:center;color:#505972;font-size:14px;padding:17px 5px;gap:10px}.link{background:none;border:none;box-shadow:none;text-decoration:underline;padding:5px;color:#414a62;font-size:14px}.stage.play{min-height:clamp(360px,62vh,750px)}.meta{display:flex;gap:10px;margin-bottom:20px;justify-content:center;flex-wrap:wrap}.chip{border:1px solid #a5baff;padding:4px 16px;border-radius:30px;font-size:clamp(16px,1.6vw,22px);background:#173fa7}.play .tile{width:clamp(55px,13vw,190px);font-size:clamp(42px,9vw,144px)}h2{font-size:clamp(34px,5vw,75px);line-height:1.18;letter-spacing:-.06em}.play .actions{margin-top:28px}.reveal{animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.88)}to{transform:scale(1)}}.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}.navrow button{font-size:16px}.ranks{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}.rank{background:var(--cream);color:var(--ink);border-radius:9px;padding:8px 14px}.rank.win{background:var(--yellow)}dialog{max-width:min(520px,92vw);padding:24px;border:3px solid var(--ink);border-radius:20px;background:var(--cream);color:var(--ink)}dialog::backdrop{background:#15213ca8}dialog p{margin:8px 0 22px}dialog h2{font-size:28px}
+@media(max-width:850px){.controls{flex-direction:column;gap:16px}.settings{justify-content:center}.stage{min-height:345px}.s1{left:3%}.s2{right:3%}}@media(max-width:520px){body{font-size:16px}header{padding:12px 4%}.brand{gap:5px;font-size:17px}.tools{gap:5px}.tools button{font-size:13px}.stage{padding:36px 9px;border-radius:20px;min-height:310px}.stage h1{font-size:clamp(32px,8.5vw,45px)}.s1{top:12%}.s2{bottom:9%}.foot{align-items:flex-start;flex-wrap:wrap}.controls{padding:15px 8px}.settings{gap:10px}.settings label{font-size:13px}.settings select{padding:6px 4px}.navrow{justify-content:center}.play .tile{width:17vw}.s3{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Scale the stage to the classroom display, with the controls outside the word row. */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{width:100%;max-width:none;padding:clamp(7px,1.25vh,15px) 2vw}
+main{max-width:none;width:97.5%;margin:0 auto 10px;flex:1;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0}
+body[data-screen="home"] h1{font-size:clamp(35px,7.5vw,190px)}
+.sample .tile{width:min(16.8vw,27vh);font-size:min(13.4vw,21vh)}
+body[data-screen="home"] .stage p{font-size:clamp(17px,2.25vw,52px)}
+.play.stage{min-height:0;padding:clamp(20px,3vh,44px) 1.3%;border-radius:20px}
+.play h2{font-size:clamp(39px,min(10.2vw,16vh),216px);max-width:100%;overflow-wrap:anywhere}
+.play .rank{font-size:clamp(20px,2.6vw,68px)}
+.play .chip{font-size:clamp(16px,min(2.1vw,4vh),44px)}
+.play .actions button{color:var(--ink);font-size:clamp(17px,min(2.2vw,4.3vh),50px);padding:.37em 1em}
+body:is([data-screen="question"],[data-screen="answer"]) .play{display:grid;grid-template-rows:auto 1fr auto;justify-content:stretch;align-items:center;gap:clamp(4px,.65vh,12px)}
+.prompt-top,.prompt-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-inline:.8vw}
+.prompt-top h2{font-size:clamp(22px,min(3vw,6vh),75px)}
+.prompt-top .meta,.prompt-bottom .actions{margin:0}
+.prompt-bottom{min-height:clamp(40px,6.3vh,78px)}
+.prompt-bottom p{margin:0;font-size:clamp(14px,min(1.75vw,3.6vh),36px);text-align:left}
+.play .tiles{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15vw;margin:0;align-self:stretch;align-items:center}
+.play .tile{width:100%;height:min(100%,33vw);min-height:min(23vw,43vh);aspect-ratio:auto;border-radius:clamp(10px,1.6vw,34px);font-size:min(19.5vw,48vh);margin:0;line-height:1}
+.navrow{margin-top:clamp(8px,1.2vh,16px);flex-wrap:nowrap}
+.navrow button{padding:.32em .9em}.pointer-help{font-size:clamp(13px,1.2vw,27px);color:#505972;text-align:center}
+@media (max-width:650px){.navrow{justify-content:space-between}.pointer-help{font-size:12px}.prompt-top,.prompt-bottom{flex-direction:column}.prompt-top .meta{gap:5px}.prompt-bottom p{text-align:center}.play .tile{height:min(100%,34vw)}.play .tiles{gap:1vw}.prompt-bottom{min-height:74px}.controls{margin-top:12px}.prompt-top .chip{padding:2px 10px}}
+@media (max-height:520px) and (orientation:landscape){header{padding-block:4px}.brand{font-size:16px}.brand .sun{width:26px;height:26px}.tools button,.navrow button{font-size:13px;padding:3px 10px}.play.stage{padding-block:12px}.stage:before,.stage:after{display:none}.navrow{margin-top:7px}.prompt-bottom{min-height:30px}.play .tile{font-size:min(19.5vw,45vh)}}
+</style></head>
+<body><header><div class="brand"><span class="sun" aria-hidden="true">★</span>점심 십오야</div><div class="tools"><button id="sound" aria-pressed="true">소리 켜짐</button><button id="full">전체 화면</button></div></header><main id="app"></main><dialog id="dialog"><h2 id="dlgTitle"></h2><p id="dlgText"></p><div class="actions"><button id="cancel">계속하기</button><button id="confirm" class="primary"></button></div></dialog>
+<script>
+const source='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const easyWords='비밀번호 고속도로 손목시계 종이접기 받아쓰기 소꿉놀이 줄다리기 숨바꼭질 공기놀이 운동선수 국가대표 준비운동 체육대회 졸업사진 학급회의 점심시간 안전벨트 횡단보도 지하철역 회전목마 놀이공원 미끄럼틀 비눗방울 자석블록 보물찾기 그림일기 연필깎이 모눈종이 일기예보 인공지능 휴대전화 와이파이 스피커폰 블루투스 비행접시 우주여행 북극여우 바다거북 하이에나 카멜레온 오랑우탄 청개구리 고슴도치 아나콘다 신데렐라 백설공주 피노키오 텔레비전 슈퍼마켓 분리수거 재활용품 빨래집게 전기밥솥 프라이팬 고무장갑 두루마리 계란말이 김치찌개 된장찌개 새우튀김 감자튀김 비빔국수 잔치국수 순대국밥 꼬마김밥 유부초밥 치즈피자 파인애플 블루베리 카스텔라 막대사탕 요구르트 마시멜로 복숭아뼈 물수제비 알록달록 싱글벙글 새콤달콤 아기자기 옹기종기 뒤죽박죽 해바라기 병아리콩 태권도복 나무늘보 카네이션 허수아비 모래시계 양념치킨 샌드위치 초등학교 미술시간 눈치게임'.split(' ');
+const challengeWords=[
+  ...'치즈스틱 컵떡볶이 타코야키 크루아상 토르티야 카푸치노 아보카도 마카로니 모차렐라 컵케이크 크림치즈 과일꼬치 누룽지탕 페퍼로니 미숫가루 치킨너겟 허니버터 짜장라면 연유라테 참치마요 약과쿠키 콘샐러드 소시지빵 순살치킨 멜론소다 야채호빵 찰떡파이'.split(' '), // 먹거리
+  ...'급식당번 자리뽑기 학급임원 채점기준 독서기록 자율학습 모둠활동 오답노트 학교축제 반장선거 현장학습 수행평가 미술도구 영어사전 연습문제 체험학습 방학숙제 학용품점 시험범위 교환일기 포스트잇 코팅필름 받아올림 곱셈구구 수수께끼 사물놀이'.split(' '), // 학교생활
+  ...'끝말잇기 땅따먹기 공기놀이 멀리뛰기 딱지치기 술래잡기 인물퀴즈 퀴즈대회 보드게임 카드마술 스무고개 만화영화 놀이기구 트램펄린 워터파크 스케이트 배드민턴 탁구라켓 포토카드 타임랩스 스포일러 예고영상 콘서트장'.split(' '), // 놀이·문화
+  ...'블루투스 스크린샷 알고리즘 이모티콘 바로가기 잠금화면 비행모드 전원버튼 로그아웃 다운로드 음성인식 비행기표 캡처도구 검색기록 단축번호 대중교통 버스카드 환승통로 블랙박스 무선충전 장바구니 탁상시계 구둣주걱 손톱깎이 수면안대 손소독제 보온물병 안전고리'.split(' '), // 생활용품·디지털
+];
+const warmups={
+  easy:'초코우유 생일파티 가족사진 동물병원 축구선수 수영선수 소방대원 물총놀이 딸기우유 수박화채'.split(' '),
+  challenge:'고속버스 액정필름 구슬치기 초성퀴즈 국어사전 종례시간 야구모자 무지개떡 화면녹화 전화번호'.split(' '),
+};
+let level='challenge';
+const app=document.querySelector('#app'), modal=document.querySelector('#dialog');
+let state='home',teams=5,perTeam=10,seconds=0,quiet=false,practice=false,team=0,idx=0,scores=[],answered=[],deck=[],timer,deadline,audio,confirmAction;
+try{quiet=localStorage.getItem('wordduo-muted')==='yes'}catch{}
+function soundLabel(){sound.textContent=quiet?'소리 꺼짐':'소리 켜짐';sound.setAttribute('aria-pressed',String(!quiet))}
+function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}}
+function play(notes){if(quiet||!audio)return;try{notes.forEach((f,i)=>{const t=audio.currentTime+i*.11,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.2)})}catch{}}
+sound.onclick=()=>{quiet=!quiet;unlock();try{localStorage.setItem('wordduo-muted',quiet?'yes':'no')}catch{}soundLabel();play([620])};soundLabel();
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{info('전체 화면','브라우저 메뉴의 전체 화면을 선택하거나 컴퓨터에서 F11을 눌러 줘.')}};document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'전체 화면 닫기':'전체 화면');
+const stars='<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✷</span><span class="spark s3" aria-hidden="true">✧</span>';
+function tiles(w,shown,sample=false){return '<div class="tiles '+(sample?'sample':'')+'" aria-label="'+(shown?w:w.slice(0,2)+' 빈칸 두 개')+'">'+[...w].map((c,i)=>'<span aria-hidden="true" class="tile '+(i<2?'':shown?'accent reveal':'blank')+'">'+(i<2||shown?c:'?')+'</span>').join('')+'</div>'}
+function button(action,txt,cls=''){return '<button class="'+cls+'" data-act="'+action+'">'+txt+'</button>'}
+function select(label,id,opts,current){return '<label>'+label+'<select id="'+id+'">'+opts.map(([n,t])=>'<option value="'+n+'" '+(n===current?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
+function stop(){clearInterval(timer);timer=null}
+function home(){stop();state='home';document.body.dataset.screen='home';app.innerHTML='<section class="stage">'+stars+'<h1><span class="hot">네 글자</span> 이어 말하기</h1><p>앞 두 글자를 들으면, 뒤 두 글자를 외쳐!</p>'+tiles(level==='challenge'?'스무고개':'비밀번호',false,true)+'</section><div class="controls"><div class="settings">'+select('난이도','level',[['challenge','도전'],['easy','쉬움']],level)+select('참가 모둠','teams',Array.from({length:8},(_,i)=>[i+1,(i+1)+'모둠']),teams)+select('모둠당 문제','questions',[3,5,7,10].map(n=>[n,n+'문제']),perTeam)+select('정답 공개','time',[[0,'포인터로'],[3,'3초 후'],[5,'5초 후']],seconds)+'</div><div class="actions">'+button('practice','연습 게임')+button('start','게임 시작','primary')+'</div></div><div class="foot"><span>포인터 다음 버튼으로 진행 · 맞히면 1점</span>'+'<div><a class="link" href="https://heesuclass.github.io/english/word-duo/questions.pdf" download="네글자_이어말하기_문제집.pdf">인쇄용 문제 PDF</a>'+button('download','오프라인용 저장','link')+'</div>'+'</div>'}
+function shuffled(list){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function historyKey(){return level==='easy'?'wordduo-history':'wordduo-challenge-history'}
+function recentWords(){
+  try{const list=JSON.parse(localStorage.getItem(historyKey())||'[]');return Array.isArray(list)?list:[]}catch{return []}
+}
+function makeDeck(){
+  const recent=recentWords();
+  const pool=level==='easy'?easyWords:challengeWords;
+  return [...shuffled(pool.filter(w=>!recent.includes(w))),...recent.filter(w=>pool.includes(w))];
+}
+function remember(w){
+  const recent=recentWords().filter(previous=>previous!==w);
+  recent.push(w);
+  try{localStorage.setItem(historyKey(),JSON.stringify(recent))}catch{}
+}
+function begin(p){level=document.querySelector('#level').value;teams=+document.querySelector('#teams').value;perTeam=+document.querySelector('#questions').value;seconds=+document.querySelector('#time').value;practice=p;team=idx=0;scores=Array(p?1:teams).fill(0);answered=scores.slice();deck=p?[...warmups[level]]:makeDeck();ready()}
+const count=()=>practice?deck.length:perTeam;
+const word=()=>deck[team*count()+idx];
+const chip=t=>'<span class="chip">'+t+'</span>';
+function nav(){return '<div class="navrow">'+button('homeAsk','홈으로')+'<span class="pointer-help">'+(state==='answer'?'포인터 다음 · 정답 1점　/　이전 · 패스':'포인터 다음 버튼으로 진행')+'</span>'+button('endAsk','게임 끝내기')+'</div>'}
+function stage(content,footer=nav()){document.body.dataset.screen=state;app.innerHTML='<section class="stage play">'+stars+content+'</section>'+footer}
+function ready(){state='ready';play([392,523]);stage('<div class="meta">'+chip(practice?'연습 게임':'모둠 대결')+'</div><h2>'+(practice?'연습':(team+1)+'모둠')+' 준비!</h2><p>'+count()+'문제 · '+(seconds?seconds+'초 뒤 정답 공개':'포인터로 정답 공개')+'</p><div class="actions">'+button('ask','첫 문제 보기','primary')+'</div>')}
+function ask(){stop();state='question';if(!practice)remember(word());drawQuestion(false);if(seconds)startTimer(seconds*1000)}
+function startTimer(ms){deadline=Date.now()+ms;timer=setInterval(()=>{const rest=Math.ceil((deadline-Date.now())/1000);const clock=document.getElementById('clock');if(rest<=0){reveal();return}if(clock&&clock.textContent!==rest+'초'){clock.textContent=rest+'초';play([440])}},80)}
+function drawQuestion(shown){
+  const title=shown?'예시 정답':'뒤 두 글자는?';
+  const badges=chip(practice?'연습':(team+1)+'모둠')+chip((idx+1)+' / '+count()+' 문제');
+  const clock=seconds&&!shown?'<span id="clock" class="chip">'+seconds+'초</span>':'';
+  const controls=shown?button('pass','패스 · 0점')+button('point','정답 · +1점','primary'):button('reveal','정답 공개','primary');
+  stage('<div class="prompt-top"><h2>'+title+'</h2><div class="meta">'+badges+clock+'</div></div>'+tiles(word(),shown)+'<div class="prompt-bottom"><p>'+(shown?'다른 네 글자 단어도 말이 되면 정답!':'')+'</p><div class="actions">'+controls+'</div></div>');
+}
+function reveal(){if(state!=='question')return;stop();state='answer';play([659,880]);drawQuestion(true)}
+function mark(point){if(state!=='answer')return;scores[team]+=point;answered[team]++;idx++;play(point?[523,659,784]:[349]);if(idx<count()){ask();return}if(!practice&&team+1<teams){state='round';stage('<h2>'+(team+1)+'모둠, '+scores[team]+'점!</h2><p>'+count()+'문제 완료</p><div class="actions">'+button('nextTeam',(team+2)+'모둠 준비','primary')+'</div>');return}finish()}
+function finish(){stop();state='end';const done=scores.every((_,i)=>answered[i]===count()),hi=Math.max(...scores),best=scores.flatMap((s,i)=>s===hi?[i+1]:[]);const title=practice?'연습 끝!':!done?'현재 점수':scores.length===1?'도전 완료!':best.length===scores.length?'모두 공동 우승!':best.join('·')+'모둠 '+(best.length>1?'공동 ':'')+'우승!';stage('<h2>'+title+'</h2><div class="ranks">'+scores.map((s,i)=>'<div class="rank '+(s===hi?'win':'')+'">'+(practice?'연습':(i+1)+'모둠')+' · '+s+'점'+(!done?' ('+answered[i]+'문제)':'')+'</div>').join('')+'</div><div class="actions">'+button('home','처음으로','primary')+'</div>','');play([523,659,784,1047])}
+const confirmButton=document.getElementById('confirm'),cancelButton=document.getElementById('cancel');
+let paused=0;function promptAction(title,body,label,fn){paused=timer?Math.max(1,deadline-Date.now()):0;stop();dlgTitle.textContent=title;dlgText.textContent=body;confirmButton.textContent=label;cancelButton.hidden=!fn;confirmAction=fn;modal.showModal();(fn?cancelButton:confirmButton).focus()}
+function info(title,body){promptAction(title,body,'확인',null)}
+function closeDialog(go){const fn=confirmAction;modal.close();if(go&&fn){paused=0;fn()}else if(paused&&state==='question'){startTimer(paused);paused=0}}
+cancelButton.onclick=()=>closeDialog(false);confirmButton.onclick=()=>closeDialog(true);modal.addEventListener('cancel',e=>{e.preventDefault();closeDialog(false)});
+function download(){const u=URL.createObjectURL(new Blob([source],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='네글자_이어말하기.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+app.addEventListener('change',e=>{
+  if(e.target.id==='level'){
+    level=e.target.value;
+    const sample=app.querySelector('.sample');
+    sample.outerHTML=tiles(level==='challenge'?'스무고개':'비밀번호',false,true);
+  }
+});
+const actions={home,practice:()=>begin(true),start:()=>begin(false),ask,reveal,pass:()=>mark(0),point:()=>mark(1),nextTeam:()=>{team++;idx=0;ready()},homeAsk:()=>promptAction('홈으로 돌아갈까?','진행 중인 게임의 점수가 초기화돼.','홈으로',home),endAsk:()=>promptAction('게임을 끝낼까?','지금까지 얻은 점수를 확인해.','점수 보기',finish),download};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){unlock();actions[b.dataset.act]()}});
+document.addEventListener('keydown',e=>{if(modal.open||e.repeat||state==='home'||e.altKey||e.ctrlKey||e.metaKey)return;const forward=['ArrowRight','ArrowDown','PageDown',' '].includes(e.key),back=['ArrowLeft','ArrowUp','PageUp'].includes(e.key);if(!forward&&!back)return;e.preventDefault();unlock();if(back){if(state==='answer')mark(0);return}({ready:ask,question:reveal,answer:()=>mark(1),round:actions.nextTeam,end:home})[state]?.()});
+home();
+</script></body></html>
