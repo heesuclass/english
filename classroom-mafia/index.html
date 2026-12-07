@@ -398,6 +398,15 @@ function classroomArt(key){
   const rot=Math.atan2(y2-y1,x2-x1)*180/Math.PI,len=Math.hypot(x2-x1,y2-y1);
   return '<g transform="translate('+x1+' '+y1+') rotate('+rot+')">'+path('M0 0 H'+(len-10),color,3.8)+path('M'+(len-12)+' -6 L'+len+' 0 '+(len-12)+' 6 Z',color,1,color)+'</g>';
  }
+ function pointingHand(x,y,angle,scale,skinTone,cuff){
+  // The extended index points along the positive x-axis.
+  const palm='M1 -5 Q4 -7 8 -8 L24 -8 C28 -8 29 -7 29 -5 C29 -3 27 -2 24 -2 L14 -2 Q17 -1 17 2 Q17 4 15 5 Q16 8 13 9 Q12 12 9 12 L4 11 Q0 10 -2 7 L-5 6 L-5 -4 Z';
+  return '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+')">'+
+   path('M-11 -5 Q-8 -7 -4 -5 L-3 6 Q-7 8 -11 7 Z',ink,1.4,cuff)+
+   path(palm,ink,1.5,skinTone)+
+   path('M6 -3 Q8 -4 11 -2 L14 0 Q16 2 14 3 Q13 4 11 3 L7 1',ink,1.15,skinTone)+
+   path('M15 5 Q12 6 10 4 M13 9 Q10 9 8 7',ink,1.05)+'</g>';
+ }
  function student(i,x,y,angle,shirt,asleep,pointAt){
   const face=skin[i%skin.length];
   let body=box(-14,-4,28,21,7,shirt,ink);
@@ -406,7 +415,8 @@ function classroomArt(key){
   let out='<g transform="translate('+x+' '+y+') rotate('+angle+')">'+body+'</g>';
   if(pointAt){
    const a=Math.atan2(pointAt[1]-y,pointAt[0]-x)*180/Math.PI;
-   out+='<g transform="translate('+x+' '+y+') rotate('+a+')">'+path('M9 5 L18 2 27 0',ink,6)+path('M10 5 L18 2 27 0',face,3.5)+'</g>';
+   const rad=a*Math.PI/180;
+   out+=pointingHand(x+16*Math.cos(rad),y+16*Math.sin(rad),a,.72,face,shirt);
   }
   return out;
  }
@@ -435,7 +445,7 @@ function classroomArt(key){
  if(ballot){
   front.forEach(([x,y],j)=>{action+=student(candidates[j],x,y,0,j?pink:mint,false,null)+pill(x,y+45,95,'후보 '+(j+1),j?pink:mint)});
   if(key==='nominate'){
-   action+=arrow(171,325,177,282,'#367e6b')+arrow(317,325,322,282,'#bf6059')+pill(248,363,204,'하나, 둘, 셋… Point!',gold,21);
+   action+=pointingHand(179,313,-94,1.35,skin[0],mint)+pointingHand(319,313,-86,1.35,skin[2],pink)+pill(248,363,204,'하나, 둘, 셋… Point!',gold,21);
   }else action+=pill(177,301,97,'10표',mint)+pill(323,301,97,'11표',pink)+pill(323,353,97,'아웃',gold);
  }else if(key==='roles'){
   action+=pill(250,209,210,'마피아 '+initialM+'명',pink)+pill(250,268,210,'경찰 1명',mint)+pill(250,327,210,'시민 '+(total-initialM-1)+'명',blue);
