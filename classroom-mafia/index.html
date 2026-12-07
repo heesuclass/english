@@ -16,7 +16,7 @@ const cards={
  ],
  "roles": [
   "게임 역할 구성",
-  "마피아 3명 : 밤마다 시민 2명을 탈락시켜요\n경찰 1명 : 밤마다 한 명씩 마피아 여부를 조사해요\n시민 : 낮 동안 마피아를 찾아 지목해요\n\n오늘 마피아 게임은 모두 영어로 진행합니다:) \n한국어 사용 금지! 하지만, 영어처럼 들리면 인정~ ",
+  "마피아 3명 : 밤마다 시민 2명을 탈락시켜요\n경찰 1명 : 밤마다 한 명씩 마피아 여부를 조사해요\n시민 : 낮 동안 마피아를 찾아 지목해요\n\n1~4모둠 차례에는 영어로 진행합니다:) \n한국어 사용 금지! 하지만, 영어처럼 들리면 인정~ ",
   "",
   "roles"
  ],
@@ -99,7 +99,8 @@ const cards={
   "finish"
  ]
 };
-const guide=['cover','roles','police','first','scan','day','q1','q2','discuss','nominate','rulesResult','night','win'];
+Object.assign(cards,{"regroup":["재정비 시간","4모둠 차례의 밤이 지나면, 남은 친구들만 책상을 붙여요.","",""],"freeTalk":["한국어 자유 토의","1분 동안 서로의 생각을 듣고 의심되는 친구를 이야기해요.","",""],"oneName":["후보 한 명 정하기","토의를 마치고 후보 한 명의 이름을 말해요.","",""],"yesNo":["아웃에 찬성하나요?","찬성표가 더 많으면 후보가 아웃돼요.\n반대가 더 많거나 동점이면 생존해요.","",""]});
+const guide=['cover','roles','police','first','scan','day','q1','q2','discuss','nominate','rulesResult','night','regroup','freeTalk','oneName','yesNo','win'];
 const notes={
  "cover": "카드를 한 장씩 나눠 주고 자기만 확인하게 하세요.",
  "roles": "경찰도 시민팀 인원에 포함됩니다. 역할 카드는 책에 숨깁니다.",
@@ -114,9 +115,10 @@ const notes={
  "rulesResult": "두 후보가 받은 표를 비교합니다. 더 많은 표를 받은 후보만 아웃, 동점이면 둘 다 생존입니다.",
  "result": "결과를 발표하고 승리 조건을 확인하세요. 포인터 모드에서는 승리 시 End 키로 마무리합니다.",
  "night": "첫날 밤을 제외하고 매일 밤, 마피아가 서로 다른 시민팀 두 명을 차례로 지목합니다. 두 사람의 이름을 아침에 발표하세요.",
- "dawn": "“모두 눈을 떠 주세요. 어젯밤 마피아가 지목한 두 사람은 ○○와 ○○입니다.” 승리 조건을 확인하고, 게임이 계속되면 “다음 모둠, 첫 번째 질문을 해 주세요.”",
+ "dawn": "“모두 눈을 떠 주세요. 어젯밤 마피아가 지목한 두 사람은 ○○와 ○○입니다.” 승리 조건을 확인하세요. 1~3모둠 뒤에는 다음 모둠 질문, 4모둠 뒤에는 재정비, 이후에는 한국어 토의로 진행합니다.",
  "win": "경찰도 시민팀으로 셉니다. 투표 횟수 제한은 없습니다."
 };
+Object.assign(notes,{regroup:'네 번째 밤의 결과와 승리 조건을 확인한 뒤, 생존자끼리 책상을 붙이세요.',freeTalk:'모둠 구분 없이 생존자들이 한국어로 1분 동안 토의합니다.',oneName:'토의에서 나온 후보 한 명을 이름으로 확인합니다. 별도의 손가락 투표는 하지 않습니다.',yesNo:'후보를 제외한 생존자들이 아웃 찬성 또는 반대를 한 번 표시합니다. 동점·반대 우세는 생존입니다.'});
 const editFields=['editTitle','editDesc','editEnglish','editNote'];
 const editStore='classroom-mafia-wording-v1';
 let wording={};
@@ -212,8 +214,10 @@ function eliminate(role,next){if(role==='마피아')m--;else c--;if(role==='경�
 function finishNight(includesPolice){
  c-=2;
  if(includesPolice)policeAlive=false;
- if(!checkWin()){turn++;state='q1'}
+ if(!checkWin())nextMorning()
 }
+function beginKoreanTalk(){state='freeTalk';until=Date.now()+60000}
+function nextMorning(){turn++;if(turn<5)state='q1';else if(turn===5)state='regroup';else beginKoreanTalk()}
 function forward(){
  if(state==='guide'){if(idx<guide.length-1)idx++;else start();return}
  switch(state){
@@ -227,13 +231,17 @@ function forward(){
  case 'nominate':state='result';break;
  case 'result':state='night';break;
  case 'night':state=pointerMode||policeAlive?'scan':'dawn';break;
- case 'dawn':turn++;state='q1';break;
+ case 'dawn':nextMorning();break;
+ case 'regroup':beginKoreanTalk();break;
+ case 'freeTalk':state='oneName';break;
+ case 'oneName':state='yesNo';break;
+ case 'yesNo':state='result';break;
  case 'win':home();break;
  }
 }
 function clock(){
  const seconds=Math.max(0,Math.ceil((until-Date.now())/1000));
- el('label').textContent=((turn-1)%5+1)+'모둠 · '+(seconds?seconds+'초':'시간 종료');
+ el('label').textContent=(state==='freeTalk'?'':turn+'모둠 · ')+(seconds?seconds+'초':'시간 종료');
  if(!seconds){clearInterval(timerId);soundtrack.cue('time')}
 }
 function svgArt(kind){
@@ -485,7 +493,7 @@ function pictureFor(key,fallback){
  if(['day','q1','q2'].includes(key)||/질문해요|물어봐요/.test(text))return 'exchange';
  return fallback
 }
-const liveTitles={first:'첫날 밤 · 마피아 확인',scan:'경찰 조사 · 1명',day:'낮이 되었습니다',q1:'첫 번째 공개 질문',q2:'두 번째 공개 질문',discuss:'모둠 의논',nominate:'두 후보 투표',result:'결과를 확인해요',night:'밤 · 마피아 지목 2명',dawn:'모두 눈을 떠 주세요',win:'게임 종료'};
+const liveTitles={regroup:'재정비 · 생존자끼리 책상 붙이기',freeTalk:'한국어 자유 토의',oneName:'후보 한 명 정하기',yesNo:'아웃 찬반투표',first:'첫날 밤 · 마피아 확인',scan:'경찰 조사 · 1명',day:'낮이 되었습니다',q1:'첫 번째 공개 질문',q2:'두 번째 공개 질문',discuss:'모둠 의논',nominate:'두 후보 투표',result:'결과를 확인해요',night:'밤 · 마피아 지목 2명',dawn:'모두 눈을 떠 주세요',win:'게임 종료'};
 function draw(){
  clearInterval(timerId);soundtrack.sync();
  const key=active(),isGuide=state==='guide',card=cards[key];
@@ -497,7 +505,7 @@ function draw(){
  el('back').hidden=el('home').hidden=isGuide&&idx===0;
  el('copy').toggleAttribute('data-guide',isGuide);
  el('title').toggleAttribute('data-cover',key==='cover');
- el('label').textContent=!isGuide&&['day','q1','q2','discuss','nominate'].includes(key)?((turn-1)%5+1)+'모둠':'';
+ el('label').textContent=!isGuide&&['day','q1','q2','discuss','nominate'].includes(key)?turn+'모둠':'';
  el('title').textContent=isGuide?phrase(key,0):key==='win'&&winner?winner+' 승리!':liveTitles[key];
  const desc=isGuide?phrase(key,1):'';
  el('desc').replaceChildren();
@@ -508,14 +516,14 @@ function draw(){
  el('actions').replaceChildren();
  if(isGuide){if(idx<guide.length-1)button(idx?'다음 →':'규칙 보기 →',forward);if(!idx||idx===guide.length-1)button('게임 시작',start,'mint')}
  else if(!pointerMode&&key==='result'){
-  button('동점',()=>state='night','mint');
+  button(turn>=5?'반대·동점 → 생존':'동점',()=>state='night','mint');
   for(const role of ['마피아','시민','경찰'])if(role!=='경찰'||policeAlive)button(role+' 아웃',()=>eliminate(role,'night'),'red')
  }else if(!pointerMode&&key==='dawn'){
   const civilians=c-(policeAlive?1:0);
   if(civilians>=2)button('시민 2명 아웃',()=>finishNight(false));
   if(policeAlive&&civilians>=1)button('시민 1명 + 경찰 아웃',()=>finishNight(true))
  }else button(key==='win'?'홈으로':'다음 →',forward);
- if(state==='discuss'){timerId=setInterval(clock,250);clock()}
+ if(state==='discuss'||state==='freeTalk'){timerId=setInterval(clock,250);clock()}
 }
 function menu(){
  el('editionFallback').hidden=true;el('copyEdition').textContent='수정본 링크 복사';
