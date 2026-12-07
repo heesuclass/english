@@ -18,15 +18,14 @@ const cards={
  q2:['두 번째 질문','다른 친구에게 방금 나온 의견을 물어봐요.','Do you think so, too?\n'+agree+' / '+disagree,'talk'],
  discuss:['모둠 의논','후보 이름을 말하고 의견을 모아요.\n질문받지 않은 친구도 지목할 수 있어요.','What do you think?\n'+agree+' / '+disagree,'talk'],
  nominate:['대표가 한 명을 지목해요','모둠에서 정한 친구의 이름을 말해요.',suspect,'talk'],
- defend:['지목된 친구가 해명해요','마지막에는 내가 의심하는 친구를 말해요.',disagree+'\nI’m a citizen.\n'+suspect,'talk'],
- vote:['엄지로 투표해요','처음 지목된 친구에게 투표해요.\n“What do you think? One, two, three!”','👍 '+disagree+'\n👎 '+agree,'poll'],
+ vote:['엄지로 투표해요','대표가 지목한 친구에게 투표해요.\n“What do you think? One, two, three!”','👍 '+disagree+'\n👎 '+agree,'poll'],
  rulesResult:['지목된 친구는 어떻게 될까요?','👎가 더 많으면 아웃!\n지목된 친구가 카드를 공개해요.\n\n👍가 더 많거나 동점이면 통과!\n카드를 숨기고 계속 참여해요.\n\n아직 이긴 팀이 없으면 밤이 돼요.','','voteExamples'],
  result:['결과를 확인해요','','',''],
  night:['밤이 되었습니다','마피아만 고개를 들어요.\n함께 한 명을 지목하고 다시 엎드려요.','','moon'],
  dawn:['아침이 되었습니다','밤의 결과를 들어요.\n아웃된 친구는 질문과 투표를 쉬어요.','','roles'],
  win:['어느 팀이 이겼나요?','마피아를 모두 찾으면 시민팀 승리!\n마피아 수가 시민팀 수 이상이면 마피아팀 승리!','','finish']
 };
-const guide=['cover','roles','police','first','scan','day','q1','q2','discuss','nominate','defend','vote','rulesResult','night','win'];
+const guide=['cover','roles','police','first','scan','day','q1','q2','discuss','nominate','vote','rulesResult','night','win'];
 const notes={
  cover:'카드를 한 장씩 나눠 주고 자기만 확인하게 하세요.',
  roles:'경찰도 시민팀 인원에 포함됩니다. 역할 카드는 책에 숨깁니다.',
@@ -38,7 +37,6 @@ const notes={
  q2:'두 번째 학생이 다른 친구에게 방금 들은 의견에 동의하는지 묻습니다. 반대하면 I think [이름] is in the mafia.로 다른 이름을 덧붙일 수 있어요.',
  discuss:'모둠원끼리 영어로 의견을 모읍니다. 시간이 끝나면 포인터로 넘기세요.',
  nominate:'대표가 살아 있는 친구 한 명을 지목합니다. 영어로 이유까지 말할 필요는 없습니다.',
- defend:'해명자가 다른 이름을 말해도 투표 대상은 처음 지목된 친구입니다.',
  vote:'“What do you think? One, two, three!” 살아 있는 학생이 동시에 엄지와 영어로 답합니다.',
  rulesResult:'지목된 친구 한 명에게 투표합니다. 예를 들어 아웃 12표, 통과 11표면 그 친구가 카드를 공개하고 빠집니다. 10 대 10이면 그대로 참여합니다. 승리 조건을 확인한 뒤 아직 승부가 나지 않았으면 두 경우 모두 밤으로 넘기세요.',
  result:'결과를 발표하고 승리 조건을 확인하세요. 포인터 모드에서는 승리 시 End 키로 마무리합니다.',
@@ -106,8 +104,7 @@ function forward(){
  case 'q1':state='q2';break;
  case 'q2':state='discuss';until=Date.now()+10000;break;
  case 'discuss':state='nominate';break;
- case 'nominate':state='defend';break;
- case 'defend':state='vote';break;
+ case 'nominate':state='vote';break;
  case 'vote':state='result';break;
  case 'result':state='night';break;
  case 'night':state=pointerMode||policeAlive?'scan':'dawn';break;
@@ -186,7 +183,7 @@ function lessonArt(kind){
 const soundtrack=(()=>{
  let ctx,master,muted=false,loop=0,beat=0,phase='',last='';
  const notes={
-  first:[62,57,50],night:[62,57,50],day:[62,69],nominate:[57,64],defend:[64,62],
+  first:[62,57,50],night:[62,57,50],day:[62,69],nominate:[57,64],
   vote:[69,69,76],role:[62,65,70],result:[50,57,62],pass:[65,69],dawn:[62,66,69],
   scan:[69,74],scanned:[65,72],win:[62,66,69,74],time:[74,81]
  };
