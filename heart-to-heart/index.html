@@ -53,6 +53,21 @@ dialog{width:min(960px,96vw);max-height:93svh;padding:0;background:var(--paper);
 .translate-btn.is-meaning .translate-label{animation:translationFadeIn .42s ease-out both}
 @keyframes translationFadeIn{from{opacity:0}to{opacity:1}}
 @media(max-height:760px){.round{gap:clamp(7px,1.5vh,12px);padding-top:clamp(15px,2.5vh,28px);padding-bottom:clamp(15px,2.5vh,28px)}}
+.example-entries{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:clamp(8px,1.4vw,18px)}
+.example-entries .example-open{margin-top:0}
+.example-entries{margin-top:clamp(14px,3vh,29px)}
+.overview{--board-fs:clamp(16px,min(1.95vw,3.55vh),30px);gap:clamp(8px,2vh,22px)}
+.overview-bar h1{font-size:clamp(27px,min(4vw,7.2vh),56px)}
+.overview-bar button{justify-self:start;white-space:nowrap}
+.overview-grid{display:grid;grid-template-columns:1.05fr 1.04fr .91fr;gap:clamp(8px,1.35vw,19px)}
+.overview-group{min-width:0;align-self:stretch;border:1px solid #f0c3cf;border-radius:26px;background:#fffaf8;padding:clamp(11px,1.4vw,21px);box-shadow:0 8px 24px #84203d10}
+.overview-group:nth-child(2){background:#fff0f4}.overview-group:nth-child(3){background:#fff5ee}
+.overview-group h2{color:var(--deep);font-size:calc(var(--board-fs) * 1.23);margin:0 0 .25em;line-height:1.15;word-break:keep-all}
+.overview-group ul{list-style:none;padding:0;margin:0;font-size:var(--board-fs);line-height:1.24;word-break:keep-all;overflow-wrap:anywhere}
+.overview-group li{position:relative;padding:.45em 0 .45em .67em}
+.overview-group li+li{border-top:1px solid #eac3cd}
+.overview-group li::before{content:"";position:absolute;left:0;top:.95em;width:.24em;height:.24em;border-radius:50%;background:#bc3b5d}
+@media(max-width:760px) and (orientation:portrait){.overview-grid{grid-template-columns:1fr}.overview{--board-fs:clamp(17px,4.6vw,24px)}.overview-bar{grid-template-columns:auto 1fr}.overview-bar h1{text-align:left}}
 </style></head>
 <body>
 <main class="wrap">
@@ -71,7 +86,15 @@ dialog{width:min(960px,96vw);max-height:93svh;padding:0;background:var(--paper);
 <p class="kicker">HEART TO HEART GAME</p><h1 class="game-title secret">진심게임</h1>
 <p class="sub">친구에게 평소 궁금했던 이야기</p>
 <div class="classes" aria-label="반 선택"><button class="class-button" data-class="1">6학년 1반</button><button class="class-button" data-class="2">6학년 2반</button><button class="class-button" data-class="3">6학년 3반</button></div>
-<button type="button" id="openExamples" class="light example-open">질문 예시 보기</button>
+<div class="example-entries"><button type="button" id="openExamples" class="light example-open">질문 예시 보기</button><button type="button" id="openOverview" class="light example-open">질문 예시 한눈에 보기</button></div>
+</section>
+<section id="overview" class="stage overview" hidden aria-labelledby="overviewTitle">
+<header class="bar overview-bar"><button type="button" id="overviewBack" class="light">← 돌아가기</button><h1 class="game-title" id="overviewTitle">질문 예시 한눈에 보기</h1></header>
+<div class="overview-grid">
+<section class="overview-group"><h2>일상과 취향</h2><ul><li>요즘 제일 자주 듣는 노래 뭐야? 한 곡만 추천해 줘!</li><li>학교 끝나고 집에 가면 제일 먼저 뭐 해?</li><li>요즘 유튜브 켜면 제일 먼저 뭐 봐?</li><li>편의점에 가면 거의 매번 사는 게 뭐야?</li><li>요즘 산 것 중에 ‘이거 진짜 잘 샀다!’ 싶은 거 있어?</li><li>쉬는 날에 아무 약속도 없으면 뭐 하면서 보내?</li><li>가방에 늘 넣어 다니는 물건 하나만 알려 줘.</li></ul></section>
+<section class="overview-group"><h2>친구를 보며 궁금했던 것</h2><ul><li>너 그림 그릴 때 엄청 집중하던데, 요즘 뭐 그리는 게 제일 재밌어?</li><li>너 발표할 때 안 떨려 보이던데, 속으로는 떨려?</li><li>너 체육 시간에 늘 열심히 뛰잖아. 어떤 종목 할 때 제일 신나?</li><li>너 춤 잘 추던데, 처음으로 끝까지 외운 안무가 뭐야?</li><li>너 가끔 웃긴 말 툭 던지잖아. 그거 미리 생각해 둔 거야, 바로 떠오르는 거야?</li></ul></section>
+<section class="overview-group"><h2>우리 반과 졸업</h2><ul><li>올해 우리 반에서 제일 많이 웃었던 날이 언제야?</li><li>초등학교 급식 중에 졸업하고 나서도 생각날 메뉴가 뭐야?</li><li>우리 반에서 딱 하루를 다시 보낼 수 있다면, 어느 날로 돌아가고 싶어?</li><li>중학교 가면 제일 먼저 해보고 싶은 게 뭐야?</li></ul></section>
+</div>
 </section>
 <section id="examples" class="stage" hidden aria-labelledby="exampleTitle">
 <header class="bar example-bar"><button type="button" id="examplesBack" class="light">← 돌아가기</button><h1 id="exampleTitle" class="game-title">질문 예시</h1></header>
@@ -159,7 +182,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));storageOK=
 function say(s){$("teacherMsg").textContent=s;}
 function active(s){return s.items.filter(q=>s.opt.includes(q.who)&&bilingual(q));}
 function pending(s){return active(s).filter(q=>!s.used.includes(q.id));}
-let showingExamples=false, exampleIndex=0;
+let showingExamples=false, showingOverview=false, exampleIndex=0;
 let rolling=false, revealTimer=null, audio=null, rollBus=null;
 const ROLL_MS=1120;
 function cue(){
@@ -228,9 +251,12 @@ $("openExamples").onclick=()=>{showingExamples=true;stage();unveilExample(0);$("
 $("examplesBack").onclick=()=>{stopRoll();showingExamples=false;stage();$("openExamples").focus();};
 $("previousExample").onclick=()=>{if(exampleIndex>0)unveilExample(exampleIndex-1);};
 $("nextExample").onclick=()=>{unveilExample((exampleIndex+1)%EXAMPLES.length);};
+$("openOverview").onclick=()=>{showingOverview=true;stage();$("overviewBack").focus();};
+$("overviewBack").onclick=()=>{showingOverview=false;stage();$("openOverview").focus();};
 function stage(animate=false){
+ $("overview").hidden=!showingOverview;
  $("examples").hidden=!showingExamples;
- $("home").hidden=!!current||showingExamples;$("stage").hidden=!current;if(!current)return;
+ $("home").hidden=!!current||showingExamples||showingOverview;$("stage").hidden=!current;if(!current)return;
  const s=data[current], a=active(s),p=pending(s),q=a.find(x=>x.id===s.last);
  $("classTag").textContent="6학년 "+current+"반";
  $("person").hidden=rolling||!q;$("person").textContent=!rolling&&q?"To. "+nameLabel(q.who):"";
