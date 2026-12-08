@@ -83,7 +83,11 @@ function drawTalk(){if(busy)return;if(rec.position<rec.history.length-1){rec.pos
 }
 
 function pager(n){let p=el('div','pager'),prev=btn('◀ 이전','',()=>{page--;render()}),next=btn('다음 ▶','',()=>{page++;render()});prev.disabled=page===0;next.disabled=page>=n-1;return add(p,prev,el('span','',`${page+1} / ${n}`),next)}
-function allView(a){let n=Math.max(1,Math.ceil(a.length/6));page=Math.min(page,n-1);let grid=el('div','cards');a.slice(page*6,page*6+6).forEach(t=>{let l=t.length;grid.append(el('div','answer pop'+(q===3?' letter':'')+(l>49?' verylong':l>28?' long':''),t))});if(!a.length)grid.append(el('div','answer','아직 답변이 없어요.'));$('content').append(grid,pager(n))}
+function allView(a){
+  if (cl === '1' && q === 2) {
+    a = [...a.slice(6, 12), ...a.slice(0, 6), ...a.slice(12)];
+  }
+  let n=Math.max(1,Math.ceil(a.length/6));page=Math.min(page,n-1);let grid=el('div','cards');a.slice(page*6,page*6+6).forEach(t=>{let l=t.length;grid.append(el('div','answer pop'+(q===3?' letter':'')+(l>49?' verylong':l>28?' long':''),t))});if(!a.length)grid.append(el('div','answer','아직 답변이 없어요.'));$('content').append(grid,pager(n))}
 function rankView(r){let n=Math.max(1,Math.ceil(r.length/6));page=Math.min(page,n-1);let grid=el('div','ranklist');r.slice(page*6,page*6+6).forEach((v,i)=>{let top=add(el('div','ranktop'),el('span','',''+(page*6+i+1)+'. '+v.name),el('span','number',v.n+'명')),fill=el('div','fill');fill.style.width=(v.n/(r[0]?.n||1)*100)+'%';grid.append(add(el('div','rankitem'),top,add(el('div','bar'),fill)))});$('content').append(grid,el('div','ranknote','비슷한 의견을 묶은 참고 집계예요. 한 답변에 여러 활동을 적은 경우 각각 포함했어요.'),pager(n))}
 function eligible(){return DATA[cl].answers[2].map((t,i)=>({t,i})).filter(x=>!['없음','없는 것 같아요'].includes(x.t.trim()))}
 let orderPrefs={};try{orderPrefs=JSON.parse(localStorage.getItem('last-month-question-order-v1')||'{}')||{}}catch(e){}
