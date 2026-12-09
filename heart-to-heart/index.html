@@ -127,7 +127,7 @@ main.wrap:has(>#overview:not([hidden])){width:min(97%,1780px);padding-block:clam
 <div class="row"><label for="setupClass">준비할 반</label><select id="setupClass"><option value="1">6학년 1반</option><option value="2">6학년 2반</option><option value="3">6학년 3반</option></select><span id="rosterCount"></span></div>
 <section class="box"><h3>질문 받기 희망 학생</h3><p>학습지에 체크한 학생만 선택해 주세요. 미체크 학생의 질문은 화면에 나오지 않아요.</p><div id="roster" class="roster"></div>
 <form id="addName" class="row" style="margin-top:9px"><label for="newName">명단에 없는 학생</label><input id="newName" type="text" maxlength="20" autocomplete="off" placeholder="이름"><button class="light">명단 추가</button></form></section>
-<section class="box"><h3 id="formTitle">질문 추가</h3><form id="entry" class="entry"><label>질문 받는 친구<select id="recipient" required></select></label><label>영어 질문<textarea id="questionInput" lang="en" maxlength="240" required placeholder="How do you feel about graduating soon?"></textarea></label><label>한글 해석<textarea id="meaningInput" maxlength="240" required placeholder="졸업이 다가오는데, 기분이 어때?"></textarea></label><div class="row"><button id="saveQuestion" class="primary">질문 추가</button><button type="button" id="cancelEdit" class="light" hidden>수정 취소</button></div></form></section>
+<section class="box"><h3 id="formTitle">질문 추가</h3><form id="entry" class="entry"><label>질문 받는 친구<select id="recipient" required></select></label><label>영어 질문<textarea id="questionInput" lang="en" maxlength="240" required placeholder="What song do you listen to the most these days? Recommend one to me!"></textarea></label><label>한글 해석<textarea id="meaningInput" maxlength="240" required placeholder="요즘 제일 자주 듣는 노래 뭐야? 한 곡만 추천해 줘!"></textarea></label><div class="row"><button id="saveQuestion" class="primary">질문 추가</button><button type="button" id="cancelEdit" class="light" hidden>수정 취소</button></div></form></section>
 <section class="box"><h3>질문 순서</h3><label class="mode">뽑기 방식<select id="mode"><option value="random">랜덤으로 뽑기</option><option value="ordered">아래 순서대로 공개</option></select></label><p>순서대로 공개할 때는 ↑ ↓ 버튼으로 순서를 바꿔 주세요. 이미 공개한 질문은 건너뛰어요.</p><p id="setupCount"></p><ol id="list" class="question-list"></ol></section>
 <div class="row"><button id="exportData" class="light">준비자료 백업</button><button id="importButton" class="light">명단·백업 불러오기</button><input type="file" id="importData" accept=".json,application/json" hidden></div>
 <p>명단과 질문은 이 브라우저에만 저장돼요. 처음에는 명단 파일을 불러와 주세요. 준비한 질문을 다른 컴퓨터로 옮길 때는 준비자료 백업을 사용해 주세요.</p><p id="teacherMsg" class="msg" role="status"></p>
@@ -145,13 +145,13 @@ const EXAMPLES=[
  },
  {
   "who": "지우",
-  "text": "I want to know what your favorite food is!",
-  "ko": "너가 제일 좋아하는 음식이 궁금해!"
+  "text": "What's the first thing you watch when you open YouTube these days?",
+  "ko": "요즘 유튜브 켜면 제일 먼저 뭐 봐?"
  },
  {
   "who": "이안",
-  "text": "How do you do so well in school?",
-  "ko": "어떻게 공부를 그렇게 잘해?"
+  "text": "What do you do on your days off when you have no plans?",
+  "ko": "쉬는 날에 아무 약속도 없으면 뭐 하면서 보내?"
  }
 ];
 const $=id=>document.getElementById(id);
