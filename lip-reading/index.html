@@ -53,7 +53,7 @@ const topics={"음식": ["피자", "라면", "김밥", "햄버거", "치킨", "�
 let korean=false,practiceStep=0,team=0,index=0,limit=120,remaining,deadline,tick,view='lobby';
 const encoreTopics={"간식·분식": ["호떡", "와플", "핫도그", "어묵", "순대", "튀김", "소떡소떡", "닭꼬치", "군고구마", "군밤", "찐빵", "달고나", "약과", "마카롱", "젤리", "푸딩", "사탕", "요구르트", "붕어빵", "감자튀김", "아이스크림", "팝콘", "도넛", "솜사탕", "케이크", "초콜릿", "꽈배기", "초코파이", "머핀", "쿠키", "캐러멜", "마시멜로", "풍선껌", "막대사탕", "감자칩", "뻥튀기", "떡꼬치", "라볶이", "김말이", "치즈볼", "계란빵", "호두과자", "탕후루", "팥빙수", "슬러시", "딸기우유", "초코우유", "버블티", "레모네이드", "식혜"], "바닷속 생물": ["문어", "오징어", "돌고래", "불가사리", "해파리", "가오리", "꽃게", "새우", "해마", "복어", "고래", "바다표범", "물개", "해달", "멸치", "고등어", "갈치", "가리비", "전복", "소라", "상어", "바다거북", "참치", "연어", "꽁치", "광어", "우럭", "가자미", "아귀", "날치", "개복치", "흰동가리", "말미잘", "산호", "해삼", "성게", "멍게", "바지락", "꼬막", "홍합", "굴", "대게", "킹크랩", "바닷가재", "소라게", "낙지", "주꾸미", "미역", "다시마", "김"], "탈것": ["자전거", "기차", "비행기", "헬리콥터", "구급차", "소방차", "경찰차", "택시", "지하철", "오토바이", "킥보드", "유모차", "썰매", "열기구", "잠수함", "요트", "케이블카", "트럭", "스쿨버스", "포클레인", "고속버스", "마을버스", "이층버스", "관광버스", "스포츠카", "경주용 자동차", "전기차", "캠핑카", "견인차", "사다리차", "이삿짐차", "쓰레기차", "청소차", "레미콘", "덤프트럭", "지게차", "트랙터", "경운기", "손수레", "마차", "세발자전거", "외발자전거", "스케이트보드", "고속열차", "화물열차", "레일바이크", "오리배", "유람선", "돛단배", "우주선"], "겨울·크리스마스": ["눈사람", "산타클로스", "루돌프", "크리스마스트리", "눈싸움", "눈송이", "고드름", "눈썰매장", "핫팩", "난로", "담요", "캐럴", "선물", "겨울방학", "굴뚝", "얼음낚시", "스노보드", "첫눈", "함박눈", "폭설", "눈길", "눈밭", "발자국", "눈꽃", "얼음판", "입김", "찬바람", "설날", "해돋이", "세배", "세뱃돈", "복주머니", "전기장판", "보일러", "벽난로", "장작", "털모자", "털장갑", "내복", "수면양말", "크리스마스카드", "산타 모자", "산타 수염", "산타 썰매", "선물 상자", "포장지", "리본", "눈 치우기", "썰매 타기", "눈덩이 굴리기"], "몸으로 하는 행동": ["하품", "박수", "재채기", "양치질", "세수", "윙크", "기지개", "딸꾹질", "까치발", "물구나무", "발차기", "춤추기", "코 골기", "웃기", "휘파람", "손 흔들기", "뒷걸음질", "손가락 하트", "엄지척", "악수", "손 들기", "손 잡기", "고개 끄덕이기", "고개 젓기", "두리번거리기", "팔짱 끼기", "허리 숙이기", "무릎 꿇기", "양반다리", "쪼그려 앉기", "살금살금 걷기", "앞구르기", "엎드리기", "눈 비비기", "코 풀기", "볼 부풀리기", "혀 내밀기", "머리 감기", "머리 빗기", "손 씻기", "신발 끈 묶기", "턱걸이", "한 발로 서기", "공 던지기", "공 차기", "인사하기", "노크하기", "귓속말하기", "만세하기", "턱 괴기"], "놀이공원": ["회전목마", "롤러코스터", "바이킹", "대관람차", "범퍼카", "회전 그네", "귀신의 집", "매표소", "입장권", "자유이용권", "퍼레이드", "불꽃놀이", "풍선", "머리띠", "기념품", "인형 탈", "줄 서기", "안내 방송", "회전컵", "회오리감자", "미니 기차", "물총놀이", "분수 쇼", "마술 공연", "인형극", "풍선 아트", "정문", "출구", "안내소", "분실물 센터", "화장실", "기념품 가게", "푸드코트", "무대", "물품 보관함", "포토존", "벤치", "안내 지도", "안전바", "안전벨트", "손잡이", "입장 팔찌", "대기 시간", "단체 사진", "기념사진", "캐릭터 인형", "야광봉", "비눗방울총", "바람개비", "팝콘 통"], "과일·채소": ["사과", "포도", "복숭아", "참외", "파인애플", "망고", "키위", "체리", "배", "자두", "감", "레몬", "오이", "당근", "양파", "고추", "가지", "옥수수", "브로콜리", "토마토", "수박", "바나나", "귤", "딸기", "오렌지", "블루베리", "청포도", "곶감", "홍시", "석류", "자몽", "코코넛", "단호박", "애호박", "파프리카", "피망", "방울토마토", "상추", "깻잎", "배추", "양배추", "시금치", "대파", "마늘", "콩나물", "감자", "고구마", "무", "연근", "양상추"], "가방 속 물건": ["물병", "우산", "동전", "지갑", "열쇠", "손거울", "이어폰", "충전기", "휴대폰", "손수건", "물티슈", "스티커", "보조배터리", "교통카드", "반창고", "학생증", "카드지갑", "지폐", "영수증", "영화표", "노트북", "태블릿", "마우스", "헤드셋", "카메라", "미니 선풍기", "손전등", "안경닦이", "안경집", "손 소독제", "연고", "파스", "립밤", "선크림", "핸드크림", "파우치", "면봉", "부채", "에코백", "비닐봉지", "도시락", "수첩", "메모지", "책갈피", "수정테이프", "연필 뚜껑", "열쇠고리", "인형 키링", "여권", "마스크 끈"]};
 let encore=new URLSearchParams(location.search).get("round")==="2";
-korean=encore;
+korean=encore||new URLSearchParams(location.search).get('round')==='mix';
 function names(){return Object.keys(encore?encoreTopics:topics)}
 const encoreIcons=['🍡','🐙','🚂','⛄','👏','🎡','🍎','🎒'];
 const icons=['🍕','🐰','✏️','🧦','🏠','🏪','👩‍🍳','⚽'];
@@ -61,8 +61,10 @@ const extraDecks=[["This pillow looks soft.", "That watch looks expensive.", "Wh
 let extra=true;
 let koreanRound=[];
 const historyCache=new Map();
-function topicKey(){return 'lip-reading:seen:'+ (encore?'2':'1')+':'+names()[team]}
-function topicWords(){return (encore?encoreTopics:topics)[names()[team]]}
+const mixedGroups=Object.values({...topics,...encoreTopics});
+function topicTitle(){return team===-1?'랜덤 믹스':names()[team]}
+function topicKey(){if(team===-1)return 'lip-reading:seen:mixed';return 'lip-reading:seen:'+ (encore?'2':'1')+':'+names()[team]}
+function topicWords(){if(team===-1)return [...new Set(mixedGroups.flat())];return (encore?encoreTopics:topics)[names()[team]]}
 function seenWords(){
  const key=topicKey();
  try{
@@ -81,6 +83,23 @@ function unseenWords(){
  return topicWords().filter(word=>!seen.has(word))
 }
 function restartTopic(){saveSeen(new Set());start()}
+function makeMixedRound(){
+ const seen=seenWords(),round=[];
+ const pools=mixedGroups.map(words=>words.filter(word=>!seen.has(word)));
+ let last=-1;
+ while(round.length<10){
+  const available=pools.map((words,i)=>({words,i})).filter(p=>p.words.length);
+  if(!available.length)break;
+  const choices=available.length>1?available.filter(p=>p.i!==last):available;
+  const max=Math.max(...choices.map(p=>p.words.length));
+  const largest=choices.filter(p=>p.words.length===max);
+  const pool=largest[Math.floor(Math.random()*largest.length)];
+  const word=pool.words[Math.floor(Math.random()*pool.words.length)];
+  round.push(word);last=pool.i;
+  for(const words of pools){const at=words.indexOf(word);if(at>=0)words.splice(at,1)}
+ }
+ return round
+}
 function cards(){return korean?koreanRound:(extra?extraDecks:decks)[team]}
 function mode(value,second=false){encore=second;korean=value;lobby()}
 function button(label,action,cls=''){return '<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'}
@@ -94,13 +113,13 @@ function stopRound(){
 function lobby(){stopRound();document.body.classList.remove('live');document.body.dataset.mode=korean?'topic':'english';view='lobby';const choices=korean?names():decks.map((_,i)=>(i+1)+'모둠');
  const picker=korean?'':"<label class='sub'>문제 세트 <select onchange='extra=Number(this.value)===2'><option value='1' "+(!extra?'selected':'')+">기존 문제</option><option value='2' "+(extra?'selected':'')+">새 문제</option></select></label>";
  const tabs='<nav aria-label="게임 선택">'+button('11단원 영어 게임','mode(false)',korean?'':'active')+button('찐 고요속의 외침 1탄','mode(true)',korean&&!encore?'active':'')+button('찐 고요속의 외침 2탄','mode(true,true)',encore?'active':'')+'</nav>';
- app.innerHTML=tabs+'<section class="hero card"><div><h1>고요 속의 <em>외침</em></h1>'+(korean?'<p>주제를 고르고 친구의 입 모양을 읽어 봐!</p>':'')+'</div><div class="soundwall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art" aria-hidden="true"><div class="phones"></div><div class="face"><i></i><i></i><u></u></div></div></section><div class="settings"><strong>'+(korean?'주제 선택':'도전할 모둠')+'</strong>'+(korean?'':button('연습 문제 ▸','practice()','warmup'))+picker+'<label class="sub">제한 시간 <select onchange="limit=Number(this.value)">'+[60,90,120,0].map(n=>'<option value="'+n+'" '+(n===limit?'selected':'')+'>'+(n?n+'초':'시간 제한 없음')+'</option>').join('')+'</select></label></div><div class="teams '+(korean?'topics':'')+'">'+choices.map((label,i)=>button((korean?'<span class="icon">'+(encore?encoreIcons:icons)[i]+'</span> ':'')+label,'ready('+i+')','team')).join('')+'</div>'
+ app.innerHTML=tabs+'<section class="hero card"><div><h1>고요 속의 <em>외침</em></h1>'+(korean?'<p>주제를 고르고 친구의 입 모양을 읽어 봐!</p>':'')+'</div><div class="soundwall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art" aria-hidden="true"><div class="phones"></div><div class="face"><i></i><i></i><u></u></div></div></section><div class="settings"><strong>'+(korean?'주제 선택':'도전할 모둠')+'</strong>'+(korean?button('랜덤 믹스 ▸','ready(-1)','warmup'):button('연습 문제 ▸','practice()','warmup'))+picker+'<label class="sub">제한 시간 <select onchange="limit=Number(this.value)">'+[60,90,120,0].map(n=>'<option value="'+n+'" '+(n===limit?'selected':'')+'>'+(n?n+'초':'시간 제한 없음')+'</option>').join('')+'</select></label></div><div class="teams '+(korean?'topics':'')+'">'+choices.map((label,i)=>button((korean?'<span class="icon">'+(encore?encoreIcons:icons)[i]+'</span> ':'')+label,'ready('+i+')','team')).join('')+'</div>'
 }
 function ready(i){window.scrollTo(0,0);document.body.classList.add('live');team=i;view='ready';if(korean&&!unseenWords().length){
  view='exhausted';
- app.innerHTML='<section class="stage card ready-stage"><div class="mid"><h2 class="word">모두 나왔어요!</h2><p>'+names()[team]+' 제시어 '+topicWords().length+'개를 모두 봤어요.</p></div><div class="actions">'+button('다른 주제 선택','lobby()')+button('이 주제 처음부터','restartTopic()','go')+'</div></section>';return
-}app.innerHTML='<section class="stage card ready-stage"><div class="en">GET READY</div><div class="mid"><h2 class="word">'+(korean?names()[i]:(i+1)+'모둠')+' 준비!</h2><p>맞히는 친구는 TV를 등지고 서세요.</p><p>'+(korean?'친구에게 제시어를 설명해 주세요.':'한글 힌트도 OK! 영어 문장을 맞혀 보세요.')+'</p></div><div class="actions">'+button('돌아가기','lobby()')+button('시작!','start()','go')+'</div></section>'}
-function start(){if(korean){koreanRound=unseenWords();if(!koreanRound.length){ready(team);return}}sound('start');index=0;remaining=limit;deadline=Date.now()+remaining*1000;view='play';play();tick=setInterval(clock,150)}
+ app.innerHTML='<section class="stage card ready-stage"><div class="mid"><h2 class="word">모두 나왔어요!</h2><p>'+topicTitle()+' 제시어 '+topicWords().length+'개를 모두 봤어요.</p></div><div class="actions">'+button('다른 주제 선택','lobby()')+button(team===-1?'믹스 처음부터':'이 주제 처음부터','restartTopic()','go')+'</div></section>';return
+}app.innerHTML='<section class="stage card ready-stage"><div class="en">GET READY</div><div class="mid"><h2 class="word">'+(korean?topicTitle():(i+1)+'모둠')+' 준비!</h2><p>맞히는 친구는 TV를 등지고 서세요.</p><p>'+(korean?'친구에게 제시어를 설명해 주세요.':'한글 힌트도 OK! 영어 문장을 맞혀 보세요.')+'</p></div><div class="actions">'+button('돌아가기','lobby()')+button('시작!','start()','go')+'</div></section>'}
+function start(){if(korean){koreanRound=team===-1?makeMixedRound():unseenWords();if(!koreanRound.length){ready(team);return}}sound('start');index=0;remaining=limit;deadline=Date.now()+remaining*1000;view='play';play();tick=setInterval(clock,150)}
 function timerText(){return limit?Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0'):'시간 무제한'}
 function clock(){
  if(view!=='play'||!limit)return;
@@ -139,7 +158,7 @@ function practice(step=0){
 }
 function fitWord(){const word=document.querySelector('.live .word');if(!word)return;word.style.fontSize='';if(innerWidth<620)return;const size=parseFloat(getComputedStyle(word).fontSize);const width=word.parentElement.clientWidth;word.style.whiteSpace='nowrap';if(word.scrollWidth>width)word.style.fontSize=Math.floor(size*width/word.scrollWidth*.97)+'px'}
 window.addEventListener('resize',fitWord);document.fonts.ready.then(fitWord);
-function play(){document.body.classList.add('live');app.innerHTML='<section class="stage card"><div class="top"><b>'+(korean?names()[team]:(team+1)+'모둠')+'</b><span class="round-count">'+(index+1)+' / '+cards().length+'</span><span class="timer '+(limit&&remaining<=10?'urgent':'')+'" id="time">'+timerText()+'</span></div>'+promptCard(cards()[index])+'<div class="track" aria-hidden="true"><i style="width:'+((index+1)*100/cards().length)+'%"></i></div>'+roundActions(index===cards().length-1?'완료':'다음')+'</section>';fitWord();if(korean){const seen=seenWords();seen.add(cards()[index]);saveSeen(seen)}}
+function play(){document.body.classList.add('live');app.innerHTML='<section class="stage card"><div class="top"><b>'+(korean?topicTitle():(team+1)+'모둠')+'</b><span class="round-count">'+(index+1)+' / '+cards().length+'</span><span class="timer '+(limit&&remaining<=10?'urgent':'')+'" id="time">'+timerText()+'</span></div>'+promptCard(cards()[index])+'<div class="track" aria-hidden="true"><i style="width:'+((index+1)*100/cards().length)+'%"></i></div>'+roundActions(index===cards().length-1?'완료':'다음')+'</section>';fitWord();if(korean){const seen=seenWords();seen.add(cards()[index]);saveSeen(seen)}}
 function advance(){if(view!=='play')return;if(limit&&Date.now()>=deadline){finish();return}index++;if(index>=cards().length)finish();else{playClip('correctSound');play()}}
 function confetti(){for(let i=0;i<34;i++){const b=document.createElement('i');b.className='conf';b.style.cssText='left:'+Math.random()*100+'%;background:'+colours[i%4]+';animation-delay:'+Math.random()*.45+'s';document.body.append(b);setTimeout(()=>b.remove(),2600)}}
 function finish(){stopRound();view='result';document.body.classList.remove('live');playClip('finishSound');app.innerHTML='<section class="stage card result"><div class="mid"><div class="finishflag" aria-hidden="true"></div><h2 class="word">게임 끝!</h2></div><div class="actions">'+button(korean?'주제 선택':'모둠 선택','lobby()','go')+'</div></section>';confetti()}
@@ -188,5 +207,5 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();if(!e.repeat)forward()
 });
 document.getElementById('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('브라우저의 전체 화면 기능을 사용해 주세요.')}};
-document.addEventListener('fullscreenchange',()=>document.getElementById('full').textContent=document.fullscreenElement?'전체 화면 닫기':'전체 화면');lobby();
+document.addEventListener('fullscreenchange',()=>document.getElementById('full').textContent=document.fullscreenElement?'전체 화면 닫기':'전체 화면');lobby();if(new URLSearchParams(location.search).get('round')==='mix')ready(-1);
 </script></html>
