@@ -87,7 +87,7 @@ function makeMixedRound(){
  const seen=seenWords(),round=[];
  const pools=mixedGroups.map(words=>words.filter(word=>!seen.has(word)));
  let last=-1;
- while(round.length<10){
+ while(round.length<20){
   const available=pools.map((words,i)=>({words,i})).filter(p=>p.words.length);
   if(!available.length)break;
   const choices=available.length>1?available.filter(p=>p.i!==last):available;
