@@ -83,9 +83,13 @@ function unseenWords(){
  return topicWords().filter(word=>!seen.has(word))
 }
 function restartTopic(){saveSeen(new Set());start()}
+const easyOpening=["피자", "토끼", "연필", "양말", "냉장고", "놀이터", "경찰관", "축구", "팝콘", "문어", "자전거", "눈사람", "박수", "풍선", "바나나", "우산", "라면", "코끼리", "가위", "모자", "치킨", "고양이", "지우개", "안경", "칫솔", "영화관", "의사", "숨바꼭질", "붕어빵", "돌고래", "비행기", "산타클로스", "하품", "롤러코스터", "딸기", "휴대폰", "김밥", "기린", "책가방", "장갑"];
 function makeMixedRound(){
- const seen=seenWords(),round=[];
- const pools=mixedGroups.map(words=>words.filter(word=>!seen.has(word)));
+ const seen=seenWords();
+ const round=easyOpening.filter(word=>!seen.has(word)).slice(0,20);
+ if(round.length===20)return round;
+ const reserved=new Set([...seen,...round]);
+ const pools=mixedGroups.map(words=>words.filter(word=>!reserved.has(word)));
  let last=-1;
  while(round.length<20){
   const available=pools.map((words,i)=>({words,i})).filter(p=>p.words.length);
