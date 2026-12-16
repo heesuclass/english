@@ -1,0 +1,29 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>캐치마인드 30</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#deddf1 1px,transparent 1.5px) 0 0/20px 20px,#f5f4ff;color:#242248;font:700 18px "Malgun Gothic",sans-serif}main{width:94%;margin:auto}header,footer{display:flex;align-items:center;gap:1vw;height:14dvh;min-height:65px}h1{font-size:clamp(22px,3vw,54px);letter-spacing:-.07em;margin-right:auto}h1:before{content:"✦";color:#7350ed;margin-right:.4em}button{cursor:pointer;font:inherit;color:inherit;background:white;border:0;border-radius:16px;padding:.7em 1em;box-shadow:0 4px #dcd9ef;touch-action:manipulation}button:hover{outline:3px solid #8261ff}nav{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:max(58px,10.8dvh);gap:1.5dvh 1vw}nav button{position:relative;font-size:min(2.35vw,5vh);letter-spacing:-.06em;padding:0}small{position:absolute;top:8%;left:6%;font:800 min(1vw,2vh) Arial;color:#7957e2}nav button.done{background:#e5e3f3;color:#777492;box-shadow:none}footer{height:12dvh;font-size:clamp(14px,1.35vw,25px)}output{margin-right:auto;color:#6042cc}#mask{background:#6346dc;color:white}#stage{position:fixed;inset:0;background:#6141db;color:white;display:grid;place-items:center;cursor:pointer}#stage[hidden]{display:none}#stage button{position:absolute;bottom:6%;font-size:clamp(16px,2vw,36px);background:#ffe378;color:#292044;box-shadow:0 5px #4327ac}b{white-space:pre;letter-spacing:-.05em;text-shadow:0 .04em #4327ac;animation:pop .23s ease-out}i{position:absolute;top:9%;font:900 3vmin Arial;letter-spacing:.12em;color:#ffe378}@keyframes pop{from{transform:scale(.8);opacity:.3}}
+@media(max-width:750px){header{font-size:13px}nav{grid-template-columns:repeat(3,1fr);grid-auto-rows:60px}nav button{font-size:4vw}small{font-size:10px}button{padding:.7em}h1:before{display:none}}
+</style>
+<main><header><h1>캐치마인드</h1><button id=mask>번호만 보기</button><button id=full>전체 화면</button></header><nav></nav><footer><output></output><button id=reset>↻ 사용 기록 초기화</button></footer></main>
+<section id=stage hidden><i></i><b></b><button>← 목록으로</button></section>
+<script>
+const words='회전목마|눈싸움|롤러코스터|산타|코골이|새치기|눈치게임|무단횡단|짝사랑|영어 선생님|얼음땡|꼬리잡기|베개싸움|팔씨름|간지럼|멀미|지각|졸업식|소개팅|무인도|보물찾기|인생네컷|급식|공포영화|단체사진|놀이공원|방탈출|이어달리기|스키장|피구'.split('|')
+const $=s=>document.querySelector(s),stage=$('#stage'),used=new Set()
+let hiddenWords=false,last
+function draw(){
+$('nav').replaceChildren(...words.map((w,j)=>{
+let a=document.createElement('button'),n=String(j+1).padStart(2,'0')
+a.innerHTML='<small>'+(used.has(j)?'✓ ':'')+(hiddenWords?'':n)+'</small>'+(hiddenWords?n:w)
+if(used.has(j))a.className='done'
+a.onclick=()=>{last=j;used.add(j);$('b').textContent=w;$('i').textContent='✦  DRAW IT!  •  '+n+'  ✦';$('main').inert=true;stage.hidden=false;fit();$('#stage button').focus()}
+return a}))
+$('output').textContent='남은 제시어  '+(30-used.size)+' / 30'}
+function fit(){if(stage.hidden)return;let b=$('b');b.style.fontSize='100px';b.style.fontSize=Math.min(innerHeight*.44,innerWidth*87/b.offsetWidth)+'px'}
+onresize=fit
+stage.onclick=()=>{stage.hidden=true;$('main').inert=false;draw();$('nav').children[last].focus()}
+onkeydown=e=>{if(!stage.hidden&&['Escape','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();stage.click()}}
+$('#mask').onclick=e=>{hiddenWords=!hiddenWords;e.target.textContent=hiddenWords?'단어 보기':'번호만 보기';draw()}
+$('#reset').onclick=()=>{if(used.size&&confirm('사용한 단어 표시를 모두 지울까요?')){used.clear();draw()}}
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('브라우저의 전체 화면 기능을 이용해 주세요.')}}
+document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'전체 화면 종료':'전체 화면'
+draw()
+</script></html>
