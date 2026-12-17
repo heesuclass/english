@@ -52,8 +52,21 @@ main{height:92vh;justify-content:center;gap:4vh;cursor:pointer}#stage.solo{heigh
 #dlg .switcher svg{width:1.04em;height:1.04em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #dlg .guide{color:#393862;margin:1.25vh 0;font-size:.96em;line-height:1.25}
 #dlg .help{color:#5b5c7a;margin-top:1.3vh;font-size:.92em;line-height:1.37}
-#dlg .playOpts{margin:1.8vh 0 1.1vh;gap:.9vw;justify-content:flex-start;flex-wrap:wrap}
-#dlg .playOpts button{margin-left:auto}
+#dlg .playOpts{
+ display:grid;align-items:center;white-space:nowrap;
+ grid-template-columns:auto minmax(5.8em,1.35fr) auto minmax(4.35em,1fr) auto minmax(4em,.92fr) auto minmax(10.4em,2.35fr) auto;
+ margin:1.8vh 0 1.1vh;gap:.8vw
+}
+#dlg .playOpts select{cursor:pointer}
+#dlg #timingSummary{color:#4836d7;margin-right:1.4em}
+@media(max-aspect-ratio:6/5), (max-width:760px){
+ #dlg .playOpts{grid-template-columns:auto 1fr auto 1fr;gap:.85vh 1.4vw}
+ #dlg .playOpts button{justify-self:end;grid-column:1/-1}
+ #dlg #timingSummary{display:block}
+}
+@media(max-width:590px){
+ #dlg .playOpts{grid-template-columns:auto minmax(0,1fr)}
+}
 #dlg #fields{gap:.65vh .6vw}
 #dlg #fields b{text-align:center}
 #dlg .check,.volume,.songItem label{gap:.62vw;cursor:pointer}
@@ -80,8 +93,6 @@ main{height:92vh;justify-content:center;gap:4vh;cursor:pointer}#stage.solo{heigh
  #dlg #songList{grid-template-columns:minmax(0,1fr)}
  #dlg .soundOpts{flex-wrap:wrap}
  #dlg #fields{grid-template-columns:4.7em 24% minmax(0,1fr)!important}
- #dlg .playOpts select{min-width:13vw}
- #dlg .playOpts #transitionMode{min-width:32vw}
  #dlg .songItem label{gap:1.5vw}
 }
 #dlg .switcher button[aria-pressed=true]:hover{background:#392dd9;color:#fff}
@@ -197,12 +208,13 @@ svg.doggyLabel{display:block;overflow:visible;flex:none;height:1em;fill:currentC
       <p class="guide">영어 제시어와 문장을 수정할 수 있어요. [ ] 안의 말은 빈칸으로 나와요.</p>
       <div id="fields" style="grid-template-columns:5em 20% minmax(0,1fr)"></div>
       <div class="row playOpts">
-        <label for="start">시작 문제</label><select id="start" style="width:10.8vw;min-width:5.6em"></select>
-        <label for="secs">한 사람당</label><select id="secs" style="width:10vw"><option value="10">10초</option><option value="11">11초</option><option value="12">12초</option><option value="13">13초</option><option value="14">14초</option><option value="15">15초</option><option value="16">16초</option><option value="17">17초</option><option value="18">18초</option><option value="19">19초</option><option value="20">20초</option></select>
-        <label for="transitionMode">차례 전환</label><select id="transitionMode" style="width:21vw"><option value="auto">자동 · 2초 쉬고 시작</option><option value="manual">수동 · 눌러서 시작</option></select>
+        <label for="start">시작 문제</label><select id="start"></select>
+        <label for="secs">한 사람당</label><select id="secs"><option value="10">10초</option><option value="11">11초</option><option value="12">12초</option><option value="13">13초</option><option value="14">14초</option><option value="15">15초</option><option value="16">16초</option><option value="17">17초</option><option value="18">18초</option><option value="19">19초</option><option value="20">20초</option></select>
+        <label for="turnCount">반복 횟수</label><select id="turnCount"><option value="3">3번</option><option value="4" selected>4번</option></select>
+        <label for="transitionMode">차례 전환</label><select id="transitionMode"><option value="auto">자동 · 2초 쉬고 시작</option><option value="manual">수동 · 눌러서 시작</option></select>
         <button type="button" onclick="fill(defaults)">기본 표현</button>
       </div>
-      <p class="help">3·2·1에 알림음이 울려요. 자동은 0에서 2초 쉬고, 수동은 클릭하거나 → 키를 누르면 다음 차례가 시작돼요.<br>타이머 클릭 일시 정지·재개　 ← 이전 화면　 → 다음 화면　 H 홈　 S 설정　 F 전체 화면</p>
+      <p class="help"><output id="timingSummary" for="secs turnCount transitionMode" aria-live="polite"></output>마지막 3·2·1에 알림음이 울려요.<br>타이머 클릭 일시 정지·재개　 ← 이전 화면　 → 다음 화면　 H 홈　 S 설정　 F 전체 화면</p>
     </div>
     <div id="songPanel" hidden>
       <div class="soundOpts">
@@ -232,7 +244,7 @@ svg.doggyLabel{display:block;overflow:visible;flex:none;height:1em;fill:currentC
 
 const defaults=['갓 gat hat','한옥 hanok house','민화 minhwa painting','탈춤 talchum dance','판소리 pansori music','윷놀이 yunnori board game','지게 jige carrier','떡국 tteokguk soup with rice cakes'].map(s=>{let [k,e,...a]=s.split(' ');return [e,k,"It's "+(e=='pansori'?'':'a ')+'traditional Korean ['+a.join(' ')+'].']})
 let data=defaults,q=0,mode='',timer,paused=false,deadline,left,ac,mute=false,last,turn
-let duration=10,manual=false
+let duration=10,turns=4,manual=false
 const roundName=i=>i===0?'Practice':i+'번'
 try{
  const s=JSON.parse(localStorage.batonSimple12)
@@ -246,6 +258,7 @@ try{
   data=rows
  }
  mute=s.mute;manual=s.manual===true
+ if(s.turns===3||s.turns===4)turns=s.turns
  if(Number.isInteger(s.duration)&&s.duration>=10&&s.duration<=20)duration=s.duration
 }catch{}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -276,8 +289,8 @@ function nextTrack(){
   return id
  }
  if(!bag.length)bag=playlist.slice()
- // Even when starting a new shuffle, keep the four drawing turns distinct.
- const n=Math.min(3,playlist.length-1)
+ // Avoid repeating the recent tracks across a shuffle boundary.
+ const n=Math.min(turns-1,playlist.length-1)
  const recent=n?historyIds.slice(-n):[]
  let choices=bag.filter(id=>!recent.includes(id))
  if(!choices.length)choices=bag
@@ -315,9 +328,9 @@ function clip(i){
 function musicEnabled(){return !mute&&bgm&&volume>0&&playlist.length>0}
 function warmMusic(){
  if(!musicEnabled()||!audioEngine())return
- // Decode the next four tracks ahead of time without advancing the playlist.
+ // Preload one round without advancing the playlist.
  const state={orderIndex,drawIndex,bag:bag.slice(),history:historyIds.slice()}
- const upcoming=Array.from({length:4},nextTrack)
+ const upcoming=Array.from({length:turns},nextTrack)
  orderIndex=state.orderIndex;drawIndex=state.drawIndex;bag=state.bag;historyIds=state.history
  for(const id of upcoming)clip(id)
 }
@@ -370,7 +383,7 @@ function scheduleSongs(elapsed=0){
 }
 function beginSongs(length){
  if(!musicEnabled()||!audioEngine())return
- const order=Array.from({length:manual?1:4},nextTrack)
+ const order=Array.from({length:manual?1:turns},nextTrack)
  const parts=order.map((id,j)=>{
   const beginAt=j*(duration+handoffSeconds)
   return {id,beginAt,endAt:beginAt+duration,from:0}
@@ -554,7 +567,19 @@ function tone(f=720,d=.12,t=0){if(mute)return;try{ac??=new (window.AudioContext|
 function cheer(){[523,659,784,1047].forEach((v,i)=>tone(v,.32,i*.1))}
 function fill(a){fields.innerHTML=a.map((r,i)=>'<b>'+roundName(i)+'</b>'+[r[0],r[2]].map((s,j)=>'<input required maxlength="'+[20,90][j]+'" value="'+esc(s)+'">').join('')).join('')}
 
-function settings(){document.getElementById("notice").textContent="";if(mode=='clock'&&!paused)pauseClock();fill(data);secs.value=duration;transitionMode.value=manual?"manual":"auto";silent.checked=mute;loadSoundOptions();start.replaceChildren(...data.map((_,i)=>new Option(roundName(i),String(i))));start.value=String(q);dlg.showModal()}
+const handoffSeconds=2
+function roundSeconds(seconds,count){
+ return seconds*count+handoffSeconds*(count-1)
+}
+function describeTurns(){
+ const seconds=Number(byId('secs').value),count=Number(byId('turnCount').value)
+ const auto=byId('transitionMode').value==='auto'
+ byId('timingSummary').textContent=seconds+'초씩 '+count+'번 · '+(auto
+  ? '쉬는 시간 포함 총 '+roundSeconds(seconds,count)+'초'
+  : '클릭하거나 → 키로 다음 차례 시작')
+}
+for(const id of ['secs','turnCount','transitionMode'])byId(id).addEventListener('change',describeTurns)
+function settings(){document.getElementById("notice").textContent="";if(mode=='clock'&&!paused)pauseClock();fill(data);secs.value=duration;byId('turnCount').value=String(turns);transitionMode.value=manual?"manual":"auto";describeTurns();silent.checked=mute;loadSoundOptions();start.replaceChildren(...data.map((_,i)=>new Option(roundName(i),String(i))));start.value=String(q);dlg.showModal()}
 function saveSettings(){
  const get=id=>document.getElementById(id), inputs=[...get('fields').querySelectorAll('input')],rows=[]
  function warn(i,msg){soundTab(false);get('notice').textContent=roundName(Math.floor(i/2))+' · '+msg;inputs[i].focus();inputs[i].select();inputs[i].style.outline='3px solid #e62a51';inputs[i].oninput=()=>{inputs[i].style.outline='';get('notice').textContent=''}}
@@ -564,11 +589,11 @@ function saveSettings(){
  if(!/^([^\[\]]*\[[^\[\]]+\])+[^\[\]]*$/.test(sentenceText)||/\[\s*\]/.test(sentenceText))return warn(i+1,'정답을 [house]처럼 대괄호로 감싸 주세요.')
  rows.push([word,'',sentenceText])
  }
- applySoundOptions();data=rows;duration=Number(get('secs').value);manual=get('transitionMode').value==='manual';mute=get('silent').checked;q=Number(get('start').value)
+ applySoundOptions();data=rows;duration=Number(get('secs').value);turns=get('turnCount').value==='3'?3:4;manual=get('transitionMode').value==='manual';mute=get('silent').checked;q=Number(get('start').value)
  let saved=true
- try{localStorage.setItem('batonSimple12',JSON.stringify({data,practiceFirst:true,mute,duration,manual,playlist,bgm,volume,trackOrder,ordered,artistOrderVersion:1,trackCount:tracks.length}))}catch{saved=false}
+ try{localStorage.setItem('batonSimple12',JSON.stringify({data,practiceFirst:true,mute,duration,turns,manual,playlist,bgm,volume,trackOrder,ordered,artistOrderVersion:1,trackCount:tracks.length}))}catch{saved=false}
  get('dlg').close();steps.length=0;draws.length=0;drawIndex=0;paused=false;ready()
- const msg=document.createElement('div');msg.textContent=(saved?'저장 완료':'이번 실행에 적용')+' · '+duration+'초 · '+(manual?'수동':'자동')+' · '+roundName(q)
+ const msg=document.createElement('div');msg.textContent=(saved?'저장 완료':'이번 실행에 적용')+' · '+duration+'초씩 '+turns+'번 · '+(manual?'수동':'자동')+' · '+roundName(q)
  msg.style.cssText='position:fixed;bottom:6vh;background:#172050;color:white;padding:1vh 2vw;border-radius:2vh;font-size:3vh;pointer-events:none'
  stage.append(msg);setTimeout(()=>msg.remove(),1800)
 }
@@ -602,7 +627,7 @@ function show(m,s,c=''){endSongs();clearInterval(timer);mode=m;stage.className=c
   else stage.append(badge)
  }
 }
-function intro(){steps.length=0;draws.length=0;drawIndex=0;paused=false;q=0;bag=[];historyIds=[];orderIndex=0;show('intro','<h1>Team <strong>캐치마인드</strong></h1><div class=rules><i>1</i>Choose a team chant.<br><i>2</i>Pick one guesser. Painters, decide the drawing order.<br><i>3</i>Take turns drawing. <em>4 turns, '+duration+' seconds each!</em><br><i>4</i>Team of four? The first painter draws again on turn 4.<br><i>5</i>Guessers, look at the picture and shout your team chant!<br><i>6</i>Fill in both blanks and read both sentences aloud.</div><div class=row><button class=sub onclick="settings()">Settings</button><button class=go>Start</button><button class=sub onclick="full()">Full Screen</button></div>')}
+function intro(){steps.length=0;draws.length=0;drawIndex=0;paused=false;q=0;bag=[];historyIds=[];orderIndex=0;show('intro','<h1>Team <strong>캐치마인드</strong></h1><div class=rules><i>1</i>Choose a team chant.<br><i>2</i>Pick one guesser. Painters, decide the drawing order.<br><i>3</i>Take turns drawing. <em>'+turns+' turns, '+duration+' seconds each!</em><br><i>4</i>'+(turns===3?'At zero, it’s the next painter’s turn.':'Team of four? The first painter draws again on turn 4.')+'<br><i>5</i>Guessers, look at the picture and shout your team chant!<br><i>6</i>Fill in both blanks and read both sentences aloud.</div><div class=row><button class=sub onclick="settings()">Settings</button><button class=go>Start</button><button class=sub onclick="full()">Full Screen</button></div>')}
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch{}}
 function ready(){warmMusic();show('ready','<div class=prep><h2>'+(q?'Choose a new guesser.':'Choose a guesser.')+'</h2><h1>Guessers, turn around!</h1></div>')}
 function bell(pre=false){
@@ -622,7 +647,6 @@ function bell(pre=false){
  }catch{}
 }
 // The clock and the music use the same timeline. Rest time never consumes a song.
-const handoffSeconds=2
 function countdownBeep(){
  if(mute)return
  tone(800,.085)
@@ -639,7 +663,7 @@ function begin(pre,index=0){
  paused=false;last=-1;turn=-1
  show('clock','<span></span>','solo')
  const stride=duration+handoffSeconds
- const length=pre?3:manual?duration:3*stride+duration
+ const length=pre?3:manual?duration:roundSeconds(duration,turns)
  deadline=performance.now()+length*1000
  if(!pre)beginSongs(length)
  function tick(){
@@ -647,13 +671,13 @@ function begin(pre,index=0){
   const rem=(deadline-performance.now())/1000
   if(rem<=0){
    if(pre){wordScreen();bell(true)}
-   else if(manual&&index<3){
+   else if(manual&&index+1<turns){
     waitScreen(stage.style.background);bell()
    }else{lookScreen();bell()}
    return
   }
   const elapsed=Math.max(0,length-rem)
-  const j=pre?0:manual?index:Math.min(3,Math.floor(elapsed/stride))
+  const j=pre?0:manual?index:Math.min(turns-1,Math.floor(elapsed/stride))
   const sec=pre||manual?Math.ceil(rem):Math.max(0,Math.ceil(duration-(elapsed-j*stride)))
   if(last===sec&&turn===j)return
   stage.style.background=pre?'#4739f0':['#4739f0','#007869','#ec4763','#2636a6'][j]
