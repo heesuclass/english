@@ -358,15 +358,30 @@ dialog .act,dialog .pill{font-size:1em}
  .cHints .english[data-n="5"] .hint{font-size:min(3.14vw,2.45dvh)}
 }
 
-.finalBoard.board{grid-template-rows:17.5% repeat(6,minmax(0,1fr));width:78%;height:51%;}
-.finalBoard .cat{font-family:var(--latin);font-size:calc(1.46 * var(--u));line-height:1.02;white-space:normal;text-align:center;gap:.14em;flex-direction:column;padding:.13em 0;font-weight:850;}
-.catSymbol{font-size:1.12em;line-height:1;display:inline-block;}
-.finalBoard .tile .digits{height:65%;width:60%;}.boardview>.say{font-size:calc(2.3 * var(--u));}
+/* Two-line headings use the full width of each subject column. */
+.finalBoard.board {
+  width:91%;height:51%;
+  grid-template-rows:var(--category-row) repeat(6,minmax(0,1fr));
+}
+.finalBoard .cat {
+  min-height:0;padding:0;gap:0;flex-direction:column;
+  font:850 min(2.88vw,5.15dvh)/1.015 var(--latin);letter-spacing:-.03em;
+  white-space:nowrap;text-align:center;color:#fff;
+  -webkit-text-stroke:.018em currentColor;
+}
+.catSymbol{font-size:1.12em;line-height:1;display:inline-block}
+.finalBoard .catSymbol{display:none}
+.finalBoard .tile .digits{height:71%;width:60%}
+.boardview>.say{font-size:calc(2.3 * var(--u))}
+@media(max-aspect-ratio:1/1){
+  .finalBoard .cat{gap:.23em}
+  .finalBoard .catSymbol{display:inline-block;-webkit-text-stroke:0}
+}
 .musicClue{height:100%;width:95%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;text-align:center;}
 .musicNote{font-size:calc(6 * var(--u));color:var(--tone);line-height:.9;}.musicClue h2{font-family:var(--latin);font-size:calc(3 * var(--u));}
 .musicSteps{display:flex;gap:.5em;font:800 calc(2.5 * var(--u))/1 var(--latin);}.musicSteps span{padding:.35em .5em;border:2px solid #b9a58e;border-radius:.28em;color:#a18c76;}.musicSteps span.active{color:#fff9e9;background:var(--tone);border-color:var(--tone);}.musicSteps span.past{color:var(--tone);border-color:var(--tone)}
 #playstatus{font-size:calc(1.3 * var(--u));color:var(--tone);min-height:1em;display:block;}.songArtist{margin-bottom:.4em;}.audioSetup{display:grid;gap:.6em;margin-top:.7em;}.audioFile{display:grid;gap:.25em;font-size:.82em;}.audioFile input{width:100%;font-size:.9em;}.audioFile b{font-size:.85em;color:#206759;}.penaltyList{display:grid;grid-template-columns:1fr 1fr;gap:.5em;}
-@media(max-aspect-ratio:13/10){.finalBoard.board{width:94%;}.finalBoard .cat{font-size:2.45vw;}.finalBoard .tile .digits{width:69%;}.musicClue h2{font-size:5vw;}.musicSteps{font-size:4.7vw;}.musicNote{font-size:9vw;}.qfoot{gap:1.4vw;}.qfoot .act{font-size:3.1vw;padding:.55em .65em;}}
+@media(max-aspect-ratio:13/10){.finalBoard.board{width:94%;}.finalBoard .cat{font-size:3vw;}.finalBoard .tile .digits{width:69%;}.musicClue h2{font-size:5vw;}.musicSteps{font-size:4.7vw;}.musicNote{font-size:9vw;}.qfoot{gap:1.4vw;}.qfoot .act{font-size:3.1vw;padding:.55em .65em;}}
 
 /* Answer illustrations — only visible after revealing the answer. */
 .answer.answerWithArt{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.45em 1.4em;width:90%;min-height:0;flex:1;padding:.35em 0 .6em;}
@@ -627,12 +642,13 @@ const penNums=['M6 14C12 10 19 6 24 2C27 1 34 4 33 8L25 50C25 57 11 56 13 51L20 
 function numeral(row,id){
 
 return `<svg class="digits" viewBox="-2 -1 132 61" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${penNums[basePoints(id)/100-1]}"/><path transform="translate(43,0) rotate(2 20 25)" d="${zero}"/><path transform="translate(86,-.3) rotate(-2 20 25)" d="${zero}"/></svg>`}
+// Share the header height between the CSS grid and its hand-drawn lines.
+const categoryRowPercent=24.5;
 function frame(kind='simple'){
  let lines='';
  if(kind==='grid'){
-  // 400 drawing units. Each column has the same header and either 5 or 3 rows.
-  const cols=6;
-  const cut=400*0.175, end=1000;
+  const cols=cats.length;
+  const cut=400*categoryRowPercent/100, end=1000;
   const horizontal=(x,to,y,bend)=>'M'+x+' '+y+' Q'+(x+(to-x)*.44)+' '+(y+bend)+' '+to+' '+(y+.1);
   let d=horizontal(0,1000,cut,-1.3);
   for(let c=1;c<cols;c++){
@@ -655,7 +671,7 @@ function board(last=-1){
   grid+=button('q:'+id,numeral(row,id)+(d?`<span class="chop ${d.team<0?'skipped':''}">${mark}</span>`:''),'tile'+(col===2?' tune':'')+(d?' done':state.steps[id]>1?' inplay':'')+(last===id?' fresh':''),`style="grid-column:${col+1};grid-row:${row+2}" aria-label="${cats[col]} ${points(id)}점 ${row+1}번"`)
  }
  let lastTeam=state.used[last]?.team;
- main.innerHTML=`<section class="view boardview">${banner()}${boardPrompt()}<div class="board finalBoard" style="--columns:6">${grid}${frame('grid')}</div>
+ main.innerHTML=`<section class="view boardview">${banner()}${boardPrompt()}<div class="board finalBoard" style="--columns:6;--category-row:${categoryRowPercent}%">${grid}${frame('grid')}</div>
  <div class="scores">${scores().map((s,i)=>button('edit:'+i,face(i)+`<span class="info"><span class="name">${esc(state.names[i])}</span><span class="total">${s}<small>점</small></span></span>`,'team'+(lastTeam===i?' cheer':''),`title="모둠 이름과 점수 수정"`)).join('')}</div>
  <div class="foot"><span class="progress">푼 문제 <b>${done()}</b> / ${total()}</span>${state.history.length?'<span class="divider"></span>'+button('undo',ic('undo')+'되돌리기','minor'):''}<span class="divider"></span>${button('rank',ic('trophy')+'순위 보기','minor')}</div></section>`;
 }
