@@ -1144,7 +1144,7 @@ function pop(heading,body,actions,kind){
  if(!popup.open)popup.showModal();
  previousFields=fields();editingField='';arrows();
 }
-function help(){pop('게임 방법',`<ol class="rules"><li>6개 주제에서 문제를 골라요.</li><li>영어 힌트를 한 문장씩 공개해요. 힌트가 늘어나도 배점은 그대로예요.</li><li>모든 모둠이 언제든 도전! 오답은 해당 모둠만 −10점.</li><li>정답은 영어로 말해요.<p lang="en">Do you know anything about <b>Canada</b>?</p></li><li>음악 문제를 고른 뒤 포인터의 다음 버튼을 누르면 첫 구간이 재생돼요. 한 번씩 더 누르면 다음 구간이 재생돼요.</li><li>정답을 맞힌 모둠이 다음 문제를 골라요. 정답 우선권은 없어요.</li></ol><p class="tips">포인터의 <b>다음</b> 버튼으로 힌트를 넘겨요. 마지막 힌트에서 한 번 더 누르면 정답이 나와요.<br>이전 버튼으로 한 단계 되돌릴 수 있어요.<br>Enter로 정답 바로 보기 · M으로 음악 다시 듣기</p>`,button('close','확인','act green'),'help')}
+function help(){pop('게임 방법',`<ol class="rules"><li>6개 주제에서 문제를 골라요.</li><li>영어 힌트를 한 문장씩 공개해요. 힌트가 늘어나도 배점은 그대로예요.</li><li>모든 모둠이 언제든 도전! 오답은 해당 모둠만 −10점.</li><li>정답은 영어로 말해요.<p lang="en">Do you know anything about <b>Canada</b>?</p></li><li>음악 문제를 고른 뒤 포인터의 다음 버튼을 누르면 첫 구간이 재생돼요. 한 번씩 더 누르면 다음 구간이 재생돼요.</li><li>정답을 맞힌 모둠이 다음 문제를 골라요. 정답 우선권은 없어요.</li></ol><p class="tips">포인터의 <b>다음</b> 버튼으로 힌트를 넘겨요. 마지막 힌트 다음은 정답이에요.<br><b>이전</b> 버튼을 누르면 언제든 정답이 바로 나와요.<br>왼쪽 위 ↶ 로 되돌리기 · M으로 음악 다시 듣기</p>`,button('close','확인','act green'),'help')}
 function selectRow(id,name,items,val){return `<label class="opt"><span>${name}</span><select id="${id}">${items.map(([v,label])=>`<option value="${v}" ${v==val?'selected':''}>${label}</option>`).join('')}</select></label>`}
 function teamName(value,i){
  const text=String(value??'').trim().normalize('NFC');
@@ -1413,28 +1413,16 @@ document.addEventListener('click',e=>{
 });
 popup.addEventListener('click',e=>{if(e.target===popup||(mode==='celebration'&&!e.target.closest('button')))dispatch('close')});
 popup.addEventListener('cancel',e=>{e.preventDefault();dispatch('close')});
-// The presenter never supplies an answer, a team, or a question number.
+// Presenter Next advances clues. Previous reveals the answer without selecting a team.
 const forwardKeys=new Set(['PageDown','ArrowRight','ArrowDown',' ','Spacebar','Space']);
 const previousKeys=new Set(['PageUp','ArrowLeft','ArrowUp']);
 function presenterKey(e){
+ if(popup.open||page!=='q')return false;
  const key=e.key||e.code;
  const forward=forwardKeys.has(key),previous=previousKeys.has(key);
  if(!forward&&!previous)return false;
- // Menus and text fields retain their normal keyboard behavior.
- if(popup.open)return false;
- if(page!=='q'){
-  if(key==='ArrowLeft'&&!e.repeat){e.preventDefault();dispatch('undo');return true}
-  return false;
- }
  e.preventDefault();
- if(e.repeat)return true;
- if(forward){
-  if(!revealed)dispatch('next');
- }else{
-  // A stray Previous on the first clue should not send the teacher back to the board.
-  const last=state.history.at(-1);
-  if(manualAudio||last?.type==='screen'||(last?.page==='q'&&last.cur===cur))dispatch('undo');
- }
+ if(!e.repeat&&!revealed)dispatch(previous?'reveal':'next');
  return true;
 }
 document.addEventListener('keydown',e=>{
