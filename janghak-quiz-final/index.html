@@ -631,6 +631,24 @@ body:has(#popup[open]) #stage .stepBack{visibility:hidden}
 }
 #popup .opt input{max-width:14em}
 #popup .teamEntry input{font-size:1em}
+
+/* Keep the highlighted choice legible at the back of the classroom. */
+#awardPrompt.choosing{color:var(--red);white-space:nowrap}
+.awards button[aria-current="true"]{
+ position:relative;background:#ffdf38;color:#28190e;border-color:#872810;
+ box-shadow:0 0 0 2px #fff7e9,0 0 0 clamp(4px,.34vw,7px) #b43118,0 .25em .3em #69300b36;
+ transform:translateY(-.14em);z-index:2
+}
+.awards button[aria-current="true"]::before{
+ content:"";position:absolute;bottom:calc(100% + .4em);left:50%;transform:translateX(-50%);
+ border-left:.48em solid transparent;border-right:.48em solid transparent;border-top:.53em solid #b43118;
+ pointer-events:none
+}
+@media(max-aspect-ratio:1/1){
+ .awards button[aria-current="true"]{box-shadow:0 0 0 2px #ad3016;transform:translateY(-.1em)}
+ .awards button[aria-current="true"]::before{bottom:calc(100% + .24em)}
+ #awardPrompt.choosing{font-size:min(1em,3.5vw)}
+}
 </style></head>
 <body>
 <svg width="0" height="0" class="filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1062,7 +1080,9 @@ function showAnswerVisual(id){
  }else if([7,8,11,24,25,26,27,33].includes(id)){img.className='cutoutDone'}
 }
 
+let awardCursor=-1;
 function showQuestion(){
+ awardCursor=-1;
  const q=quiz[cur];$('#value').textContent=review?'복습':points(cur)+'점';$('#qtools').hidden=revealed;
  const limit=hintCount(cur);
  $('#counter').textContent=revealed?'정답':'힌트 '+n+' / '+limit;$('.qpaper').classList.toggle('revealed',revealed);
@@ -1070,14 +1090,14 @@ function showQuestion(){
  result.hidden=!(revealed&&!q.audio);
  if(revealed){
   const d=state.used[cur];
-  const note=review?(d.team<0?'통과한 문제':esc(state.names[d.team])+' 정답 · '+d.score+'점'):'맞힌 모둠을 골라 주세요';
+  const note=review?(d.team<0?'통과한 문제':esc(state.names[d.team])+' 정답 · '+d.score+'점'):'<span id="awardPrompt" role="status" aria-live="polite">맞힌 모둠을 골라 주세요</span>';
   const copy=q.audio
    ? `<h2>${esc(q.k)}</h2><div class="dialogue" lang="en"><p class="songArtist">${esc(q.artist)}</p>${button('highlight',ic('play')+' 하이라이트 10초','act song')}<span id="playstatus"></span></div>`
    : `<h2 class="sentence" lang="en">Do you know anything<br>about <span class="answerBlank"><b class="answerTerm">${esc(q.e)}</b>?${q.k!==q.e?`<span class="answerKo" lang="ko">${esc(q.k)}</span>`:''}</span></h2>`;
   if(!q.audio)result.innerHTML=note;
   $('#content').innerHTML=`<div class="answer answerWithArt appear"><div class="answerCopy">${copy}</div><div class="answerVisual" id="answerVisual"></div>${q.audio?`<div class="winline">${note}</div>`:''}</div>`;
   showAnswerVisual(cur);
-  $('#foot').innerHTML=review?button('board',ic('grid')+'문제판','act green')+button('allhints','힌트 보기'):`<div class="awards">${scores().map((_,i)=>button('award:'+i,face(i)+`<span>${esc(state.names[i])}</span>`,'pick')).join('')}${button('award:-1','통과','act dark')}</div>`;
+  $('#foot').innerHTML=review?button('board',ic('grid')+'문제판','act green')+button('allhints','힌트 보기'):`<div class="awards" role="group" aria-label="정답 모둠 선택">${scores().map((_,i)=>button('award:'+i,face(i)+`<span>${esc(state.names[i])}</span>`,'pick')).join('')}${button('award:-1','통과','act dark')}</div>`;
  }else{
   $('#content').innerHTML=q.audio?musicClue():buildHints(q)+promptLine();
   if(!q.audio)fitClues();
@@ -1144,7 +1164,7 @@ function pop(heading,body,actions,kind){
  if(!popup.open)popup.showModal();
  previousFields=fields();editingField='';arrows();
 }
-function help(){pop('게임 방법',`<ol class="rules"><li>6개 주제에서 문제를 골라요.</li><li>영어 힌트를 한 문장씩 공개해요. 힌트가 늘어나도 배점은 그대로예요.</li><li>모든 모둠이 언제든 도전! 오답은 해당 모둠만 −10점.</li><li>정답은 영어로 말해요.<p lang="en">Do you know anything about <b>Canada</b>?</p></li><li>음악 문제를 고른 뒤 포인터의 다음 버튼을 누르면 첫 구간이 재생돼요. 한 번씩 더 누르면 다음 구간이 재생돼요.</li><li>정답을 맞힌 모둠이 다음 문제를 골라요. 정답 우선권은 없어요.</li></ol><p class="tips">포인터의 <b>다음</b> 버튼으로 힌트를 넘겨요. 마지막 힌트 다음은 정답이에요.<br><b>이전</b> 버튼을 누르면 언제든 정답이 바로 나와요.<br>왼쪽 위 ↶ 로 되돌리기 · M으로 음악 다시 듣기</p>`,button('close','확인','act green'),'help')}
+function help(){pop('게임 방법',`<ol class="rules"><li>6개 주제에서 문제를 골라요.</li><li>영어 힌트를 한 문장씩 공개해요. 힌트가 늘어나도 배점은 그대로예요.</li><li>모든 모둠이 언제든 도전! 오답은 해당 모둠만 −10점.</li><li>정답은 영어로 말해요.<p lang="en">Do you know anything about <b>Canada</b>?</p></li><li>음악 문제를 고른 뒤 포인터의 다음 버튼을 누르면 첫 구간이 재생돼요. 한 번씩 더 누르면 다음 구간이 재생돼요.</li><li>정답을 맞힌 모둠이 다음 문제를 골라요. 정답 우선권은 없어요.</li></ol><p class="tips">힌트 화면에서 <b>다음 ▶</b>은 다음 힌트, <b>이전 ◀</b>은 정답 공개예요.<br>정답 화면에서 <b>다음 ▶</b>으로 모둠이나 통과를 고르고 <b>이전 ◀</b>으로 확정해요.<br>마지막 힌트 다음은 정답이에요. 왼쪽 위 ↶ 로 되돌릴 수 있어요.</p>`,button('close','확인','act green'),'help')}
 function selectRow(id,name,items,val){return `<label class="opt"><span>${name}</span><select id="${id}">${items.map(([v,label])=>`<option value="${v}" ${v==val?'selected':''}>${label}</option>`).join('')}</select></label>`}
 function teamName(value,i){
  const text=String(value??'').trim().normalize('NFC');
@@ -1413,7 +1433,22 @@ document.addEventListener('click',e=>{
 });
 popup.addEventListener('click',e=>{if(e.target===popup||(mode==='celebration'&&!e.target.closest('button')))dispatch('close')});
 popup.addEventListener('cancel',e=>{e.preventDefault();dispatch('close')});
-// Presenter Next advances clues. Previous reveals the answer without selecting a team.
+// Leave the answer unselected until a separate Next press. A team or pass
+// becomes final only through the existing award action, shared with the mouse.
+function chooseAward(){
+ awardCursor=(awardCursor+1)%(state.teams+1);
+ const buttons=document.querySelectorAll('.awards button[data-act^="award:"]');
+ buttons.forEach((button,index)=>{
+  if(index===awardCursor)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ });
+ const label=awardCursor===state.teams?'통과':state.names[awardCursor];
+ const prompt=$('#awardPrompt');
+ if(prompt){
+  prompt.classList.add('choosing');
+  prompt.textContent=label+' 선택 중 · ◀ 확정';
+ }
+}
 const forwardKeys=new Set(['PageDown','ArrowRight','ArrowDown',' ','Spacebar','Space']);
 const previousKeys=new Set(['PageUp','ArrowLeft','ArrowUp']);
 function presenterKey(e){
@@ -1422,7 +1457,13 @@ function presenterKey(e){
  const forward=forwardKeys.has(key),previous=previousKeys.has(key);
  if(!forward&&!previous)return false;
  e.preventDefault();
- if(!e.repeat&&!revealed)dispatch(previous?'reveal':'next');
+ if(e.repeat)return true;
+ if(!revealed){
+  dispatch(previous?'reveal':'next');
+ }else if(!review&&!state.used[cur]){
+  if(forward)chooseAward();
+  else if(awardCursor>=0)dispatch('award',awardCursor===state.teams?-1:awardCursor);
+ }
  return true;
 }
 document.addEventListener('keydown',e=>{
