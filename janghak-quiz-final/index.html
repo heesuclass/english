@@ -362,16 +362,11 @@ dialog .act,dialog .pill{font-size:1em}
 .finalBoard .cat{font-family:var(--latin);font-size:calc(1.46 * var(--u));line-height:1.02;white-space:normal;text-align:center;gap:.14em;flex-direction:column;padding:.13em 0;font-weight:850;}
 .catSymbol{font-size:1.12em;line-height:1;display:inline-block;}
 .finalBoard .tile .digits{height:65%;width:60%;}.boardview>.say{font-size:calc(2.3 * var(--u));}
-.finalClues.english[data-n] .hint{font-size:calc(2.4 * var(--u));line-height:1.17;}
-.finalClues.english[data-n="1"] .hint{font-size:calc(3.55 * var(--u));}
-.finalClues.english[data-n="2"] .hint{font-size:calc(2.9 * var(--u));}
-.finalClues.english[data-n="3"] .hint{font-size:calc(2.55 * var(--u));}
-.answerEN{display:block;font-family:var(--latin);font-size:.50em;margin-top:.25em;transform:none;color:#543c28;}
 .musicClue{height:100%;width:95%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;text-align:center;}
 .musicNote{font-size:calc(6 * var(--u));color:var(--tone);line-height:.9;}.musicClue h2{font-family:var(--latin);font-size:calc(3 * var(--u));}
 .musicSteps{display:flex;gap:.5em;font:800 calc(2.5 * var(--u))/1 var(--latin);}.musicSteps span{padding:.35em .5em;border:2px solid #b9a58e;border-radius:.28em;color:#a18c76;}.musicSteps span.active{color:#fff9e9;background:var(--tone);border-color:var(--tone);}.musicSteps span.past{color:var(--tone);border-color:var(--tone)}
 #playstatus{font-size:calc(1.3 * var(--u));color:var(--tone);min-height:1em;display:block;}.songArtist{margin-bottom:.4em;}.audioSetup{display:grid;gap:.6em;margin-top:.7em;}.audioFile{display:grid;gap:.25em;font-size:.82em;}.audioFile input{width:100%;font-size:.9em;}.audioFile b{font-size:.85em;color:#206759;}.penaltyList{display:grid;grid-template-columns:1fr 1fr;gap:.5em;}
-@media(max-aspect-ratio:13/10){.finalBoard.board{width:94%;}.finalBoard .cat{font-size:2.45vw;}.finalBoard .tile .digits{width:69%;}.finalClues.english[data-n] .hint{font-size:4vw;}.finalClues.english[data-n="1"] .hint{font-size:5.4vw;}.musicClue h2{font-size:5vw;}.musicSteps{font-size:4.7vw;}.musicNote{font-size:9vw;}.qfoot{gap:1.4vw;}.qfoot .act{font-size:3.1vw;padding:.55em .65em;}}
+@media(max-aspect-ratio:13/10){.finalBoard.board{width:94%;}.finalBoard .cat{font-size:2.45vw;}.finalBoard .tile .digits{width:69%;}.musicClue h2{font-size:5vw;}.musicSteps{font-size:4.7vw;}.musicNote{font-size:9vw;}.qfoot{gap:1.4vw;}.qfoot .act{font-size:3.1vw;padding:.55em .65em;}}
 
 /* Answer illustrations — only visible after revealing the answer. */
 .answer.answerWithArt{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.45em 1.4em;width:90%;min-height:0;flex:1;padding:.35em 0 .6em;}
@@ -390,6 +385,69 @@ dialog .act,dialog .pill{font-size:1em}
 @media(prefers-reduced-motion:no-preference){.answerVisual img{animation:answerPhotoIn .35s ease-out both}@keyframes answerPhotoIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}}
 </style>
 <style>
+/* Let the four English clues use the width of the classroom screen. */
+.reading .qpaper {width:90.5%}
+.reading .qtop {min-height:13.5%;padding:0 3%}
+.reading .qtop .winline {margin-left:auto;text-align:right}
+.reading #content .say {flex:none;width:95%;height:18%;font-size:min(4.45vw,5.55dvh)}
+.reading .finalClues {
+  width:95.5%;height:82%;flex:none;justify-content:flex-start;
+  margin:0;gap:.19em;padding:.13em 0;
+  font-size:min(4.6vw,6.3dvh);
+}
+.reading .finalClues[data-n="1"] {font-size:min(7.2vw,9dvh)}
+.reading .finalClues[data-n="2"] {font-size:min(6vw,7.65dvh)}
+.reading .finalClues[data-n="3"] {font-size:min(5.1vw,6.95dvh)}
+.reading .finalClues.english[data-n] .hint {
+  flex:none;font-size:inherit;line-height:1.15;gap:.34em;padding:.135em .25em;
+  color:var(--black);letter-spacing:-.023em;
+}
+.reading .hint:first-child {margin-top:auto}
+.reading .hint:last-child {margin-bottom:auto}
+.reading .hint i {font-size:.72em}
+.reading .hint span {min-width:0;text-wrap:balance;overflow-wrap:anywhere}
+.reading .finalClues[data-n="1"] .hint {line-height:1.22}
+.reading .finalClues:not([data-n="1"]) .new {background:#ffe6a2}
+
+/* One spoken question. The Korean gloss sits below the filled-in blank. */
+.reading .answer.answerWithArt {
+  grid-template-columns:minmax(0,68fr) minmax(0,32fr);
+  grid-template-rows:minmax(0,1fr);gap:2%;width:94%;padding:1.8dvh 0 2.2dvh;
+}
+.reading .answerCopy {min-height:0}
+.reading .answer h2.sentence {
+  font:400 min(5.16vw,11.8dvh)/1.22 var(--latin);letter-spacing:-.023em;
+  color:var(--black);white-space:nowrap;padding-bottom:.86em;text-align:center;transform:none;
+}
+.reading .answerBlank {position:relative;display:inline-block}
+.reading .answerTerm {position:relative;display:inline-block;color:var(--red);isolation:isolate;font-weight:inherit}
+.reading .answerTerm::before {
+  content:"";position:absolute;bottom:.035em;left:-.025em;right:-.025em;height:.19em;
+  background:#ffcf54;border-radius:14% 6% 11% 5% / 44% 27% 40% 28%;transform:rotate(-1deg);z-index:-1;
+}
+.reading .answerKo {
+  position:absolute;left:calc(50% - .34em);top:calc(100% + .28em);transform:translateX(-50%);
+  color:#66412c;font:400 .61em/1.08 var(--font);letter-spacing:0;white-space:nowrap;
+}
+.reading .answerVisual img,.reading .answerVisual svg {max-height:100%}
+.reading .answer.answerWithArt.noArt {grid-template-columns:minmax(0,1fr)}
+.reading .noArt h2.sentence {font-size:min(7.15vw,13dvh)}
+@media(max-aspect-ratio:1/1) {
+  .reading .qpaper {width:94%}
+  .reading .qtop .winline {font-size:3.5vw}
+  .reading .finalClues {font-size:min(5.85vw,4.45dvh)}
+  .reading .finalClues[data-n="1"] {font-size:min(7.7vw,7dvh)}
+  .reading .finalClues[data-n="2"] {font-size:min(6.85vw,5.6dvh)}
+  .reading .finalClues[data-n="3"] {font-size:min(6.25vw,4.9dvh)}
+  .reading .answer.answerWithArt {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+    row-gap:2dvh;padding:2dvh 0 2.6dvh;
+  }
+  .reading .answerVisual {grid-row:1}
+  .reading .answer h2.sentence,.reading .noArt h2.sentence {font-size:min(7.9vw,7dvh)}
+  .reading .answer.answerWithArt.noArt {grid-template-rows:minmax(0,1fr)}
+}
+
 /* Bold ink lettering, lucky clouds and the game's own team mascots. */
 #popup.awardCelebration{--award-ink:#30241b;--award-team:#187b65;position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;text-align:center;color:var(--award-ink)}
 #popup.awardCelebration::backdrop{background:#261b16c2;backdrop-filter:blur(3px)}
@@ -668,13 +726,31 @@ function question(id){
  stopAll();cur=id;page='q';review=!!state.used[id];revealed=review;
  n=state.used[id]?.level||state.steps[id]||1;remaining=state.seconds;topMenu();
  let col=Math.floor(cur/6);
- main.innerHTML=`<section class="view qview" style="--tone:${inks[col]}">
+ main.innerHTML=`<section class="view qview${quiz[id].audio?'':' reading'}" style="--tone:${inks[col]}">
  <div class="qhead">${props[col]}<span>${cats[col]}</span><span class="vline"></span><span id="value"></span></div>
  <article class="surface qpaper">${frame()}
- <div class="qtop"><strong id="counter"></strong><div class="smallGroup" id="qtools">${button('clock','','pill','id="clock"')}${tool('clockreset','again','시간 초기화')}</div></div>
+ <div class="qtop"><strong id="counter"></strong><span id="resultNote" class="winline" hidden></span><div class="smallGroup" id="qtools">${button('clock','','pill','id="clock"')}${tool('clockreset','again','시간 초기화')}</div></div>
  <div id="content" aria-live="polite"></div></article><div class="qfoot" id="foot"></div></section>`;
  clockPaint();showQuestion();
 }
+// Keep the same type size for every visible clue. Only shrink when wrapped
+// lines would cross into the speaking prompt, including after a resize.
+function fitClues(){
+ const box=$('.reading .finalClues');
+ if(!box)return;
+ box.style.removeProperty('font-size');
+ if(box.scrollHeight<=box.clientHeight)return;
+ let low=0,high=parseFloat(getComputedStyle(box).fontSize);
+ while(high-low>.25){
+  const mid=(low+high)/2;
+  box.style.fontSize=mid+'px';
+  if(box.scrollHeight>box.clientHeight)high=mid;
+  else low=mid;
+ }
+ box.style.fontSize=low+'px';
+}
+window.addEventListener('resize',fitClues);
+document.fonts?.addEventListener('loadingdone',fitClues);
 function buildHints(q){return `<div class="cluebox english finalClues" data-n="${n}" lang="en">${q.en.slice(0,n).map((x,i)=>`<p class="hint ${i===n-1?'new appear':''}"><i>${i+1}</i><span>${esc(x)}</span></p>`).join('')}</div>`}
 function musicClue(){return `<div class="musicClue"><span class="musicNote">♫</span><h2>What's the song?</h2><div class="musicSteps">${durations.map((d,i)=>`<span class="${i===n-1?'active':''} ${i<n-1?'past':''}">${d}s</span>`).join('')}</div>${button('listen',ic('play')+' '+durations[n-1]+'초 듣기','act song')}<span id="playstatus"></span></div>`}
 
@@ -688,7 +764,7 @@ const flagArt=[
 '<path fill="#00732f" d="M0 0h300v67H0z"/><path fill="#fff" d="M0 67h300v66H0z"/><path fill="#000" d="M0 133h300v67H0z"/><path fill="#ff0000" d="M0 0h75v200H0z"/>',
 '<rect width="300" height="200" fill="#fff"/><path d="M98 0v200M0 100h300" stroke="#003580" stroke-width="38"/>'
 ];
-function answerFlag(id){return '<svg role="img" aria-label="'+esc(quiz[id].k)+' 국기" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">'+flagArt[id-18]+'</svg>'}
+function answerFlag(id){return '<svg aria-hidden="true" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">'+flagArt[id-18]+'</svg>'}
 // Teacher-selected cutouts, kept locally so they appear immediately without online segmentation.
 // Photo 8 is the selected IU portrait; the excluded photo 9 is not part of this set.
 const preparedPortraits={
@@ -759,13 +835,13 @@ function showAnswerVisual(id){
  const prepared=preparedPortraits[quiz[id].k];
  if(prepared){
   const img=document.createElement('img');
-  img.alt=quiz[id].k;img.className='cutoutDone';img.hidden=true;img.decoding='async';
+  img.alt="";img.className='cutoutDone';img.hidden=true;img.decoding='async';
   img.onload=()=>{img.hidden=false;host.closest('.answer')?.classList.remove('noArt')};
   img.onerror=()=>{img.hidden=true;host.closest('.answer')?.classList.add('noArt')};
   host.append(img);img.src=prepared;return;
  }
  const url=answerImageUrls[id];if(!url){host.closest('.answer').classList.add('noArt');return}
- const img=document.createElement('img');img.alt=quiz[id].artist||quiz[id].k;img.className='photoOriginal';img.hidden=true;img.referrerPolicy='no-referrer';host.append(img);
+ const img=document.createElement('img');img.alt=quiz[id].artist||'';img.className='photoOriginal';img.hidden=true;img.referrerPolicy='no-referrer';host.append(img);
  let triedProxy=false,triedFallback=false;
  img.onload=()=>{img.hidden=false;host.closest('.answer')?.classList.remove('noArt')};
  img.onerror=()=>{if(!triedProxy){triedProxy=true;img.src=imageProxy(url)}else if(!triedFallback&&answerImageFallbacks[id]){triedFallback=true;img.src=answerImageFallbacks[id]}else{img.hidden=true;host.closest('.answer')?.classList.add('noArt')}};
@@ -779,14 +855,21 @@ function showAnswerVisual(id){
 function showQuestion(){
  const q=quiz[cur];$('#value').textContent=review?'복습':points(cur)+'점';$('#qtools').hidden=revealed;
  $('#counter').textContent=revealed?'정답':'힌트 '+n+' / 4';$('.qpaper').classList.toggle('revealed',revealed);
+ const result=$('#resultNote');
+ result.hidden=!(revealed&&!q.audio);
  if(revealed){
   const d=state.used[cur];
-  const target=q.audio?`<p class="songArtist">${esc(q.artist)}</p>${button('highlight',ic('play')+' 하이라이트 10초','act song')}<span id="playstatus"></span>`:`<p>Do you know anything about <b>${esc(q.e)}</b>?</p>`;
-  $('#content').innerHTML=`<div class="answer answerWithArt appear"><div class="answerCopy"><h2>${esc(q.k)}${!q.audio&&q.k!==q.e?`<span class="answerEN">${esc(q.e)}</span>`:''}</h2><div class="dialogue" lang="en">${target}</div></div><div class="answerVisual" id="answerVisual"></div><div class="winline">${review?(d.team<0?'통과한 문제':esc(state.names[d.team])+' 정답 · '+d.score+'점'):'맞힌 모둠을 골라 주세요'}</div></div>`;
+  const note=review?(d.team<0?'통과한 문제':esc(state.names[d.team])+' 정답 · '+d.score+'점'):'맞힌 모둠을 골라 주세요';
+  const copy=q.audio
+   ? `<h2>${esc(q.k)}</h2><div class="dialogue" lang="en"><p class="songArtist">${esc(q.artist)}</p>${button('highlight',ic('play')+' 하이라이트 10초','act song')}<span id="playstatus"></span></div>`
+   : `<h2 class="sentence" lang="en">Do you know anything<br>about <span class="answerBlank"><b class="answerTerm">${esc(q.e)}</b>?${q.k!==q.e?`<span class="answerKo" lang="ko">${esc(q.k)}</span>`:''}</span></h2>`;
+  if(!q.audio)result.innerHTML=note;
+  $('#content').innerHTML=`<div class="answer answerWithArt appear"><div class="answerCopy">${copy}</div><div class="answerVisual" id="answerVisual"></div>${q.audio?`<div class="winline">${note}</div>`:''}</div>`;
   showAnswerVisual(cur);
   $('#foot').innerHTML=review?button('board',ic('grid')+'문제판','act green')+button('allhints','힌트 보기'):`<div class="awards">${scores().map((_,i)=>button('award:'+i,face(i)+`<span>${esc(state.names[i])}</span>`,'pick')).join('')}${button('award:-1','통과','act dark')}</div>`;
  }else{
   $('#content').innerHTML=q.audio?musicClue():buildHints(q)+promptLine();
+  if(!q.audio)fitClues();
   $('#foot').innerHTML=review?button('reveal','정답 보기','act red'):button('wrong','오답 −10점','act dark')+button('next',n===4?'힌트 끝':'다음 힌트','act green',n===4?'disabled':'')+button('reveal','정답 공개','act red');
  }
 }
