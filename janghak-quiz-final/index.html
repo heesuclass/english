@@ -696,6 +696,20 @@ const flagArt=[
 '<rect width="300" height="200" fill="#fff"/><path d="M98 0v200M0 100h300" stroke="#003580" stroke-width="38"/>'
 ];
 function answerFlag(id){return '<svg role="img" aria-label="'+esc(quiz[id].k)+' 국기" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">'+flagArt[id-18]+'</svg>'}
+// Teacher-selected cutouts, kept locally so they appear immediately without online segmentation.
+// Photo 8 is the selected IU portrait; the excluded photo 9 is not part of this set.
+const preparedPortraits={
+ '스텔라':'assets/portraits/stella.png',
+ '신유':'assets/portraits/shinyu.png',
+ '건호':'assets/portraits/keonho.png',
+ '원이':'assets/portraits/woni.png',
+ '아이유':'assets/portraits/iu.png',
+ '안세영':'assets/portraits/an-se-young.png',
+ '음바페':'assets/portraits/mbappe.png',
+ '페이커':'assets/portraits/faker.png',
+ '구자욱':'assets/portraits/koo-ja-wook.png',
+ '오타니 쇼헤이':'assets/portraits/shohei-ohtani.png'
+};
 const answerPhotoCache=new Map(), cutoutCache=new Map();
 let segmenterPromise, segmentQueue=Promise.resolve();
 function loadAnswerImage(url,cors=false){
@@ -749,6 +763,14 @@ function requestCutout(id,url){
 function showAnswerVisual(id){
  const host=$('#answerVisual');if(!host)return;
  if(id>=18&&id<=23){host.innerHTML=answerFlag(id);return}
+ const prepared=preparedPortraits[quiz[id].k];
+ if(prepared){
+  const img=document.createElement('img');
+  img.alt=quiz[id].k;img.className='cutoutDone';img.hidden=true;img.decoding='async';
+  img.onload=()=>{img.hidden=false;host.closest('.answer')?.classList.remove('noArt')};
+  img.onerror=()=>{img.hidden=true;host.closest('.answer')?.classList.add('noArt')};
+  host.append(img);img.src=prepared;return;
+ }
  const url=answerImageUrls[id];if(!url){host.closest('.answer').classList.add('noArt');return}
  const img=document.createElement('img');img.alt=quiz[id].artist||quiz[id].k;img.className='photoOriginal';img.hidden=true;img.referrerPolicy='no-referrer';host.append(img);
  let triedProxy=false,triedFallback=false;
@@ -778,7 +800,7 @@ function showQuestion(){
 function advance(){if(page!=='q'||revealed||review||n>=4)return;stopSong();n++;state.steps[cur]=n;save();sound('hint');showQuestion()}
 function reveal(){if(revealed||page!=='q')return;stopClock();stopSong();revealed=true;showQuestion();if(quiz[cur].audio)playSong(true);else sound('reveal')}
 function wrong(){pop('오답 −10점',`<div class="penaltyList">${scores().map((v,i)=>button('penalty:'+i,esc(state.names[i])+' · '+v+'점','pill')).join('')}</div><p class="tips">틀린 모둠만 선택하세요. 모든 모둠이 계속 도전할 수 있어요.</p>`,button('close','취소'),'wrong')}
-function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.history.push({team:i,name:state.names[i],base:state.base[i]});state.base[i]-=10;save();popup.close();sound('wrong');notify(state.names[i]+' −10점');}
+function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.history.push({team:i,name:state.names[i],base:state.base[i]});state.base[i]-=10;save();popup.close();stopSong();sound('wrong');notify(state.names[i]+' −10점');}
 function awardArtwork(){
  const cloud='<path d="M12 68c-13-19 2-39 22-34 1-25 39-33 52-10 18-13 44-4 45 17 28-4 40 33 16 43H28C4 84 0 66 12 68Z" fill="#fff6d6" stroke="#30241b" stroke-width="4" stroke-linejoin="round"/><path d="M31 58c13-13 32-2 23 10m41-23c-12-12-28 0-18 9m43 13c9-11 23-4 18 4" fill="none" stroke="#bd8b39" stroke-width="4" stroke-linecap="round"/>';
  const star='<path d="m30 3 8 18 21 4-17 13 2 21-17-12-20 7 6-20L2 18l21 1Z" fill="currentColor" stroke="#30241b" stroke-width="3.5" stroke-linejoin="round"/>';
