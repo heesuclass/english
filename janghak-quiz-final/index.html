@@ -390,20 +390,57 @@ dialog .act,dialog .pill{font-size:1em}
 @media(prefers-reduced-motion:no-preference){.answerVisual img{animation:answerPhotoIn .35s ease-out both}@keyframes answerPhotoIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}}
 </style>
 <style>
-#popup.awardCelebration{width:min(76vw,1000px);max-width:92vw;overflow:hidden;border:clamp(3px,.45vw,7px) solid #2b2315;border-radius:25px 18px 23px 16px;background:#fff6e5;box-shadow:0 12px 0 #2b2315,0 22px 65px #25190e66;text-align:center}
-#popup.awardCelebration::backdrop{background:#25190eb0}
-#popup.awardCelebration .dialogInner{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,24px);padding:clamp(22px,5vh,65px) 4vw;isolation:isolate;overflow:hidden}
-#popup.awardCelebration h2{order:1;position:relative;color:#bb3121;font-size:clamp(40px,7vw,118px);margin:0;line-height:1.15;text-wrap:balance;animation:awardPop .5s cubic-bezier(.18,.8,.3,1.25) both}
-#popup.awardCelebration .awardMascot{order:0;position:relative;animation:awardPop .45s ease-out both}
-#popup.awardCelebration .awardMascot .face{display:block;width:clamp(65px,12vw,170px);height:clamp(65px,12vw,170px);margin:auto}
-#popup.awardCelebration .awardPoints{order:2;position:relative;color:#206759;font-size:clamp(44px,8vw,135px);line-height:1;animation:awardPop .52s .12s cubic-bezier(.18,.8,.3,1.25) both}
-#popup.awardCelebration .actions{order:3;position:relative;margin-top:.4em}
-#popup.awardCelebration .dialogInner>.tool{z-index:3}
-.awardConfetti{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.awardConfetti i{position:absolute;left:var(--x);top:-12%;width:clamp(6px,1vw,14px);height:clamp(10px,1.6vw,22px);border-radius:2px;background:var(--ink);animation:awardFall 2s var(--delay) ease-in both}
-@keyframes awardPop{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
-@keyframes awardFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(70vh) rotate(var(--spin));opacity:.85}}
-@media(prefers-reduced-motion:reduce){#popup.awardCelebration h2,#popup.awardCelebration .awardMascot,#popup.awardCelebration .awardPoints,.awardConfetti i{animation:none}}
+/* Bold ink lettering, lucky clouds and the game's own team mascots. */
+#popup.awardCelebration{--award-ink:#30241b;--award-team:#187b65;position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;text-align:center;color:var(--award-ink)}
+#popup.awardCelebration::backdrop{background:#261b16c2;backdrop-filter:blur(3px)}
+#popup.awardCelebration .dialogInner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.7dvh,18px);width:min(88vw,1160px);height:min(88dvh,780px);margin:6dvh auto 0;padding:clamp(16px,3dvh,32px) 3%;isolation:isolate;overflow:visible;animation:awardEntrance .36s cubic-bezier(.16,.75,.3,1.12) both}
+.awardBurst{position:absolute;inset:1% -3% 0;z-index:-3;pointer-events:none;filter:drop-shadow(7px 10px 0 #19140ec7)}
+.awardBurst svg{width:100%;height:100%;overflow:visible}
+.awardCloud{position:absolute;width:clamp(86px,17vw,245px);z-index:-1;pointer-events:none;filter:drop-shadow(3px 5px 0 #30241b);opacity:.98}
+.awardCloud.left{left:-2%;top:40%;transform:rotate(-12deg)}
+.awardCloud.right{right:-2%;top:57%;transform:scaleX(-1) rotate(-12deg)}
+.awardSpark{position:absolute;width:clamp(29px,5.2vw,72px);height:auto;z-index:1;pointer-events:none;filter:drop-shadow(2px 3px 0 #30241b)}
+.awardSpark.one{left:15%;top:19%;color:#e65435;transform:rotate(-13deg)}
+.awardSpark.two{right:13%;top:22%;width:clamp(23px,4vw,56px);color:#168977;transform:rotate(12deg)}
+.awardSpark.three{left:14%;bottom:20%;width:clamp(21px,3.6vw,50px);color:#168977;transform:rotate(8deg)}
+#popup.awardCelebration h2{order:1;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:.18em;row-gap:.16em;max-width:100%;margin:0;padding:.02em 0 .09em;line-height:1.1;font-size:clamp(36px,min(7.2vw,10.4dvh),112px);font-weight:400;animation:awardLetterPop .43s .04s cubic-bezier(.16,.8,.28,1.2) both}
+.awardTeam{display:inline-block;max-width:100%;padding:.18em .4em .11em;border:clamp(2px,.3vw,5px) solid var(--award-ink);border-radius:7% 4% 5% 3% / 14% 18% 12% 16%;background:var(--award-team);box-shadow:.065em .085em 0 var(--award-ink);color:#fff8da;font-size:.66em;white-space:nowrap;transform:rotate(-6deg)}
+.awardShout{display:inline-block;color:#e74a29;font-size:1.36em;white-space:nowrap;-webkit-text-stroke:.085em #fff9dc;paint-order:stroke fill;filter:drop-shadow(.035em .055em 0 var(--award-ink));transform:rotate(-3deg)}
+#popup.awardCelebration .awardMascot{order:0;position:relative;z-index:1;width:clamp(82px,min(15.8vw,21dvh),198px);aspect-ratio:1;margin-bottom:-.4%;animation:awardMascotPop .55s cubic-bezier(.15,.8,.3,1.2) both}
+#popup.awardCelebration .awardMascot:before{content:"";position:absolute;inset:8% 3% 2%;border:clamp(2px,.28vw,5px) solid var(--award-ink);border-radius:44% 52% 46% 49%;background:#fff5d6;box-shadow:3px 5px 0 var(--award-ink);transform:rotate(-7deg);z-index:-1}
+#popup.awardCelebration .awardMascot .face{display:block;width:100%;height:100%;max-width:none;margin:auto;transform:rotate(4deg)}
+#popup.awardCelebration .awardPoints{order:2;position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:.06em;min-width:48%;max-width:93%;padding:.015em .33em .04em;border:clamp(3px,.4vw,6px) solid var(--award-ink);border-radius:3% 2% 4% 3% / 10% 13% 8% 11%;background:#fff6d6;box-shadow:.065em .08em 0 var(--award-ink);color:#16705f;font-size:clamp(48px,min(9.4vw,13dvh),142px);line-height:1.05;transform:rotate(2deg);animation:awardScorePop .46s .12s cubic-bezier(.15,.8,.25,1.2) both}
+.awardPoints small{font-size:.52em;color:var(--award-ink)}
+#popup.awardCelebration .actions{order:3;position:relative;z-index:3;margin-top:clamp(4px,1.2dvh,14px)}
+#popup.awardCelebration .actions .act{padding:.4em .85em .34em;border:2px solid var(--award-ink);border-radius:5% 4% 8% 3%;background:#fff8df;color:var(--award-ink);box-shadow:2px 3px 0 var(--award-ink);font-size:clamp(14px,min(1.7vw,2.7dvh),26px)}
+#popup.awardCelebration .actions .act:hover{background:#ffe17d}
+#popup.awardCelebration .dialogInner>.tool{position:absolute;top:0;right:1%;z-index:5;background:#fff8df;color:var(--award-ink);font-size:clamp(16px,1.7vw,26px)}
+.awardConfetti{position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden}
+.awardConfetti i{position:absolute;left:var(--x);top:-8%;width:clamp(5px,.8vw,13px);height:clamp(9px,1.4vw,21px);border:1px solid #30241b5c;border-radius:2px;background:var(--ink);animation:awardFall 2.35s var(--delay) ease-in both}
+.awardConfetti i:nth-child(3n){border-radius:50%;width:clamp(7px,.9vw,15px);height:clamp(7px,.9vw,15px)}
+@keyframes awardEntrance{0%{opacity:0;transform:scale(.82) rotate(-3deg)}72%{opacity:1;transform:scale(1.025) rotate(.7deg)}100%{opacity:1;transform:none}}
+@keyframes awardLetterPop{0%{opacity:0;transform:scale(.66)}75%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:none}}
+@keyframes awardMascotPop{0%{opacity:0;transform:translateY(12px) scale(.7) rotate(-8deg)}62%{opacity:1;transform:translateY(-6px) scale(1.07) rotate(5deg)}100%{opacity:1;transform:none}}
+@keyframes awardScorePop{0%{opacity:0;transform:scale(.7) rotate(-5deg)}72%{opacity:1;transform:scale(1.05) rotate(3deg)}100%{opacity:1;transform:rotate(2deg)}}
+@keyframes awardFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(115dvh) rotate(var(--spin));opacity:.85}}
+@media(max-aspect-ratio:1/1){
+ #popup.awardCelebration .dialogInner{width:92vw;height:min(76dvh,750px);margin:12dvh auto 0;padding:5% 3%;gap:clamp(12px,2.3dvh,25px)}
+ .awardBurst{inset:0 -1%}.awardCloud.left{left:-3%;top:45%}.awardCloud.right{right:-3%;top:67%}
+ #popup.awardCelebration h2{font-size:clamp(29px,7.9vw,80px);column-gap:.16em}
+ .awardTeam{font-size:.64em}
+ #popup.awardCelebration .awardMascot{width:clamp(100px,25vw,190px)}
+ #popup.awardCelebration .awardPoints{font-size:clamp(58px,13vw,125px);min-width:66%}
+ #popup.awardCelebration .actions .act{font-size:clamp(15px,2.7vw,24px)}
+ .awardSpark.one{left:8%;top:23%}.awardSpark.two{right:8%;top:26%}.awardSpark.three{left:9%;bottom:21%}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #popup.awardCelebration .dialogInner{height:94dvh;margin:3dvh auto 0;gap:1.5dvh;padding:2dvh 3%}
+ #popup.awardCelebration h2{font-size:10dvh}
+ #popup.awardCelebration .awardMascot{width:21dvh;min-width:0}
+ #popup.awardCelebration .awardPoints{font-size:13dvh}
+ #popup.awardCelebration .actions{margin-top:1dvh}
+}
+@media(prefers-reduced-motion:reduce){#popup.awardCelebration .dialogInner,#popup.awardCelebration h2,#popup.awardCelebration .awardMascot,#popup.awardCelebration .awardPoints{animation:none}.awardConfetti{display:none}}
 </style>
 </head>
 <body>
@@ -742,19 +779,29 @@ function advance(){if(page!=='q'||revealed||review||n>=4)return;stopSong();n++;s
 function reveal(){if(revealed||page!=='q')return;stopClock();stopSong();revealed=true;showQuestion();if(quiz[cur].audio)playSong(true);else sound('reveal')}
 function wrong(){pop('오답 −10점',`<div class="penaltyList">${scores().map((v,i)=>button('penalty:'+i,esc(state.names[i])+' · '+v+'점','pill')).join('')}</div><p class="tips">틀린 모둠만 선택하세요. 모든 모둠이 계속 도전할 수 있어요.</p>`,button('close','취소'),'wrong')}
 function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.history.push({team:i,name:state.names[i],base:state.base[i]});state.base[i]-=10;save();popup.close();sound('wrong');notify(state.names[i]+' −10점');}
+function awardArtwork(){
+ const cloud='<path d="M12 68c-13-19 2-39 22-34 1-25 39-33 52-10 18-13 44-4 45 17 28-4 40 33 16 43H28C4 84 0 66 12 68Z" fill="#fff6d6" stroke="#30241b" stroke-width="4" stroke-linejoin="round"/><path d="M31 58c13-13 32-2 23 10m41-23c-12-12-28 0-18 9m43 13c9-11 23-4 18 4" fill="none" stroke="#bd8b39" stroke-width="4" stroke-linecap="round"/>';
+ const star='<path d="m30 3 8 18 21 4-17 13 2 21-17-12-20 7 6-20L2 18l21 1Z" fill="currentColor" stroke="#30241b" stroke-width="3.5" stroke-linejoin="round"/>';
+ return '<div class="awardBurst" aria-hidden="true"><svg viewBox="0 0 1000 720" preserveAspectRatio="none"><path d="m498 13 76 69 107-49 36 88 115-9 1 100 109 40-53 90 102 72-99 61 32 100-116 4-11 101-113-39-54 80-86-67-93 50-39-88-113 23-2-99-117-17 31-99-94-54 85-71-51-92 113-25-7-100 116 5 31-98 102 51Z" fill="#ffce52" stroke="#30241b" stroke-width="5" stroke-linejoin="round"/><path d="m142 279 68 24m595-117-44 44M817 512l-63-15M286 581l40-47" fill="none" stroke="#e49527" stroke-width="14" stroke-linecap="round"/></svg></div><svg class="awardCloud left" viewBox="0 0 168 95" aria-hidden="true">'+cloud+'</svg><svg class="awardCloud right" viewBox="0 0 168 95" aria-hidden="true">'+cloud+'</svg>'+['one','two','three'].map(c=>'<svg class="awardSpark '+c+'" viewBox="0 0 64 64" aria-hidden="true">'+star+'</svg>').join('');
+}
 function award(i){
- if(page!=='q'||!revealed||review||state.used[cur]||i>=state.teams||i< -1)return;
+ if(!Number.isInteger(i)||page!=='q'||!revealed||review||state.used[cur]||popup.open||i>=state.teams||i< -1)return;
  const s=points(cur,n);
  state.used[cur]={team:i,score:i<0?0:s,level:n};
  state.history.push({id:cur});delete state.steps[cur];save();
  const last=cur;
  if(i<0){if(done()===total()){rank(true);return}sound('pass');board(last);return}
  stopAll();
- const confetti=Array.from({length:30},(_,j)=>`<i style="--x:${(j*37)%100}%;--delay:${(j%8)*.07}s;--spin:${j%2?280:-280}deg;--ink:${['#e84e38','#f1bb36','#218d75','#4983bd','#e67b9e'][j%5]}"></i>`).join('');
+ const confetti=Array.from({length:34},(_,j)=>`<i style="--x:${(j*37)%100}%;--delay:${(j%8)*.055}s;--spin:${j%2?280:-280}deg;--ink:${['#ef5b3e','#ffe26c','#238977','#448ab0','#f190a7'][j%5]}"></i>`).join('');
  popup.classList.add('awardCelebration');
- pop(esc(state.names[i])+' 정답!',`<div class="awardConfetti" aria-hidden="true">${confetti}</div><div class="awardMascot">${face(i)}</div><div class="awardPoints">+ ${s}점</div>`,button('close','계속하기','act green'),'celebration');
- let awardTimer=setTimeout(()=>{if(popup.open)popup.close()},2600);
- popup.addEventListener('close',()=>{clearTimeout(awardTimer);popup.classList.remove('awardCelebration');if(done()===total())rank(true);else board(last)},{once:true});
+ popup.style.setProperty('--award-team',['#187b65','#b54430','#246d97','#77518c','#a14d24','#627530'][i]);
+ popup.setAttribute('aria-describedby','awardScore');
+ pop(`<span class="awardTeam">${esc(state.names[i])}</span> <span class="awardShout">정답!</span>`,`${awardArtwork()}<div class="awardConfetti" aria-hidden="true">${confetti}</div><div class="awardMascot">${face(i)}</div><div class="awardPoints" id="awardScore"><span>+${s}</span><small>점</small></div>`,button('close',done()===total()?'최종 순위 보기':'계속하기','act'),'celebration');
+ const awardTimer=setTimeout(()=>{if(popup.open&&mode==='celebration')popup.close()},2600);
+ popup.addEventListener('close',()=>{
+  clearTimeout(awardTimer);popup.classList.remove('awardCelebration');popup.style.removeProperty('--award-team');popup.removeAttribute('aria-describedby');mode='';
+  if(done()===total())rank(true);else board(last);
+ },{once:true});
  sound('win');
 }
 function undo(){
@@ -849,10 +896,14 @@ document.addEventListener('click',e=>{
  if(e.detail)b.blur();
  dispatch(...b.dataset.act.split(':'))
 });
-popup.addEventListener('click',e=>{if(e.target===popup)popup.close()});
+popup.addEventListener('click',e=>{if(e.target===popup||(mode==='celebration'&&!e.target.closest('button')))popup.close()});
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
- if(popup.open){if(mode==='edit'&&e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();saveEdit()}return}
+ if(popup.open){
+  if(mode==='celebration'&&[' ','Enter','Escape'].includes(e.key)){e.preventDefault();popup.close();return}
+  if(mode==='edit'&&e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();saveEdit()}
+  return
+ }
  if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
  let k=e.key;
  if(k==='Escape'||k==='Home'||k==='PageUp'){if(page!=='board'){e.preventDefault();board()}return}
