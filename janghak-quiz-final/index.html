@@ -549,13 +549,96 @@ dialog .act,dialog .pill{font-size:1em}
 }
 @media(prefers-reduced-motion:reduce){#popup.awardCelebration .dialogInner,#popup.awardCelebration h2,#popup.awardCelebration .awardMascot,#popup.awardCelebration .awardPoints{animation:none}.awardConfetti{display:none}}
 </style>
-</head>
+<style>#popup:has(.quizSetup){
+ width:34em;max-width:94vw;font-size:clamp(17px,min(1.85vw,3dvh),32px);
+}
+#popup:has(.quizSetup) .dialogInner{padding:1em 1.25em 0}
+#popup:has(.quizSetup) h2{font-size:1.45em;margin:0 0 .55em}
+#popup:has(.quizSetup) .actions{
+ position:sticky;bottom:0;background:#fff6e5;padding:.75em 0;margin:0;z-index:2;
+}
+#popup:has(.quizSetup) .actions button{min-width:6em}
+.setupOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25em}
+.setupOptions .opt{gap:.5em;margin:0}
+.setupOptions .opt select{flex:1;width:auto}
+.teamLegend{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-top:.9em;padding-top:.7em;border-top:1.5px dashed #9d7e5b9c;
+}
+.teamLegend h3{margin:0;font-size:1.15em;font-weight:400;color:var(--teal)}
+#popup .teamLegend .pill{font-size:.77em;color:#765238;padding:.26em .55em;border-width:1.5px}
+.nameHelp{font-size:.85em;color:#6b4d33;margin:.2em 0 .75em;line-height:1.35;word-break:keep-all}
+.teamFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.72em .65em}
+.teamEntry{display:flex;align-items:center;gap:.35em;min-width:0}
+.teamPortrait{display:block;position:relative;flex:none;width:2.2em;height:2.2em}
+.teamPortrait .face{width:100%;max-width:none;height:100%}
+.teamPortrait>span:last-child{
+ position:absolute;left:-.08em;bottom:-.08em;display:grid;place-items:center;
+ width:1.4em;aspect-ratio:1;border-radius:50%;color:var(--paper);background:var(--black);
+ font:700 .63em/1 var(--latin);border:1px solid var(--paper);
+}
+.teamEntry input{
+ min-width:0;width:100%;background:#fffdf7;border:1.5px solid #835f42;
+ padding:.45em .4em;border-radius:.25em;text-align:center;user-select:text;
+}
+.teamEntry input::placeholder{color:#876e55;opacity:1}
+.teamEntry input:focus{border-color:var(--teal);outline:2px solid var(--teal);outline-offset:1px}
+.songSettings{margin-top:1em;border-block:1.5px dashed #9d7e5b9c}
+.songSettings summary{font-size:.88em;color:#60452d;cursor:pointer;padding:.64em 0}
+.songSettings .tips{margin:0 0 .7em}
+.songSettings .audioSetup{margin-bottom:.7em}
+.songSettings .audioFile{min-width:0;line-height:1.28}
+.songSettings .audioFile input{min-width:0}
+@media(max-width:610px){
+ #popup:has(.quizSetup) .dialogInner{padding-inline:.8em}
+ .teamFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.56em}
+ .teamEntry{gap:.26em}
+ .teamPortrait{width:1.8em;height:1.8em}
+ .teamEntry input{padding-inline:.2em}
+ .setupOptions{gap:.65em}
+ .setupOptions .opt{display:grid;gap:.3em;grid-template-columns:1fr}
+ .setupOptions .opt select{width:100%;font-size:1em}
+ .nameHelp{font-size:.87em;max-width:24em}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #popup:has(.quizSetup) .dialogInner{padding-block-start:.62em}
+ #popup:has(.quizSetup) h2{font-size:1.2em;margin-bottom:.4em}
+ #popup:has(.quizSetup) .actions{padding:.45em 0}
+ .teamLegend,.songSettings{margin-top:.5em}
+ .teamLegend{padding-top:.38em}
+ .teamFields{row-gap:.4em}
+ .nameHelp{margin-bottom:.4em}
+}
+
+:root{--back-size:clamp(34px,min(3.55vw,6.6dvh),68px);--back-x:clamp(8px,1.45vw,30px);--back-y:clamp(7px,2.25dvh,28px)}
+.stepBack{position:fixed;left:var(--back-x);top:var(--back-y);z-index:24;width:var(--back-size);height:var(--back-size);border-radius:50%;background:#fff9edcc;border:1.7px solid #5e472ec9;color:#49351e;opacity:.64;transition:background-color .16s,opacity .16s}
+.stepBack svg{width:57%;height:57%}
+.stepBack:disabled{opacity:.3}
+#stage:not(:has(.boardview)) .bar{left:calc(var(--back-x) + var(--back-size) + 1vw);top:var(--back-y)}
+body:has(#popup[open]) #stage .stepBack{visibility:hidden}
+#popup .stepBack{background:#fff6e6;opacity:.81}
+.stepBack:is(:hover,:focus-visible):enabled,#popup .stepBack:is(:hover,:focus-visible):enabled{opacity:1;background:#fff8e8;z-index:30}
+@media(max-aspect-ratio:1/1){
+ #stage:has(.boardview) .bar{left:calc(var(--back-x) + var(--back-size) + 2vw);top:var(--back-y)}
+ :root{--back-y:1.4dvh}
+}
+@media(min-aspect-ratio:1001/1000){
+ .team .info{max-width:58%}
+ .team{gap:calc(.45 * var(--u))}
+ .team .face{width:min(38%,9.55dvh);max-width:39%;height:auto;max-height:87%}
+ .pick .face{width:min(35%,7.35dvh);height:auto;max-height:83%}
+ .pick>span:last-child{max-width:62%}
+}
+#popup .opt input{max-width:14em}
+#popup .teamEntry input{font-size:1em}
+</style></head>
 <body>
 <svg width="0" height="0" class="filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <filter id="fiber" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".17 .28" numOctaves="3" seed="42" result="soft"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="2.25" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="2" seed="10" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.45" xChannelSelector="R" yChannelSelector="B"/></filter>
 </defs></svg>
 <div id="stage">
+<button class="stepBack" data-act="undo" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4-5 5 5 5M4 9h9c9 0 10 11 0 11h-3"/></svg></button>
 <header class="bar">
 <div id="leftNav" class="cluster"></div>
 <div id="rightNav" class="cluster"></div>
@@ -657,11 +740,18 @@ const idKey='heesu.english12.finalquiz.20261220';
 const defaults=()=>({teams:5,names:Array.from({length:6},(_,i)=>i+1+'모둠'),base:[0,0,0,0,0,0],sound:true,used:{},steps:{},history:[],seconds:15});
 let state=defaults(),page='board',cur=0,n=1,revealed=false,toastID,remaining,deadline,timer,adjustID=0,draft,mode='',review=false;
 try{const old=JSON.parse(localStorage.getItem(idKey));if(old?.base?.length===6&&old.names?.length===6&&old.used&&old.history)state=Object.assign(defaults(),old)}catch{}
-function save(){try{localStorage.setItem(idKey,JSON.stringify(state))}catch{}}
+state.names=state.names.map(teamName);
+if(!Array.isArray(state.history))state.history=[];
+function save(){
+ // File handles and fullscreen are limited to this tab. Keep them out of local storage.
+ const history=state.history.filter(h=>!h.type);
+ try{localStorage.setItem(idKey,JSON.stringify({...state,history}))}
+ catch{try{localStorage.setItem(idKey,JSON.stringify({...state,history:history.slice(-40)}))}catch{}}
+}
 function notify(msg){let b=$('#toast');b.textContent=msg;b.hidden=false;clearTimeout(toastID);toastID=setTimeout(()=>b.hidden=true,2600)}
 // Board rows determine points. Keep each question's original key for its media and saved data.
 const groups=[
- [0,1,2,3,4,5],
+ [4,5,3,0,2,1], // 원이, 아이유, 명재현, 스텔라, 건호, 신유
  [6,7,8,9,10,11],
  [15,16,13,12,14,17], // 오늘만 I LOVE YOU, LOVE ATTACK, 첫 만남, Lemon Tang, GO!, 첫 눈
  [18,19,20,21,22,23],
@@ -716,7 +806,8 @@ function board(last=-1){
  let lastTeam=state.used[last]?.team;
  main.innerHTML=`<section class="view boardview">${banner()}${boardPrompt()}<div class="board finalBoard" style="--columns:6;--category-row:${categoryRowPercent}%">${grid}${frame('grid')}</div>
  <div class="scores">${scores().map((s,i)=>button('edit:'+i,face(i)+`<span class="info"><span class="name">${esc(state.names[i])}</span><span class="total">${s}<small>점</small></span></span>`,'team'+(lastTeam===i?' cheer':''),`title="모둠 이름과 점수 수정"`)).join('')}</div>
- <div class="foot"><span class="progress">푼 문제 <b>${done()}</b> / ${total()}</span>${state.history.length?'<span class="divider"></span>'+button('undo',ic('undo')+'되돌리기','minor'):''}<span class="divider"></span>${button('rank',ic('trophy')+'순위 보기','minor')}</div></section>`;
+ <div class="foot"><span class="progress">푼 문제 <b>${done()}</b> / ${total()}</span><span class="divider"></span>${button('rank',ic('trophy')+'순위 보기','minor')}</div></section>`;
+ fitTeamNames();
 }
 function stopClock(){
  clearInterval(timer);timer=null
@@ -772,10 +863,14 @@ const sourceFiles=new Map(), decoded=new Map();
 let database=null;
 function openDB(){return new Promise(resolve=>{try{let r=indexedDB.open('heesu-janghak-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs');r.onsuccess=()=>{database=r.result;resolve(database)};r.onerror=()=>resolve(null)}catch{resolve(null)}})}
 const dbReady=openDB().then(db=>{if(!db)return;return new Promise(resolve=>{let t=db.transaction('songs','readonly'),r=t.objectStore('songs').getAllKeys();r.onsuccess=()=>{for(const key of r.result){let g=t.objectStore('songs').get(key);g.onsuccess=()=>{if(!sourceFiles.has(+key))sourceFiles.set(+key,g.result)}}};t.oncomplete=resolve;t.onerror=resolve})});
-async function storeSong(id,file){sourceFiles.set(id,file);decoded.delete('intro'+id);await dbReady;if(database)try{database.transaction('songs','readwrite').objectStore('songs').put(file,id)}catch{}}
+async function storeSong(id,file){
+ if(file)sourceFiles.set(id,file);else sourceFiles.delete(id);
+ decoded.delete('intro'+id);await dbReady;
+ if(database)try{const songs=database.transaction('songs','readwrite').objectStore('songs');if(file)songs.put(file,id);else songs.delete(id)}catch{}
+}
 function songStatus(id){return sourceFiles.has(id)?'교체 음원 등록됨':builtInIntros[id]?'기본 음원 준비됨':'음원 미등록'}
 function stopSong(){
- playToken++;
+ manualAudio=false;playToken++;
  if(playing)try{
   const t=ac.currentTime;
   if(playingGain){const g=playingGain.gain;if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t)}g.linearRampToValueAtTime(0,t+.012);playing.stop(t+.015)}
@@ -786,7 +881,7 @@ function stopSong(){
 async function playSong(answer=false,cue=''){
  const id=cur,q=quiz[id],step=n-1;if(!q.audio||page!=='q')return;
  const {highlight,seconds:duration}=answer?{highlight:true,seconds:10}:musicHints[id][step];
- stopSong();stopEffects();const token=playToken;
+ stopSong();stopEffects();const token=playToken;manualAudio=!cue;arrows();
  const leadIn=cue?sound(cue):0;
  const status=$('#playstatus');if(status)status.textContent='';
  try{await audioContext().resume();await dbReady;
@@ -803,10 +898,11 @@ async function playSong(answer=false,cue=''){
   gain.gain.linearRampToValueAtTime(level,start+Math.min(.012,length*.02));
   gain.gain.setValueAtTime(level,start+length-Math.min(.018,length*.03));
   gain.gain.linearRampToValueAtTime(0,start+length);
-  const text=$('#playstatus');if(text)text.textContent='♪ 재생 중';node.onended=()=>{if(playing===node){playing=null;playingGain=null;const t=$('#playstatus');if(t)t.textContent=''}try{node.disconnect();gain.disconnect()}catch{}};node.start(start,0,length);
- }catch(e){notify('음원을 재생할 수 없어요. 파일 형식을 확인해 주세요.');}
+  const text=$('#playstatus');if(text)text.textContent='♪ 재생 중';node.onended=()=>{if(playing===node){manualAudio=false;arrows();playing=null;playingGain=null;const t=$('#playstatus');if(t)t.textContent=''}try{node.disconnect();gain.disconnect()}catch{}};node.start(start,0,length);
+ }catch(e){if(token===playToken)notify('음원을 재생할 수 없어요. 파일 형식을 확인해 주세요.');}
+ finally{if(token===playToken&&!playing){manualAudio=false;arrows()}}
 }
-function question(id){
+function question(id,restore){
  if(!Number.isInteger(id)||id<0||id>=total())return;
  stopAll();cur=id;page='q';review=!!state.used[id];revealed=review;
  n=Math.min(hintCount(id),Math.max(1,state.used[id]?.level||state.steps[id]||1));remaining=state.seconds;topMenu();
@@ -816,7 +912,9 @@ function question(id){
  <article class="surface qpaper">${frame()}
  <div class="qtop"><strong id="counter"></strong><span id="resultNote" class="winline" hidden></span><div class="smallGroup" id="qtools">${button('clock','','pill','id="clock"')}${tool('clockreset','again','시간 초기화')}</div></div>
  <div id="content" aria-live="polite"></div></article><div class="qfoot" id="foot"></div></section>`;
+ if(restore){n=restore.n;remaining=restore.remaining;revealed=restore.revealed}
  clockPaint();showQuestion();
+ if(restore?.running&&!revealed)clockRun();
 }
 // Keep the same type size for every visible clue. Only shrink when wrapped
 // lines would cross into the speaking prompt, including after a resize.
@@ -981,11 +1079,12 @@ function showQuestion(){
   if(!q.audio)fitClues();
   $('#foot').innerHTML=review?button('reveal','정답 보기','act red'):button('wrong','오답 −10점','act dark')+button('next',n>=limit?'힌트 끝':'다음 힌트','act green',n>=limit?'disabled':'')+button('reveal','정답 공개','act red');
  }
+ if(revealed)fitTeamNames();
 }
 function advance(){if(page!=='q'||revealed||review||n>=hintCount(cur))return;stopSong();n++;state.steps[cur]=n;save();sound('hint');showQuestion()}
 function reveal(){if(revealed||page!=='q')return;stopClock();stopSong();revealed=true;showQuestion();if(quiz[cur].audio)playSong(true,'reveal');else sound('reveal')}
 function wrong(){pop('오답 −10점',`<div class="penaltyList">${scores().map((v,i)=>button('penalty:'+i,esc(state.names[i])+' · '+v+'점','pill')).join('')}</div><p class="tips">틀린 모둠만 선택하세요. 모든 모둠이 계속 도전할 수 있어요.</p>`,button('close','취소'),'wrong')}
-function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.history.push({kind:'penalty',team:i,name:state.names[i],base:state.base[i]});state.base[i]-=10;save();popup.close();stopSong();sound('wrong');notify(state.names[i]+' −10점');}
+function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.base[i]-=10;save();popup.close();stopSong();sound('wrong');notify(state.names[i]+' −10점');}
 function awardArtwork(){
  const cloud='<path d="M12 68c-13-19 2-39 22-34 1-25 39-33 52-10 18-13 44-4 45 17 28-4 40 33 16 43H28C4 84 0 66 12 68Z" fill="#fff6d6" stroke="#30241b" stroke-width="4" stroke-linejoin="round"/><path d="M31 58c13-13 32-2 23 10m41-23c-12-12-28 0-18 9m43 13c9-11 23-4 18 4" fill="none" stroke="#bd8b39" stroke-width="4" stroke-linecap="round"/>';
  const star='<path d="m30 3 8 18 21 4-17 13 2 21-17-12-20 7 6-20L2 18l21 1Z" fill="currentColor" stroke="#30241b" stroke-width="3.5" stroke-linejoin="round"/>';
@@ -995,7 +1094,7 @@ function award(i){
  if(!Number.isInteger(i)||page!=='q'||!revealed||review||state.used[cur]||popup.open||i>=state.teams||i< -1)return;
  const s=points(cur);
  state.used[cur]={team:i,score:i<0?0:s,level:n};
- state.history.push({id:cur});delete state.steps[cur];save();
+ delete state.steps[cur];save();
  const last=cur;
  if(i<0){if(done()===total()){rank(true);return}board(last);return}
  stopAll();
@@ -1004,20 +1103,17 @@ function award(i){
  popup.style.setProperty('--award-team',['#187b65','#b54430','#246d97','#77518c','#a14d24','#627530'][i]);
  popup.setAttribute('aria-describedby','awardScore');
  pop(`<span class="awardTeam">${esc(state.names[i])}</span> <span class="awardShout">정답!</span>`,`${awardArtwork()}<div class="awardConfetti" aria-hidden="true">${confetti}</div><div class="awardMascot">${face(i)}</div><div class="awardPoints" id="awardScore"><span>+${s}</span><small>점</small></div>`,button('close',done()===total()?'최종 순위 보기':'계속하기','act'),'celebration');
- const awardTimer=setTimeout(()=>{if(popup.open&&mode==='celebration')popup.close()},2600);
- popup.addEventListener('close',()=>{
-  clearTimeout(awardTimer);popup.classList.remove('awardCelebration');popup.style.removeProperty('--award-team');popup.removeAttribute('aria-describedby');mode='';
-  if(done()===total())rank(true);else board(last);
- },{once:true});
+ awardLast=last;
+ awardTimer=setTimeout(()=>{if(popup.open&&mode==='celebration')dismissAward(true)},2600);
  sound('win');
 }
-function undo(){
- let event=state.history.pop();if(!event)return;
+function restoreOldScore(event){
  if(event.id!=null){
  let d=state.used[event.id];delete state.used[event.id];state.steps[event.id]=d.level;save();question(event.id);revealed=true;showQuestion();
- }else{state.names[event.team]=event.name;state.base[event.team]=event.base;save();board();notify(event.kind==='penalty'?'오답 감점을 되돌렸어요.':'모둠 수정을 되돌렸어요.')}
+ }else{state.names[event.team]=teamName(event.name,event.team);state.base[event.team]=event.base;save();board();notify(event.kind==='penalty'?'오답 감점을 되돌렸어요.':'모둠 수정을 되돌렸어요.')}
 }
-function rank(finish=false){
+function rank(finish=false,quiet=false){
+ rankFinished=finish;
  stopAll();page='rank';topMenu();
  const sorted=scores().map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s),leaders=sorted.filter(x=>x.s===sorted[0].s);
  let hasWinner=sorted[0].s!==sorted[sorted.length-1].s||Object.values(state.used).some(x=>x.team>=0);
@@ -1026,34 +1122,78 @@ function rank(finish=false){
  <div class="winner ${hasWinner?'cheer':''}">${hasWinner?ic('trophy'):''}${label}</div>
  <div class="rankrows">${sorted.map(({i,s})=>`<div class="rankline ${s===sorted[0].s&&hasWinner?'winning':''}"><span>${sorted.findIndex(t=>t.s===s)+1}위</span>${face(i)}<span>${esc(state.names[i])}</span><span>${s}점</span></div>`).join('')}</div></article>
  <div class="qfoot">${button('board',ic('grid')+'문제판','act green')}${done()===total()?button('reset','새 게임','act red'):button('finish','여기서 끝내기','act red')}</div></section>`;
- if(finish){sound('finish');$('#foot')?.remove();if(done()<total())$('.ranks .qfoot').innerHTML=button('board','계속하기','act green')+button('reset','새 게임','act red')}
+ if(finish){if(!quiet)sound('finish');$('#foot')?.remove();if(done()<total())$('.ranks .qfoot').innerHTML=button('board','계속하기','act green')+button('reset','새 게임','act red')}
 }
 function pop(heading,body,actions,kind){
- mode=kind;popup.innerHTML=`<div class="dialogInner">${tool('close','close','닫기')}<h2 id="popTitle">${heading}</h2>${body}<div class="actions">${actions}</div></div>`;
- if(!popup.open)popup.showModal()
+ mode=kind;popup.innerHTML=`<div class="dialogInner">${tool('close','close','닫기')}<h2 id="popTitle">${heading}</h2>${body}<div class="actions">${actions}</div></div>`+arrowMarkup();
+ if(!popup.open)popup.showModal();
+ previousFields=fields();editingField='';arrows();
 }
 function help(){pop('게임 방법',`<ol class="rules"><li>6개 주제에서 문제를 골라요.</li><li>영어 힌트를 한 문장씩 공개해요. 힌트가 늘어나도 배점은 그대로예요.</li><li>모든 모둠이 언제든 도전! 오답은 해당 모둠만 −10점.</li><li>정답은 영어로 말해요.<p lang="en">Do you know anything about <b>Canada</b>?</p></li><li>Music Quiz는 전주를 듣고 제목을 맞혀요. 곡에 따라 하이라이트 힌트도 있어요. 힌트는 총 4~5단계예요.</li><li>정답을 맞힌 모둠이 다음 문제를 골라요. 정답 우선권은 없어요.</li></ol><p class="tips">Space 또는 오른쪽 화살표: 다음 힌트 · Enter: 정답 공개 · M: 음악 재생</p>`,button('close','확인','act green'),'help')}
 function selectRow(id,name,items,val){return `<label class="opt"><span>${name}</span><select id="${id}">${items.map(([v,label])=>`<option value="${v}" ${v==val?'selected':''}>${label}</option>`).join('')}</select></label>`}
-function settings(){
- pop('게임 설정',selectRow('teams','모둠 수',[2,3,4,5,6].map(x=>[x,x+'모둠']),state.teams)+selectRow('sec','타이머',[5,10,15,20,30,60].map(x=>[x,x+'초']),state.seconds)+`<p class="tips">6곡의 전주와 정답 하이라이트가 모두 준비되어 있어요. 전주를 다른 음원으로 바꾸려면 아래에서 파일을 골라 주세요.</p><div class="audioSetup">${groups[2].map(i=>`<label class="audioFile"><span>${points(i)}점 · ${esc(quiz[i].artist)} · ${esc(quiz[i].k)}<br>${musicPlan(i)} · <b id="status${i}">${songStatus(i)}</b></span><input type="file" accept="audio/*,.mp3,.m4a,.wav" data-song="${i}"></label>`).join('')}</div><p class="tips">교체한 음원은 현재 브라우저에 저장해요. 저장이 제한된 환경에서는 다시 등록해 주세요.</p>`,button('reset','새 게임','act')+button('apply','적용하기','act green'),'settings')
- dbReady.then(()=>{for(const i of groups[2]){let x=$('#status'+i);if(x)x.textContent=songStatus(i)}});
+function teamName(value,i){
+ const text=String(value??'').trim().normalize('NFC');
+ return Array.from(text).slice(0,5).join('').trim() || (i+1)+'모둠';
 }
-function getSettings(){return {teams:+$('#teams').value,seconds:+$('#sec').value}}
-document.addEventListener('change',async e=>{const f=e.target;if(!f.matches('input[data-song]')||!f.files?.[0])return;const id=+f.dataset.song;await storeSong(id,f.files[0]);const s=$('#status'+id);if(s)s.textContent=songStatus(id);});
+function teamField(name,i){
+ const value=teamName(name,i);
+ return value===(i+1)+'모둠'?'':value;
+}
+function syncTeamFields(){
+ const count=+$('#teams').value;
+ for(let i=0;i<6;i++)$('#teamName'+i).closest('label').hidden=i>=count;
+}
+function settings(){
+ const options=selectRow('teams','모둠 수',[2,3,4,5,6].map(x=>[x,x+'모둠']),state.teams)
+  +selectRow('sec','타이머',[5,10,15,20,30,60].map(x=>[x,x+'초']),state.seconds);
+ const fields=state.names.map((name,i)=>`
+  <label class="teamEntry"${i>=state.teams?' hidden':''}>
+   <span class="teamPortrait">${face(i)}<span aria-hidden="true">${i+1}</span></span>
+   <input id="teamName${i}" type="text" maxlength="5" aria-label="${i+1}모둠 이름" placeholder="${i+1}모둠"
+    autocomplete="off" spellcheck="false" value="${esc(teamField(name,i))}">
+  </label>`).join('');
+ const songs=groups[2].map(i=>`
+  <label class="audioFile"><span>${points(i)}점 · ${esc(quiz[i].artist)} · ${esc(quiz[i].k)}<br>${musicPlan(i)} · <b id="status${i}">${songStatus(i)}</b></span>
+   <input type="file" accept="audio/*,.mp3,.m4a,.wav" data-song="${i}">
+  </label>`).join('');
+ pop('게임 설정',`<div class="quizSetup">
+   <div class="setupOptions">${options}</div>
+   <div class="teamLegend"><h3 id="nameLegend">모둠 이름</h3>${button('defaultnames','기본 이름으로','pill')}</div>
+   <p class="nameHelp">5글자까지 쓸 수 있어요. 비워 두면 1모둠, 2모둠으로 표시돼요.</p>
+   <div class="teamFields" role="group" aria-labelledby="nameLegend">${fields}</div>
+   <details class="songSettings"><summary>음악 퀴즈 음원 설정</summary>
+    <p class="tips">6곡의 전주와 하이라이트가 준비되어 있어요. 전주를 바꾸려면 파일을 골라 주세요.</p>
+    <div class="audioSetup">${songs}</div>
+    <p class="tips">교체한 음원은 현재 브라우저에 저장해요. 저장이 제한된 환경에서는 다시 등록해 주세요.</p>
+   </details>
+  </div>`,button('reset','새 게임','act')+button('apply','적용하기','act green'),'settings');
+ dbReady.then(()=>{for(const i of groups[2]){const el=$('#status'+i);if(el)el.textContent=songStatus(i)}});
+}
+function getSettings(){
+ return {teams:+$('#teams').value,seconds:+$('#sec').value,
+  names:state.names.map((_,i)=>teamName($('#teamName'+i).value,i))};
+}
+
+document.addEventListener('change',async e=>{
+ const f=e.target;if(!f.matches('input[data-song]')||!f.files?.[0])return;
+ const id=+f.dataset.song,file=f.files[0];await dbReady;
+ record({type:'audioFile',id,file:sourceFiles.get(id)});
+ await storeSong(id,file);const s=$('#status'+id);if(s)s.textContent=songStatus(id);
+});
 function resetAsk(opts){
  draft=opts;
  pop('새 게임을 시작할까요?',`<p class="notice">현재 점수와 푼 문제 기록이 지워져요.<br>${draft.teams||state.teams}모둠으로 새로 시작해요.</p>`,button('close','취소')+button('newgame','새 게임 시작','act red'),'confirm')
 }
 function edit(i){
  adjustID=i;
- pop('모둠 수정',`<label class="opt"><span>모둠 이름</span><input id="tname" maxlength="6" autocomplete="off" value="${esc(state.names[i])}"></label><label class="opt"><span>점수</span><input id="tvalue" type="number" min="-9999" max="99999" step="1" value="${scores()[i]}" required></label><div class="actions">${[-100,-10,10,100].map(v=>button('delta:'+v,(v>0?'+':'')+v,'pill')).join('')}</div>`,button('close','취소')+button('update','저장','act green'),'edit')
+ pop('모둠 수정',`<label class="opt"><span>모둠 이름</span><input id="tname" maxlength="5" placeholder="${i+1}모둠" autocomplete="off" value="${esc(teamField(state.names[i],i))}"></label><label class="opt"><span>점수</span><input id="tvalue" type="number" min="-9999" max="99999" step="1" value="${scores()[i]}" required></label><div class="actions">${[-100,-10,10,100].map(v=>button('delta:'+v,(v>0?'+':'')+v,'pill')).join('')}</div>`,button('close','취소')+button('update','저장','act green'),'edit')
 }
 function saveEdit(){
  let i=adjustID,ts=$('#tvalue');
  if(!ts.reportValidity())return;
- let name=$('#tname').value.trim()||i+1+'모둠',change=+ts.value-scores()[i];
+ let name=teamName($('#tname').value,i),change=+ts.value-scores()[i];
  if(name!==state.names[i]||change){
- state.history.push({team:i,name:state.names[i],base:state.base[i]});state.base[i]+=change;state.names[i]=name;save()
+ state.base[i]+=change;state.names[i]=name;save()
  }
  popup.close();board()
 }
@@ -1064,7 +1204,157 @@ async function full(){
  }catch{notify('브라우저 메뉴에서 전체 화면을 선택해 주세요.')}
 }
 document.addEventListener('fullscreenchange',topMenu);document.addEventListener('webkitfullscreenchange',topMenu);
+// Save only quiz data and the view, never audio, markup or a second copy of the undo stack.
+let rankFinished=false,awardTimer=0,awardLast=-1,manualAudio=false;
+let previousFields=null,editingField='';
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const arrowMarkup=()=>button('undo',ic('undo'),'stepBack','title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"');
+function arrows(){
+ const disabled=!state.history.length&&!manualAudio&&!popup.open;
+ for(const el of document.querySelectorAll('.stepBack'))el.disabled=disabled;
+}
+function fitTeamNames(){
+ const labels=document.querySelectorAll('.team .name,.pick>span:last-child,.board .chop');
+ for(const label of labels)label.style.removeProperty('font-size');
+ for(const label of labels){
+  const stamp=label.classList.contains('chop');
+  const limit=stamp?label.parentElement.clientWidth*.89:label.clientWidth;
+  const width=stamp?label.offsetWidth:label.scrollWidth;
+  if(limit>0&&width>limit)label.style.fontSize=(parseFloat(getComputedStyle(label).fontSize)*limit/width*.974)+'px';
+ }
+}
+window.addEventListener('resize',fitTeamNames);
+document.fonts?.addEventListener('loadingdone',fitTeamNames);
+function dismissAward(continueGame){
+ clearTimeout(awardTimer);
+ popup.classList.remove('awardCelebration');popup.style.removeProperty('--award-team');
+ popup.removeAttribute('aria-describedby');mode='';popup.close();
+ if(continueGame){if(done()===total())rank(true);else board(awardLast)}
+}
+function fields(){
+ if(!popup.open||!['edit','settings'].includes(mode))return null;
+ const values={};
+ for(const input of popup.querySelectorAll('input[id],select[id]'))values[input.id]=input.value;
+ return {values,songs:!!popup.querySelector('.songSettings')?.open};
+}
+function setFields(form){
+ if(!form)return;
+ for(const [id,value] of Object.entries(form.values)){const el=$('#'+id);if(el)el.value=value}
+ if(mode==='settings'){syncTeamFields();const details=popup.querySelector('.songSettings');if(details)details.open=form.songs}
+ previousFields=fields();editingField='';
+}
+function panelState(){
+ if(!popup.open||mode==='celebration')return null;
+ const panel={mode};
+ if(mode==='confirm')panel.draft=draft;
+ if(mode==='edit')panel.index=adjustID;
+ if(mode==='settings'||mode==='edit')panel.form=fields();
+ return panel;
+}
+function openPanel(panel){
+ if(!panel)return;
+ switch(panel.mode){
+ case 'settings':settings();break;
+ case 'edit':edit(panel.index);break;
+ case 'help':help();break;
+ case 'wrong':wrong();break;
+ case 'confirm':resetAsk(panel.draft);break;
+ }
+ setFields(panel.form);
+}
+function snapshot(){
+ const {history,...game}=state;
+ const snap={game:JSON.parse(JSON.stringify(game)),page,panel:panelState()};
+ if(page==='q')Object.assign(snap,{cur,n,revealed,remaining,running:!!timer});
+ if(page==='rank')snap.finish=rankFinished;
+ return snap;
+}
+function record(event){
+ state.history.push(event);save();arrows();
+}
+function fieldEdited(e){
+ if(!previousFields||!popup.open||!e.target.id||e.isComposing)return;
+ const after=fields();
+ if(!after||JSON.stringify(after)===JSON.stringify(previousFields))return;
+ if(editingField!==e.target.id||e.target.tagName==='SELECT'){
+  const before=snapshot();before.panel.form=previousFields;before.formChange=true;record(before);
+ }
+ editingField=e.target.id;previousFields=after;
+}
+popup.addEventListener('input',fieldEdited);
+popup.addEventListener('compositionend',fieldEdited);
+popup.addEventListener('change',e=>{
+ if(e.target.id==='teams')syncTeamFields();
+ fieldEdited(e);
+});
+popup.addEventListener('focusout',()=>{editingField=''});
+popup.addEventListener('click',e=>{
+ if(!e.target.closest('.songSettings summary'))return;
+ e.preventDefault();dispatch('songs');
+});
+function restore(event){
+ clearTimeout(toastID);$('#toast').hidden=true;
+ if(mode==='celebration'&&popup.open)dismissAward(false);
+ else if(popup.open)popup.close();
+ stopAll();
+ if(!event.game){restoreOldScore(event);return}
+ state={...event.game,history:state.history};
+ if(event.page==='q')question(event.cur,event);
+ else if(event.page==='rank')rank(event.finish,true);
+ else board();
+ openPanel(event.panel);
+}
+function undo(){
+ if(manualAudio&&!popup.open){stopSong();arrows();return}
+ let event=state.history.pop();
+ if(!event){if(popup.open)popup.close();arrows();return}
+ if(event.type==='screen'){
+  if(isFull()!==event.wasFull)full();
+  else return undo();
+ }else if(event.type==='audioFile'){
+  storeSong(event.id,event.file);
+  if(popup.open&&mode==='settings'){
+   const input=popup.querySelector('input[data-song="'+event.id+'"]');if(input)input.value='';
+   $('#status'+event.id).textContent=songStatus(event.id);
+  }
+  notify('이전 음원으로 되돌렸어요.');
+ }else if(event.formChange&&popup.open&&event.panel.mode===mode){
+  setFields(event.panel.form);
+ }else restore(event);
+ save();arrows();
+}
 function dispatch(a,v){
+ if(a==='undo'){undo();return}
+ if(a==='close'&&mode==='celebration'&&popup.open){dismissAward(true);arrows();return}
+ if(a==='listen'||a==='highlight'){playSong(a==='highlight');return}
+ if(a==='full'){
+  const wasFull=isFull();
+  full().then(()=>{if(isFull()!==wasFull)record({type:'screen',wasFull})});
+  return;
+ }
+ const before=snapshot();
+ perform(a,v);
+ const after=snapshot();
+ previousFields=fields();editingField='';
+ if(JSON.stringify(before)===JSON.stringify(after))return;
+ if(['delta','defaultnames','songs'].includes(a))before.formChange=true;
+ // A saved edit is one operation. Undo it directly, without stepping through the form again.
+ if(['penalty','apply','newgame','update'].includes(a)&&!popup.open){
+  while(state.history.length){
+   const last=state.history.at(-1);
+   if(last.openedPanel){state.history.pop();break}
+   if(!last.formChange&&!last.toConfirm)break;
+   state.history.pop();
+  }
+  before.panel=null;
+  if(JSON.stringify(before)===JSON.stringify(after)){save();arrows();return}
+ }
+ if(after.panel&&!before.panel)before.openedPanel=true;
+ if(after.panel?.mode==='confirm'&&before.panel)before.toConfirm=true;
+ record(before);
+}
+
+function perform(a,v){
  switch(a){
  case 'q':question(+v);sound('open');break;
  case 'help':help();break;
@@ -1074,8 +1364,7 @@ function dispatch(a,v){
  case 'clockreset':stopClock();stopEffects();remaining=state.seconds;clockPaint();break;
  case 'wrong':wrong();break;
  case 'penalty':penalty(+v);break;
- case 'listen':playSong();break;
- case 'highlight':playSong(true);break;
+
  
  case 'reveal':reveal();break;
  case 'award':award(+v);break;
@@ -1089,12 +1378,12 @@ function dispatch(a,v){
   if(!state.sound)stopEffects();
   else try{audioContext().resume().catch(()=>{})}catch{}
   save();topMenu();break;
- case 'full':full();break;
- case 'undo':undo();break;
+ case 'defaultnames':for(let i=0;i<+$('#teams').value;i++)$('#teamName'+i).value='';break;
+ case 'songs':{const d=popup.querySelector('.songSettings');d.open=!d.open;break}
  case 'rank':rank(done()===total());if(done()<total())sound('open');break;
  case 'finish':rank(true);break;
  case 'reset':resetAsk(popup.open&&mode==='settings'?getSettings():{});break;
- case 'newgame':Object.assign(state,draft,{used:{},base:[0,0,0,0,0,0],history:[],steps:{}});popup.close();save();board();break;
+ case 'newgame':Object.assign(state,draft,{used:{},base:[0,0,0,0,0,0],steps:{}});popup.close();save();board();break;
  case 'edit':edit(+v);break;
  case 'delta':{let f=$('#tvalue');f.value=Math.max(-9999,Math.min(99999,Math.trunc(+f.value)+Number(v)));break}
  case 'update':saveEdit();break;
@@ -1106,26 +1395,32 @@ document.addEventListener('click',e=>{
  if(e.detail)b.blur();
  dispatch(...b.dataset.act.split(':'))
 });
-popup.addEventListener('click',e=>{if(e.target===popup||(mode==='celebration'&&!e.target.closest('button')))popup.close()});
+popup.addEventListener('click',e=>{if(e.target===popup||(mode==='celebration'&&!e.target.closest('button')))dispatch('close')});
+popup.addEventListener('cancel',e=>{e.preventDefault();dispatch('close')});
 document.addEventListener('keydown',e=>{
- if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.repeat||e.altKey||e.isComposing||e.keyCode===229)return;
+ const typing=['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName);
+ if(!typing&&((e.key==='ArrowLeft'&&!e.ctrlKey&&!e.metaKey)||((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'))){
+  e.preventDefault();dispatch('undo');return
+ }
+ if(e.ctrlKey||e.metaKey)return;
  if(popup.open){
-  if(mode==='celebration'&&[' ','Enter','Escape'].includes(e.key)){e.preventDefault();popup.close();return}
-  if(mode==='edit'&&e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();saveEdit()}
+  if(mode==='celebration'&&[' ','Enter','Escape'].includes(e.key)&&!(e.target.dataset?.act==='undo'&&e.key!=='Escape')){e.preventDefault();dispatch('close');return}
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='file'&&(mode==='edit'||mode==='settings')){e.preventDefault();dispatch(mode==='edit'?'update':'apply')}
   return
  }
  if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
  let k=e.key;
- if(k==='Escape'||k==='Home'||k==='PageUp'){if(page!=='board'){e.preventDefault();board()}return}
- if(k.toLowerCase()==='f'){e.preventDefault();full();return}
+ if(k==='Escape'||k==='Home'||k==='PageUp'){if(page!=='board'){e.preventDefault();dispatch('board')}return}
+ if(k.toLowerCase()==='f'){e.preventDefault();dispatch('full');return}
  if(page!=='q')return;
- if([' ','ArrowRight','ArrowDown','PageDown'].includes(k)){e.preventDefault();advance()}
- else if(k==='Enter'){e.preventDefault();reveal()}
- else if(k.toLowerCase()==='m'&&quiz[cur].audio)playSong(revealed);
- else if(k.toLowerCase()==='t'&&!revealed)clockRun();
- else if(revealed&&!review&&/^[1-6]$/.test(k))award(+k-1);
+ if([' ','ArrowRight','ArrowDown','PageDown'].includes(k)){e.preventDefault();dispatch('next')}
+ else if(k==='Enter'){e.preventDefault();dispatch('reveal')}
+ else if(k.toLowerCase()==='m'&&quiz[cur].audio)dispatch(revealed?'highlight':'listen');
+ else if(k.toLowerCase()==='t'&&!revealed)dispatch('clock');
+ else if(revealed&&!review&&/^[1-6]$/.test(k))dispatch('award',+k-1);
 });
-board();
+board();arrows();
 
 </script>
 <!-- Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
