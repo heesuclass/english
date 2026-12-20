@@ -519,6 +519,13 @@ var sfx = (() => {
           drum(0,.82); note(0,2); note(.09,4); note(.18,5);
           wood(.265,480,.75); note(.265,6,.28,.82);
           drum(.38,.93); note(.38,7,.68,1,true); note(.4,5,.58,.64); break;
+        case 'wrong': {
+          const osc=ctx.createOscillator(), filter=ctx.createBiquadFilter();
+          osc.type='square'; osc.frequency.setValueAtTime(148,at);osc.frequency.exponentialRampToValueAtTime(95,at+.35);
+          filter.type='lowpass';filter.frequency.value=850;osc.connect(filter);
+          strike(osc,filter,at,.34,.42,.008);
+          drum(.015,.48);break;
+        }
         case 'pass':
           note(0,4,.25,.74); note(.11,2,.35,.72); break;
         case 'tick':
@@ -571,7 +578,31 @@ const defaults=()=>({teams:5,names:Array.from({length:6},(_,i)=>i+1+'모둠'),ba
 let state=defaults(),page='board',cur=0,n=1,revealed=false,toastID,remaining,deadline,timer,adjustID=0,draft,mode='',review=false;
 try{const old=JSON.parse(localStorage.getItem(idKey));if(old?.base?.length===6&&old.names?.length===6&&old.used&&old.history)state=Object.assign(defaults(),old)}catch{}
 function save(){try{localStorage.setItem(idKey,JSON.stringify(state))}catch{}}
-function sound(c){if(state.sound)sfx(c)}
+// SFXMint CC0 quiz-show audio. If a clip is unavailable, use built-in offline sound.
+const showClips = Object.fromEntries(Object.entries({
+ reveal:['tada-07',.72], win:['game-show-win-02',.9],
+ wrong:['feedback-buzzer-13',.55], finish:['game-show-win-01',.82]
+}).map(([key,[slug,volume]])=>{
+ const a=new Audio();a.preload='auto';a.src='https://sfxmint.com/dl/'+slug+'.mp3';a.volume=volume;return [key,a];
+}));
+let currentClip=null, cueToken=0;
+function stopEffects(){
+ cueToken++;
+ if(currentClip){currentClip.pause();try{currentClip.currentTime=0}catch{}currentClip=null}
+ sfx('stop');
+}
+function sound(c){
+ if(!state.sound)return;
+ if((c==='tick'||c==='tap')&&playing)return;
+ if(c==='tap'&&currentClip&&!currentClip.paused)return;
+ stopEffects();
+ const a=showClips[c],token=cueToken;
+ if(a&&a.readyState>=3){
+   currentClip=a;
+   try{a.currentTime=0;a.play().catch(()=>{if(token===cueToken&&state.sound){currentClip=null;sfx(c)}})}
+   catch{currentClip=null;sfx(c)}
+ }else{sfx(c)}
+}
 function notify(msg){let b=$('#toast');b.textContent=msg;b.hidden=false;clearTimeout(toastID);toastID=setTimeout(()=>b.hidden=true,2600)}
 const groups=Array.from({length:6},(_,c)=>Array.from({length:6},(_,r)=>c*6+r));
 const rowPoints=[100,100,200,200,300,300];
@@ -642,7 +673,7 @@ function clockRun(){
  let v=Math.max(0,Math.ceil((deadline-Date.now())/1000));
  if(v!==remaining){
  remaining=v;
- if(!v){stopClock();sound('end')}else if(v<=3)sound('tick');
+ if(!v){stopClock();stopSong();sound('end')}else if(v<=3)sound('tick');
  clockPaint();
  }
  },100);
@@ -658,7 +689,7 @@ async function storeSong(id,file){sourceFiles.set(id,file);decoded.delete('intro
 function stopSong(){playToken++;if(playing)try{playing.stop()}catch{}playing=null;const el=$('#playstatus');if(el)el.textContent='';}
 async function playSong(highlight=false){
  const id=cur,q=quiz[id];if(!q.audio||page!=='q')return;
- stopSong();const token=playToken;const status=$('#playstatus');if(status)status.textContent='';
+ stopSong();stopEffects();const token=playToken;const status=$('#playstatus');if(status)status.textContent='';
  try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();await dbReady;
  const file=sourceFiles.get(id);if(!highlight&&!file){notify('설정에서 이 곡의 원본 음원을 먼저 등록해 주세요.');return}
  const key=(highlight?'highlight':'intro')+id;let buf=decoded.get(key);
@@ -774,10 +805,10 @@ function showQuestion(){
   $('#foot').innerHTML=review?button('reveal','정답 보기','act red'):button('wrong','오답 −10점','act dark')+button('next',n===4?'힌트 끝':'다음 힌트','act green',n===4?'disabled':'')+button('reveal','정답 공개','act red');
  }
 }
-function advance(){if(page!=='q'||revealed||review||n>=4)return;stopSong();n++;state.steps[cur]=n;save();if(!quiz[cur].audio)sound('hint');showQuestion()}
+function advance(){if(page!=='q'||revealed||review||n>=4)return;stopSong();n++;state.steps[cur]=n;save();sound('hint');showQuestion()}
 function reveal(){if(revealed||page!=='q')return;stopClock();stopSong();revealed=true;showQuestion();if(quiz[cur].audio)playSong(true);else sound('reveal')}
 function wrong(){pop('오답 −10점',`<div class="penaltyList">${scores().map((v,i)=>button('penalty:'+i,esc(state.names[i])+' · '+v+'점','pill')).join('')}</div><p class="tips">틀린 모둠만 선택하세요. 모든 모둠이 계속 도전할 수 있어요.</p>`,button('close','취소'),'wrong')}
-function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.history.push({team:i,name:state.names[i],base:state.base[i]});state.base[i]-=10;save();popup.close();notify(state.names[i]+' −10점');}
+function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.history.push({team:i,name:state.names[i],base:state.base[i]});state.base[i]-=10;save();popup.close();sound('wrong');notify(state.names[i]+' −10점');}
 function award(i){
  if(page!=='q'||!revealed||review||state.used[cur]||i>=state.teams||i< -1)return;
  const s=points(cur,n);
@@ -840,9 +871,9 @@ async function full(){
 }
 document.addEventListener('fullscreenchange',topMenu);document.addEventListener('webkitfullscreenchange',topMenu);
 function dispatch(a,v){
- if(!['mute','q','next','reveal','listen','highlight','restart','award','rank','finish'].includes(a))sound('tap');
+ if(!['mute','q','next','reveal','listen','highlight','restart','award','rank','finish','penalty','wrong'].includes(a))sound('tap');
  switch(a){
- case 'q':sound('open');question(+v);break;
+ case 'q':question(+v);sound('open');break;
  case 'help':help();break;
  case 'board':board();break;
  case 'next':advance();break;
@@ -860,7 +891,7 @@ function dispatch(a,v){
  case 'apply':{let opts=getSettings();
  if(opts.teams<state.teams&&Object.values(state.used).some(r=>r.team>=opts.teams)){resetAsk(opts);break}
  Object.assign(state,opts);popup.close();save();board();break}
- case 'mute':state.sound=!state.sound;if(!state.sound)sfx('stop');else sound('tap');save();topMenu();break;
+ case 'mute':state.sound=!state.sound;if(!state.sound)stopEffects();else sound('tap');save();topMenu();break;
  case 'full':full();break;
  case 'undo':undo();break;
  case 'rank':sound('open');rank(done()===total());break;
