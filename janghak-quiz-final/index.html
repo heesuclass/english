@@ -794,6 +794,38 @@ body:has(#popup[open]) #stage .stepBack{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){.twistCue span{animation:none}}
 </style>
+<style>
+/* Review the remaining clues before assigning the points. */
+.qtop .clueSwitch {
+ display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+ font-size:min(1.9vw,3.1dvh);padding:.25em .75em;
+ color:#422e17;background:#ffe198;border:.09em solid #5c3924;
+ box-shadow:0 .10em 0 #6a442a;min-height:1.92em;line-height:1.1
+}
+.qtop .clueSwitch:hover{background:#ffd063}
+.clueSwitch .prevKey{font-size:.77em;font-family:sans-serif}
+.qpaper:has(#awardPrompt.choosing) .clueSwitch .prevKey{display:none}
+.qtop:has(.clueSwitch:not([hidden])){gap:min(1.4vw,2.3dvh)}
+.qpaper:not(.reading .qpaper) .clueSwitch{margin-left:auto}
+.reading #content .say.solved{font-size:min(3.55vw,5.1dvh);display:block;align-content:center;text-wrap:balance;line-height:1.15}
+.solved .answerTerm{white-space:nowrap}
+.finalClues.reviewed .hint.new {border-radius:.24em}
+.musicRecap{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:94%;height:100%;text-align:center}
+.musicRecap h2{font-size:min(4vw,6.6dvh);line-height:1.05;color:var(--red)}
+.musicRecap p{font-size:min(2.3vw,3.5dvh)}
+.clipChoices{display:flex;gap:min(1vw,1.7dvh);align-items:center;justify-content:center;width:100%}
+.clipChoices .pill{font-size:min(2.3vw,4dvh);padding:.38em .59em}
+.clipChoices .unheard{background:#ffe6a2}
+.clipChoices [aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.musicRecap #playstatus{min-height:1.2em}
+@media (max-aspect-ratio:13/10){
+ .qtop .clueSwitch{font-size:min(3.6vw,3.5dvh);padding:.24em .48em}
+ .reading #content .say.solved{font-size:min(4.6vw,4.3dvh)}
+ .musicRecap h2{font-size:min(7vw,6dvh)}
+ .musicRecap p,.clipChoices .pill{font-size:min(4vw,4dvh)}
+ .clipChoices .pill{padding:.38em .46em}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" class="filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1238,9 +1270,9 @@ function stopSong(){
  }catch{}
  playing=null;playingGain=null;const el=$('#playstatus');if(el)el.textContent='';
 }
-async function playSong(answer=false,cue='',manual=!cue,preview=null){
+async function playSong(answer=false,cue='',manual=!cue,preview=null,overrideStep=null){
  const id=preview?Number(preview.dataset.clip):cur,q=quiz[id];
- const step=preview?Number(preview.dataset.step):n-1;
+ const step=preview?Number(preview.dataset.step):(overrideStep??n-1);
  if(!q?.audio||(!preview&&page!=='q'))return;
  const highlight=answer, duration=answer?10:introSteps[step];
  if(!duration)return;
@@ -1277,15 +1309,16 @@ async function playSong(answer=false,cue='',manual=!cue,preview=null){
 }
 function question(id,restore){
  if(!Number.isInteger(id)||id<0||id>=total())return;
+ seeingRest=false;musicStartedAtReveal=false;
  stopAll();cur=id;page='q';review=!!state.used[id];revealed=review;
  n=Math.min(hintCount(id),Math.max(1,state.used[id]?.level||state.steps[id]||1));remaining=state.seconds;topMenu();
  const {col}=positions[id];
  main.innerHTML=`<section class="view qview${quiz[id].audio?'':' reading'}" style="--tone:${inks[col]}">
  <div class="qhead">${props[col]}<span>${cats[col]}</span><span class="vline"></span><span id="value"></span></div>
  <article class="surface qpaper">${frame()}
- <div class="qtop"><strong id="counter"></strong><span id="resultNote" class="winline" hidden></span><div class="smallGroup" id="qtools">${button('clock','','pill','id="clock"')}${tool('clockreset','again','시간 초기화')}</div></div>
+ <div class="qtop"><strong id="counter"></strong><button type="button" id="clueSwitch" data-act="rest" class="pill clueSwitch" aria-controls="content" hidden></button><span id="resultNote" class="winline" hidden></span><div class="smallGroup" id="qtools">${button('clock','','pill','id="clock"')}${tool('clockreset','again','시간 초기화')}</div></div>
  <div id="content" aria-live="polite"></div></article><div class="qfoot" id="foot"></div></section>`;
- if(restore){n=restore.n;remaining=restore.remaining;revealed=restore.revealed}
+ if(restore){n=restore.n;remaining=restore.remaining;revealed=restore.revealed;seeingRest=!!restore.seeingRest&&canShowRest();musicStartedAtReveal=!!restore.musicStartedAtReveal}
  musicPending=!!quiz[id].audio&&!review&&!revealed&&(restore?.musicPending??true);
  clockPaint();showQuestion();
  if(restore?.running&&!revealed)clockRun();
@@ -1334,12 +1367,54 @@ function showAnswerVisual(id){
  host.append(img);
  img.src=url;
 }
+// The answer can be reviewed without changing n, the hint level when it was solved.
+let seeingRest=false, musicStartedAtReveal=false;
+function canShowRest(){
+ return page==='q'&&revealed&&!review&&!state.used[cur]&&n<hintCount(cur);
+}
+function clueReview(q){
+ const list=q.en.map((line,i)=>`<p class="hint ${i>=n?'new appear':''}"><i>${i+1}</i><span>${esc(line)}</span></p>`).join('');
+ return `<div class="cluebox english finalClues reviewed" data-n="${q.en.length}" lang="en">${list}</div>
+ <p class="say solved" lang="en">Do you know anything about <span class="answerTerm">${esc(q.e)}</span>?</p>`;
+}
+function musicReview(q,note){
+ const seen=musicStartedAtReveal?n:0;
+ const steps=introSteps.map((sec,i)=>button('hearstep:'+i,sec+'초','pill'+(i>=seen?' unheard':''),'aria-pressed="false"')).join('');
+ return `<div class="musicRecap"><div><h2>${esc(q.k)}</h2><p>${esc(q.artist)}</p></div>
+ <div class="clipChoices" role="group" aria-label="전주 길이 선택">${steps}</div>
+ <span id="playstatus" role="status"></span><div class="winline">${note}</div></div>`;
+}
+function hearStep(index){
+ if(!seeingRest||!canShowRest()||!quiz[cur].audio||!Number.isInteger(index)||!introSteps[index])return;
+ document.querySelectorAll('.clipChoices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ playSong(false,'',false,null,index);
+}
+function toggleRest(){
+ if(!canShowRest()||popup.open)return;
+ const selection=awardCursor;
+ stopSong();stopEffects();
+ seeingRest=!seeingRest;
+ showQuestion();
+ if(selection>=0)chooseAward(selection);
+ if(seeingRest){
+  if(quiz[cur].audio)hearStep(introSteps.length-1);
+  else sound('hint');
+ }
+}
 let awardCursor=-1;
 function showQuestion(){
  awardCursor=-1;
  const q=quiz[cur];$('#value').textContent=review?'복습':points(cur)+'점';$('#qtools').hidden=revealed;
  const limit=hintCount(cur);
  $('#counter').textContent=revealed?'정답':'힌트 '+n+' / '+limit;$('.qpaper').classList.toggle('revealed',revealed);
+ const toggle=$('#clueSwitch');
+ toggle.hidden=!canShowRest();
+ if(!toggle.hidden){
+  const text=seeingRest?'정답 다시 보기':q.audio?'전주 3초 듣기':'남은 힌트 보기';
+  toggle.innerHTML='<span class="prevKey" aria-hidden="true">◀</span>'+text;
+  toggle.setAttribute('aria-expanded',String(seeingRest));
+  if(seeingRest)$('#counter').textContent=q.audio?'전주':'전체 힌트';
+ }
  const result=$('#resultNote');
  result.hidden=!(revealed&&!q.audio);
  if(revealed){
@@ -1349,8 +1424,13 @@ function showQuestion(){
    ? `<h2>${esc(q.k)}</h2><div class="dialogue" lang="en"><p class="songArtist">${esc(q.artist)}</p>${button('highlight',ic('play')+' 하이라이트 10초','act song')}<span id="playstatus"></span></div>`
    : `<h2 class="sentence" lang="en">Do you know anything<br>about <span class="answerBlank"><b class="answerTerm">${esc(q.e)}</b>?${q.k!==q.e?`<span class="answerKo" lang="ko">${esc(q.k)}</span>`:''}</span></h2>`;
   if(!q.audio)result.innerHTML=note;
+  if(seeingRest){
+   $('#content').innerHTML=q.audio?musicReview(q,note):clueReview(q);
+   if(!q.audio)fitClues();
+  }else{
   $('#content').innerHTML=`<div class="answer answerWithArt appear"><div class="answerCopy">${copy}</div><div class="answerVisual" id="answerVisual"></div>${q.audio?`<div class="winline">${note}</div>`:''}</div>`;
   showAnswerVisual(cur);
+  }
   $('#foot').innerHTML=review?button('board',ic('grid')+'문제판','act green')+button('allhints','힌트 보기'):`<div class="awards" role="group" aria-label="정답 모둠 선택">${scores().map((_,i)=>button('award:'+i,face(i)+`<span>${esc(state.names[i])}</span>`,'pick')).join('')}${button('award:-1','통과','act dark')}</div>`;
  }else{
   $('#content').innerHTML=q.audio?musicClue():buildHints(q)+promptLine();
@@ -1371,7 +1451,7 @@ function advance(){
  // For music, finish the cue before the excerpt so it never covers the opening beat.
  if(quiz[cur].audio)playSong(false,'hint');else sound('hint');
 }
-function reveal(){if(revealed||page!=='q')return;stopClock();stopSong();musicPending=false;revealed=true;showQuestion();if(quiz[cur].audio)playSong(true,'reveal');else sound('reveal')}
+function reveal(){if(revealed||page!=='q')return;seeingRest=false;musicStartedAtReveal=!!quiz[cur].audio&&!musicPending;stopClock();stopSong();musicPending=false;revealed=true;showQuestion();if(quiz[cur].audio)playSong(true,'reveal');else sound('reveal')}
 function wrong(){pop(wrongLabel,`<div class="penaltyList">${scores().map((v,i)=>button('penalty:'+i,esc(state.names[i])+' · '+v+'점','pill')).join('')}</div><p class="tips">틀린 모둠만 선택하세요. 모든 모둠이 계속 도전할 수 있어요.</p>`,button('close','취소'),'wrong')}
 function penalty(i){if(page!=='q'||revealed||review||i<0||i>=state.teams)return;state.base[i]-=wrongPoints;save();popup.close();stopSong();sound('wrong');notify(state.names[i]+' −'+wrongPoints+'점');}
 function awardArtwork(){
@@ -1522,7 +1602,7 @@ function help(){
  <li>정답은 영어로 말해요.<p lang="en">Do you know anything about <b>Canada</b>?</p></li>
  ${twists.map(text=>'<li>'+text+'</li>').join('')}
  <li>맞힌 모둠이 다음 문제를 골라요. 정답 우선권은 없어요.</li></ol>
- <p class="tips">힌트 화면에서 ▶은 다음 힌트, ◀은 정답 공개예요.<br>모둠을 고를 때도 ▶으로 이동하고 ◀으로 확정해요.<br>점수 칸을 고르기 전 ◀을 누르면 카테고리로 돌아가요.</p>`,button('close','확인','act green'),'help')
+ <p class="tips">힌트 화면에서 ▶은 다음 힌트, ◀은 정답 공개예요.<br>일찍 맞히면 ◀을 한 번 더 눌러 남은 힌트를 봐요. 음악은 전주 3초가 나와요.<br>정답이나 전체 힌트 화면에서 ▶으로 모둠을 고르고 ◀으로 확정해요.<br>점수 칸을 고르기 전 ◀을 누르면 카테고리로 돌아가요.</p>`,button('close','확인','act green'),'help')
 }
 function selectRow(id,name,items,val){return `<label class="opt"><span>${name}</span><select id="${id}">${items.map(([v,label])=>`<option value="${v}" ${v==val?'selected':''}>${label}</option>`).join('')}</select></label>`}
 function teamName(value,i){
@@ -1683,7 +1763,7 @@ function openPanel(panel){
 function snapshot(){
  const {history,...game}=state;
  const snap={game:JSON.parse(JSON.stringify(game)),page,panel:panelState()};
- if(page==='q')Object.assign(snap,{cur,n,revealed,musicPending,remaining,running:!!timer});
+ if(page==='q')Object.assign(snap,{cur,n,revealed,seeingRest,musicStartedAtReveal,musicPending,remaining,running:!!timer});
  if(page==='rank')snap.finish=rankFinished;
  return snap;
 }
@@ -1753,6 +1833,7 @@ function dispatch(a,v){
  if(a==='close'&&mode==='celebration'&&popup.open&&popup.dataset.phase==='pause'){revealPrize();return}
  if(a==='close'&&pendingSwap){cancelSwap();return}
  if(a==='close'&&mode==='celebration'&&popup.open){dismissAward(true);arrows();return}
+ if(a==='hearstep'){hearStep(+v);return}
  if(a==='listen'&&musicPending)a='next';
  if(a==='listen'||a==='highlight'){playSong(a==='highlight');return}
  if(a==='full'){
@@ -1799,7 +1880,8 @@ function perform(a,v){
  case 'reveal':reveal();break;
  case 'award':award(+v);break;
  case 'swap':exchangeWith(+v);break;
- case 'allhints':stopSong();stopEffects();revealed=false;musicPending=false;n=hintCount(cur);showQuestion();break;
+ case 'rest':toggleRest();break;
+ case 'allhints':seeingRest=false;stopSong();stopEffects();revealed=false;musicPending=false;n=hintCount(cur);showQuestion();break;
  case 'settings':settings();break;
  case 'apply':{let opts=getSettings();
  if(opts.teams<state.teams&&Object.values(state.used).some(r=>r.team>=opts.teams||r.other>=opts.teams)){resetAsk(opts);break}
@@ -1831,8 +1913,8 @@ popup.addEventListener('click',e=>{if(popup.dataset.phase!=='choose'&&(e.target=
 popup.addEventListener('cancel',e=>{e.preventDefault();dispatch('close')});
 // Leave the answer unselected until a separate Next press. A team or pass
 // becomes final only through the existing award action, shared with the mouse.
-function chooseAward(){
- awardCursor=(awardCursor+1)%(state.teams+1);
+function chooseAward(index=(awardCursor+1)%(state.teams+1)){
+ awardCursor=index;
  const buttons=document.querySelectorAll('.awards button[data-act^="award:"]');
  buttons.forEach((button,index)=>{
   if(index===awardCursor)button.setAttribute('aria-current','true');
@@ -1861,6 +1943,7 @@ function presenterKey(e){
  }else if(!review&&!state.used[cur]){
   if(forward)chooseAward();
   else if(awardCursor>=0)dispatch('award',awardCursor===state.teams?-1:awardCursor);
+  else if(canShowRest())dispatch('rest');
  }
  return true;
 }
